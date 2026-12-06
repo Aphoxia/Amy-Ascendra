@@ -2,8 +2,10 @@ package BossStates;
 
 import Entities.Boss;
 import Entities.Player;
+import Managers.SoundManager;
 import PrefabPattern.*;
 import ProjectiesLogic.*;
+import Sound.SoundId;
 import SpriteLoader.BulletType;
 import SpriteLoader.SpriteLoader;
 import Utils.TimedAction;
@@ -44,12 +46,14 @@ public class Phase2State4 implements BossState{
 
                 new TimedAction( .25 , boss -> {
                     BigStar1.StartSpawn();
+                    SoundManager.instance.play(SoundId.SPAWNSFX1);
 
 
                 }),
                 new TimedAction( 1.5 , boss -> {
                     SmallStar1.StartSpawn();
                     SmallStar2.StartSpawn();
+                    SoundManager.instance.play(SoundId.SPAWNSFX1);
                 })
 
 

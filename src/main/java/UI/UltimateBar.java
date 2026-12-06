@@ -8,8 +8,11 @@ import Utils.Settings;
 import Utils.Utility;
 import input.KeyBoardInput;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.effect.BlendMode;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 
 import static java.lang.Math.*;
 
@@ -26,7 +29,15 @@ public class UltimateBar {
     private boolean InUltimate;
     private final double drainRate;
 
+    //SPRITE
     private Image[] UltAnimation = new Image[60];
+    private Image UltBar = Utility.loadSprite("Images/UltBar/UltimateBar.png");
+    private Image UltBarBorder = Utility.loadSprite("Images/UltBar/UltimateBarBorder.png");
+    private Image UltBarDetail = Utility.loadSprite("Images/UltBar/UltimateBarDetail.png");
+    private Image UltBarText = Utility.loadSprite("Images/UltBar/UltimateBarText.png");
+
+
+
 
     private int spriteIndex = 0;
     private int spriteCounter = 0;
@@ -45,6 +56,7 @@ public class UltimateBar {
             String number =  String.format("%02d", i);
             UltAnimation[i] = Utility.loadSprite("Images/UltAnimation/GlowStickAnimation_"+number+".png");
         }
+
     }
 
     public void update(double dt){
@@ -73,8 +85,9 @@ public class UltimateBar {
 
 
     public void render(GraphicsContext gc) {
-
+        barRender(gc);
         if (!InUltimate) return;
+        gc.save();
         double ultelapse = Math.min(1.0, Math.min(UlTtimer * 0.5 , 30.0 - UlTtimer));
         double rightX = Utility.easeOutCubic(ultelapse);
         System.out.println(spriteIndex);
@@ -85,13 +98,19 @@ public class UltimateBar {
         if (spriteCounter >= animationSpeed) {
             spriteIndex++;
 
-            // Loop back to the first image (0) after the 4th image (3)
+
             if (spriteIndex >= UltAnimation.length) {
                 spriteIndex = 0;
             }
 
             spriteCounter = 0; // Reset counter
         }
+        gc.setGlobalBlendMode(BlendMode.OVERLAY);
+        gc.setGlobalAlpha(.3 * ultelapse);
+        Color overlayPaint = floor(UlTtimer) % 2 == 0 ? Color.color(0.859, 0.753, 0.467) : Color.color(0.596, 0.141, 0.831);
+        gc.setFill(overlayPaint);
+        gc.fillRect(0,0,1280,720);
+        gc.restore();
     }
 
     public void playULTIMATE(){
@@ -113,5 +132,24 @@ public class UltimateBar {
 
     public boolean isInUltimate() {
         return InUltimate;
+    }
+
+    private void barRender(GraphicsContext gc){
+
+        gc.save();
+        gc.setImageSmoothing(true);
+        double Posx = 920;
+        double Posy = 200;
+        gc.translate(Posx,Posy);
+        gc.drawImage(UltBar,0,0,1400 * currentEnergy / MAXULTENERGY,256,0,0,350 * currentEnergy / MAXULTENERGY,63);
+        gc.drawImage(UltBarBorder,0,0 , 350 , 63);
+        gc.drawImage(UltBarDetail,0,0,350 , 63);
+
+        if (currentEnergy == MAXULTENERGY){
+            gc.drawImage(UltBarText,0,5 * sin(GameManager.instance.getGameTime() * Math.PI),350 , 63);
+        }
+
+        gc.restore();
+
     }
 }

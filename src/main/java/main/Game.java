@@ -47,7 +47,7 @@ public class Game extends AnimationTimer{
     private Player player; //There only 1 player lol
 
     //region TEST
-    private BulletPool testBulletPool = new BulletPool(8192);;
+    private BulletPool bossBulletPool = new BulletPool(8192);;
 
     private BaseSpawner test1;
     private BaseSpawner test2;
@@ -66,7 +66,7 @@ public class Game extends AnimationTimer{
     private int framesThisSecond = 0;
     private int updatesThisSecond = 0;
 
-    private Bloom bloom = new Bloom(.95);
+    private Bloom bloom = new Bloom(.925);
 
 
 
@@ -81,7 +81,7 @@ public class Game extends AnimationTimer{
     private MainMenu mainMenu = new MainMenu();
 
     //ENTITIES
-    private Boss boss = new Boss(Utility.shiftCordX(0), Utility.shiftCordY(800) , 1.25, 96, testBulletPool);
+    private Boss boss = new Boss(Utility.shiftCordX(0), Utility.shiftCordY(800) , 1.25, 96, bossBulletPool);
 
     public Game(Canvas canvas) {
         this.canvas = canvas;
@@ -183,16 +183,17 @@ public class Game extends AnimationTimer{
 
                 background.render(gc);
 
-                player.render(gc);
+
                 boss.render(gc);
 
                 //gc.setEffect(bloom2);
                 playerbulletPool.renderAll(gc);
-                testBulletPool.renderAll(gc);
+
+                player.render(gc);
+                bossBulletPool.renderAll(gc);
 
                 //gc.setEffect(bloom1); // THE REASON WHY ITS LAGGY WHEN PRESS ULT ( WRITE THIS SO I DONT FORGET )
                 ParticleSystem.INSTANCE.render(gc);
-
                 canvas.setEffect(bloom);
 
 
@@ -222,14 +223,14 @@ public class Game extends AnimationTimer{
                 background.update(dt);
 
 
-                player.update(dt);
                 boss.update(dt);
                 playerbulletPool.updateAll(dt);
-                testBulletPool.updateAll(dt);
+                player.update(dt);
+                bossBulletPool.updateAll(dt);
 
                 ParticleSystem.INSTANCE.update(dt);
 
-                CollisionSystem.CheckPlayerHit(testBulletPool, player);
+                CollisionSystem.CheckPlayerHit(bossBulletPool, player);
                 CollisionSystem.CheckBossHit(playerbulletPool, boss);
 
                 //UI

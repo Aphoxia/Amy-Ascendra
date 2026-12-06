@@ -44,7 +44,7 @@ public class Player extends Entity{
     private final double ULTINVINCIBLE_TIME = 2;
     private double invincibleElapse;
 
-    private int maxHitPoint = 30;
+    private int maxHitPoint = Settings.PLAYERHITPOINT;
     private int hitpoint;
 
 

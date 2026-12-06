@@ -2,8 +2,10 @@ package BossStates;
 
 import Entities.Boss;
 import Entities.Player;
+import Managers.SoundManager;
 import PrefabPattern.*;
 import ProjectiesLogic.*;
+import Sound.SoundId;
 import SpriteLoader.BulletType;
 import SpriteLoader.SpriteLoader;
 import Utils.TimedAction;
@@ -56,6 +58,7 @@ public class Phase2State5 implements BossState{
                 }),
                 new TimedAction(14, boss -> {
                     Star1.StartSpawn();
+                    SoundManager.instance.play(SoundId.SPAWNSFX1);
                 }),
                 new TimedAction(18, boss -> {
                     DisableAllSpawner();

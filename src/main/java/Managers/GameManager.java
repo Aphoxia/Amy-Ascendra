@@ -36,6 +36,7 @@ public class GameManager {
 
                 if (KeyBoardInput.getInstance().isHeld(KeyCode.Z)) {
                     StateTransition(GameState.PLAYING);
+                    Game.INSTANCE.resetGame();
                 }
                 break;
             }

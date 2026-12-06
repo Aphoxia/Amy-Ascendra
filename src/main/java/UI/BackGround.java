@@ -3,6 +3,7 @@ package UI;
 import Utils.Settings;
 import Utils.Utility;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.effect.BlendMode;
 import javafx.scene.image.Image;
 
 public class BackGround {
@@ -22,7 +23,7 @@ public class BackGround {
     private final Image Stars7 = Utility.loadSprite("Images/BackGround/StarBG4.png");
     private final Image Stars8 = Utility.loadSprite("Images/BackGround/StarBG4.png");
 
-
+    private final Image bgOverlay = Utility.loadSprite("Images/BackGround/GalaxyOverlay.jpg");
     private double offsetY1;
     private double offsetY2;
     private double offsetY3;
@@ -45,10 +46,13 @@ public class BackGround {
     }
     public void render(GraphicsContext gc){
 
+
         gc.save();
 
         gc.drawImage(Stars1, 0, Math.round(offsetY1), width, height);
         gc.drawImage(Stars2, 0,  Math.round(offsetY1 - height), width, height);
+
+
 
         gc.drawImage(Stars3, 0, Math.round(offsetY2), width, height);
         gc.drawImage(Stars4, 0,  Math.round(offsetY2 - height), width, height);
@@ -58,6 +62,10 @@ public class BackGround {
 
         gc.drawImage(Stars7, 0, Math.round(offsetY4), width, height);
         gc.drawImage(Stars8, 0,  Math.round(offsetY4 - height), width, height);
+
+        gc.setGlobalAlpha(.4);
+        gc.setGlobalBlendMode(BlendMode.OVERLAY);
+        gc.drawImage(bgOverlay,0,0,1280,720);
 
         gc.restore();
     }

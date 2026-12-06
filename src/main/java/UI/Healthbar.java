@@ -2,13 +2,16 @@ package UI;
 
 import Entities.Boss;
 import Entities.Player;
-import com.sun.scenario.Settings;
+import Utils.Utility;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import Utils.Settings;
 
 public class Healthbar {
 
-
+    private Image hpBar = Utility.loadSprite("Images/HealthBar/HealthBar.png");
+    private Image hpBarBorder = Utility.loadSprite("Images/HealthBar/HealthBarBorder.png");
     public void render(GraphicsContext gc){
         double hitpoint = Boss.instance.getHpPercent();
         double playerhitPoint = Player.Instance.getHitpointPercent();
@@ -19,8 +22,11 @@ public class Healthbar {
         gc.setFill(Color.WHITE);
         gc.fillRect(320,10,640 * hitpoint , 3);
 
-        gc.setFill(Color.RED);
-        gc.fillRect(960,120,250 * playerhitPoint , 5);
+        double Posx = 920;
+        double Posy = 150;
+        gc.translate(Posx,Posy);
+        gc.drawImage(hpBar,0,0,1400 * playerhitPoint,254,0,0,350 * playerhitPoint ,63);
+        gc.drawImage(hpBarBorder ,0,0,350,63);
 
 
         gc.restore();

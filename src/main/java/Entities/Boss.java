@@ -34,7 +34,9 @@ public class Boss extends Entity{
     private final double AmpetudeSwing = 2;
     private final double AmpetudeSwingTime = 4;
 
-    private Interpolator moveEasing;
+    private Image ringImage = Utility.loadSprite("Images/Boss/Ring.png");
+    private double ringRotation = 0;
+    private double rotateSpeed = 180;
 
     private enum Phase{
         PHASE1,
@@ -85,22 +87,21 @@ public class Boss extends Entity{
                 new Phase2State4(bossbulletPool),
                 new Phase2State5(bossbulletPool),
                 new Phase2State6(bossbulletPool),
+                new Phase2State7(bossbulletPool),
                 new Phase2_3Shared(bossbulletPool),
                 new Phase3State1(bossbulletPool),
                 new Phase3State2(bossbulletPool)
         );
 
-        currentState = ENTER;
+        currentState = new Phase2State7(bossbulletPool);
         //TESTING
-        //currentState = new Phase3State1(bossbulletPool);
     }
 
     public void render(GraphicsContext gc){
 
+        renderRing(gc);
         gc.save();
-
         gc.setImageSmoothing(false);
-        //gc.drawImage(sprite,x-96,y-96,192,192);
 
         gc.drawImage(sprites[spriteIndex],x-96,y-96,192,192);
         spriteCounter++;
@@ -118,12 +119,25 @@ public class Boss extends Entity{
         }
         currentState.render(gc);
 
+
         gc.restore();
 
     }
 
+    private void renderRing(GraphicsContext gc){
+        gc.save();
+
+        gc.setImageSmoothing(true);
+        gc.setGlobalAlpha(.75);
+        gc.translate(x,y);
+        gc.rotate(ringRotation);
+        gc.drawImage(ringImage,-128 , -128,256,256);
+        gc.restore();
+    }
+
     public void update(double dt) {
         updateMovement(dt);
+        ringRotation += (dt * rotateSpeed);
 
         if (currentState == null) {
             advanceState();
@@ -166,8 +180,8 @@ public class Boss extends Entity{
         while (stateIndex == prevstateIndex || stateIndex == prevprevstateIndex){
             switch (phase){
                 case PHASE1 -> stateIndex = Utility.RandomInt(0,5);
-                case PHASE2 -> stateIndex = Utility.RandomInt(6,12);
-                case PHASE3 -> stateIndex = Utility.RandomInt(12,14);
+                case PHASE2 -> stateIndex = Utility.RandomInt(6,13);
+                case PHASE3 -> stateIndex = Utility.RandomInt(13,15);
             }
 
 
@@ -184,12 +198,12 @@ public class Boss extends Entity{
     }
 
     public void moveTo(double targetX, double targetY, double duration , Interpolator moveEasing) {
+
         this.targetX = targetX;
         this.targetY = targetY;
         this.startX = x;
         this.startY = y;
         this.moveDuration = duration;
-        this.moveEasing = moveEasing;
         this.moveElapsed = 0;
         this.isMoving = true;
 
@@ -201,6 +215,13 @@ public class Boss extends Entity{
     }
 
     public void moveToRandom(double duration){
+
+        double Xcord = Utility.RandomDouble(-200,200);
+        double Ycord = Utility.RandomDouble(50,300);
+        while (Utility.Distance(Xcord - x , Ycord - y) < 100){
+            Xcord = Utility.RandomDouble(-200,200);
+            Ycord = Utility.RandomDouble(50,300);
+        }
         moveTo(Utility.shiftCordX(Utility.RandomDouble(-200,200)), Utility.shiftCordY(Utility.RandomDouble(50,300)), duration, Interpolator.EASE_BOTH);
     }
 
@@ -231,8 +252,9 @@ public class Boss extends Entity{
 
         hp = Settings.BOSSHP;
         phase = Phase.PHASE1;
-        currentState = ENTER;
         bossbulletPool.clearAll();
+        currentState = ENTER;
+        //currentState = new Phase2State7(bossbulletPool);
         currentState.enter(this);
 
     }
