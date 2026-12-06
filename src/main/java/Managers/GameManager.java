@@ -1,6 +1,8 @@
 package Managers;
 
 import Utils.GameTimer;
+import input.KeyBoardInput;
+import javafx.scene.input.KeyCode;
 import main.Game;
 import System.ScreenShake;
 
@@ -9,17 +11,78 @@ public class GameManager {
     public static final GameManager instance = new GameManager();
     private final ScreenShake screenShake = new ScreenShake();
 
+    private GameState gameState;
+    private GameState nextState;
+
 
     private double timer;
 
+    private double transitiontimer = 1;
+    private double transitiontime = 0;
+    private boolean startTransition;
+
     public GameManager(){
+        gameState = GameState.MENU;
         timer = 0;
+        startTransition = false;
     }
 
     public void update(double dt){
 
-        timer += dt;
+
+        switch (gameState) {
+            case GameState.MENU: {
+
+
+                if (KeyBoardInput.getInstance().isHeld(KeyCode.Z)) {
+                    StateTransition(GameState.PLAYING);
+                }
+                break;
+            }
+            case GameState.PLAYING: {
+                timer += dt;
+                break;
+            }
+        }
+
+            if (startTransition) {
+                transitiontime += dt;
+                if (transitiontime > transitiontimer){
+                    startTransition = false;
+                    transitiontime = 0;
+                }
+                if (transitiontime > (transitiontimer / 2) && gameState != nextState) {
+                    gameState = nextState;
+                }
+            }
+
+
+
+
+        if (gameState == GameState.PLAYING && KeyBoardInput.getInstance().isHeld(KeyCode.C)){
+            Game.INSTANCE.resetGame();
+            gameState = GameState.MENU;
+        }
+
+
+
+
         screenShake.update(dt);
+    }
+    // USE THIS IF WANT FADE
+    public void StateTransition(GameState state){
+        if (state == gameState) return;
+        nextState = state;
+        startTransition = true;
+    }
+
+    public void StateChange(GameState state){
+        nextState = state;
+        gameState = state;
+    }
+
+    public void GameReset(){
+        timer = 0;
     }
 
     public static GameManager getInstance() {
@@ -32,5 +95,17 @@ public class GameManager {
 
     public double getGameTime(){
         return timer;
+    }
+
+    public double getTransitiontime(){
+        return transitiontime;
+    }
+
+    public void setGameState(GameState gameState) {
+        this.gameState = gameState;
+    }
+
+    public GameState getGameState(){
+        return gameState;
     }
 }

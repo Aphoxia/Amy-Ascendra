@@ -77,6 +77,14 @@ public final class ParticleSystem {
         flash.reset(x,y,duration);
     }
 
+    public void resetParticleSystem() {
+        for (int i = active.size() - 1 ; i >= 0 ; i-- ) {
+            Flash flash = active.remove(i);
+            flash.active = false;
+            free.addLast(flash);
+        }
+    }
+
     private static final class Flash {
         double x , y ;
         double duration ;
@@ -137,6 +145,7 @@ public final class ParticleSystem {
             return Math.pow(1.0 - decayT, 2); // gradual fade to 0
         }
     }
+
 
 
 }

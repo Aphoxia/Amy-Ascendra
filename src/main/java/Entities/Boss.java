@@ -27,6 +27,7 @@ public class Boss extends Entity{
     private int maxHp;
     private int stateIndex = -1;
     private int prevstateIndex = -1;
+    private int prevprevstateIndex = -1;
     private BossState currentState;
     private final BossState PHASEEND= new PHASEEND(bulletPool);
 
@@ -52,6 +53,8 @@ public class Boss extends Entity{
     private int spriteIndex = 0;
     private int spriteCounter = 0;
     private int animationSpeed = 15;
+
+    private final BossState ENTER = new PHASEENTER(bossbulletPool);
 
 
 
@@ -87,7 +90,7 @@ public class Boss extends Entity{
                 new Phase3State2(bossbulletPool)
         );
 
-        currentState = new PHASEENTER(bossbulletPool);
+        currentState = ENTER;
         //TESTING
         //currentState = new Phase3State1(bossbulletPool);
     }
@@ -160,7 +163,7 @@ public class Boss extends Entity{
 
 
 
-        while (stateIndex == prevstateIndex){
+        while (stateIndex == prevstateIndex || stateIndex == prevprevstateIndex){
             switch (phase){
                 case PHASE1 -> stateIndex = Utility.RandomInt(0,5);
                 case PHASE2 -> stateIndex = Utility.RandomInt(6,12);
@@ -169,22 +172,15 @@ public class Boss extends Entity{
 
 
         }
-        //System.out.println(stateIndex);
+
 
         currentState = states.get(stateIndex);
+        prevprevstateIndex = prevstateIndex;
         prevstateIndex = stateIndex;
+
         currentState.enter(this);
 
-//        for (int checked = 0; checked < states.size(); checked++) {
-//            stateIndex = (stateIndex + 1) % states.size();
-//            BossState candidate = states.get(stateIndex);
-//
-//            if (!candidate.lowHpOnly() || getHpPercent() <= Phase2Threshold) {
-//                currentState = candidate;
-//                currentState.enter(this);
-//                return;
-//            }
-//        }
+
     }
 
     public void moveTo(double targetX, double targetY, double duration , Interpolator moveEasing) {
@@ -226,10 +222,26 @@ public class Boss extends Entity{
         }
     }
 
+    public void resetBoss(){
+        currentState.exit(this);
+        setX(Utility.shiftCordX(0));
+        setY(Utility.shiftCordY(800));
+
+        isMoving = false;
+
+        hp = Settings.BOSSHP;
+        phase = Phase.PHASE1;
+        currentState = ENTER;
+        bossbulletPool.clearAll();
+        currentState.enter(this);
+
+    }
+
     public double getHpPercent(){
         if (maxHp == 0) return 1;
         return (double) hp / maxHp;
     }
+
 
     public void setHp(int hp) {
         this.hp = hp;

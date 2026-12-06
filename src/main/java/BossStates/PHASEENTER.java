@@ -24,8 +24,8 @@ public class PHASEENTER implements BossState{
 
         spawners = List.of();
         actions = List.of(
-                new TimedAction(0.0, boss -> boss.moveTo(Utility.shiftCordX(0), Utility.shiftCordY(250), 5, Interpolator.EASE_OUT)),
-                new TimedAction(6, boss -> SoundManager.instance.playMusic("Sound/Music/BossTheme.wav"))
+                new TimedAction(2, boss -> boss.moveTo(Utility.shiftCordX(0), Utility.shiftCordY(250), 4, Interpolator.EASE_OUT)),
+                new TimedAction(5, boss -> SoundManager.instance.playMusic("Sound/Music/BossTheme.wav"))
         );
     }
 

@@ -26,11 +26,11 @@ public class UltimateBar {
     private boolean InUltimate;
     private final double drainRate;
 
-    private Image[] UltAnimation = new Image[30];
+    private Image[] UltAnimation = new Image[60];
 
     private int spriteIndex = 0;
     private int spriteCounter = 0;
-    private int animationSpeed = 2;
+    private int animationSpeed = 1;
 
 
 
@@ -41,7 +41,7 @@ public class UltimateBar {
         Instance = this;
         drainRate = -MAXULTENERGY / UlTDURATION;
 
-        for ( int i = 0 ; i < 30 ; i++){
+        for ( int i = 0 ; i < 60 ; i++){
             String number =  String.format("%02d", i);
             UltAnimation[i] = Utility.loadSprite("Images/UltAnimation/GlowStickAnimation_"+number+".png");
         }
@@ -102,6 +102,13 @@ public class UltimateBar {
         SoundManager.instance.play(SoundId.BOSSCLEARSCREEN);
         //System.out.println("RUN");
 
+    }
+
+    public void resetUltBar(){
+        currentEnergy = 0;
+        UlTtimer = 0;
+        InUltimate =  false;
+        Instance = this;
     }
 
     public boolean isInUltimate() {

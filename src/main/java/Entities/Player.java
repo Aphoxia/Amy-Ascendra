@@ -235,7 +235,23 @@ public class Player extends Entity{
         this.invincibleElapse  = UltimateBar.Instance.isInUltimate() ? ULTINVINCIBLE_TIME : INVINCIBLE_TIME;
     }
 
-    //GETTER SETTER FOR TESTING (WHY I HAVE TO WRITE TEST)
+    public void resetPlayer(){
+        left = false;
+        right = false;
+        up = false;
+        down = false;
+
+        shotting = false;
+        focus = false;
+
+        hitpoint = maxHitPoint;
+        setX(640);
+        setY(Settings.VERTICAL_RESOLUTION * 6 / 8);
+
+        bulletPool.clearAll();
+    }
+
+
 
     public void setDirectionX(int xDir){
         this.xDir = xDir;
