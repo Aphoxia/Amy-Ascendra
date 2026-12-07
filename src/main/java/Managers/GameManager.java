@@ -14,6 +14,8 @@ public class GameManager {
     private GameState gameState;
     private GameState nextState;
 
+    public int Score;
+
 
     private double timer;
 
@@ -84,6 +86,7 @@ public class GameManager {
 
     public void GameReset(){
         timer = 0;
+        Score = 0;
     }
 
     public static GameManager getInstance() {
@@ -108,5 +111,9 @@ public class GameManager {
 
     public GameState getGameState(){
         return gameState;
+    }
+
+    public int getScore(){
+        return Score;
     }
 }

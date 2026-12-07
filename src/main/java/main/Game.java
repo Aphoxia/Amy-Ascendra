@@ -77,6 +77,7 @@ public class Game extends AnimationTimer{
     private Border border = new Border();
     private UltimateBar ultimateBar = new UltimateBar();
     private ScreenFade screenFade = new ScreenFade();
+    private GameStatUI gameStatUI = new GameStatUI();
 
     private MainMenu mainMenu = new MainMenu();
 
@@ -249,6 +250,7 @@ public class Game extends AnimationTimer{
     private void renderUI(GraphicsContext gc){
         border.render(gc);
         healthbar.render(gc);
+        gameStatUI.render(gc);
         ultimateBar.render(gc);
 
 

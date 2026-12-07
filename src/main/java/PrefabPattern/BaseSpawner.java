@@ -94,8 +94,8 @@ public class BaseSpawner extends Entity {
 
     public void StopObject() {
         bulletSpawner.stop();
+        if (sprite != null && active) ParticleSystem.INSTANCE.flashCircle(x, y,  1);
         active = false;
-        if (sprite != null) ParticleSystem.INSTANCE.flashCircle(x, y,  1);
     }
 
 

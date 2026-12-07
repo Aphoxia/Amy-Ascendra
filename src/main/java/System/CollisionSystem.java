@@ -64,6 +64,7 @@ public class CollisionSystem {
                 b.setActive(false);
                 int damage = UltimateBar.Instance.isInUltimate() ? 30 : 15;
                 boss.setHp(boss.getHp() - damage);
+                GameManager.instance.Score += UltimateBar.Instance.isInUltimate() ? 10 : 5;
 
             }
 
