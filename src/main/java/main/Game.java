@@ -165,9 +165,7 @@ public class Game extends AnimationTimer{
 
 
     private void render() {
-        bloom1.setInput(glow1);
-        double width = canvas.getWidth();
-        double height = canvas.getHeight();
+
 
         switch (GameManager.instance.getGameState()) {
             case GameState.MENU: {
@@ -175,36 +173,13 @@ public class Game extends AnimationTimer{
                 break;
             }
             case GameState.PLAYING: {
-                gc.save();
-                gc.setImageSmoothing(false); //FOR PIXEL ART
-                gc.setFill(Color.rgb(72, 86, 125));
-                gc.fillRect(0, 0, width, height);
-
-                gc.translate(GameManager.getInstance().getScreenShake().getX(), (GameManager.getInstance().getScreenShake().getY()));
-
-                background.render(gc);
-
-
-                boss.render(gc);
-
-                //gc.setEffect(bloom2);
-                playerbulletPool.renderAll(gc);
-
-                player.render(gc);
-                bossBulletPool.renderAll(gc);
-
-                //gc.setEffect(bloom1); // THE REASON WHY ITS LAGGY WHEN PRESS ULT ( WRITE THIS SO I DONT FORGET )
-                ParticleSystem.INSTANCE.render(gc);
-                canvas.setEffect(bloom);
-
-
-                gc.restore();
-
-                //UI
+                RenderGame(gc);
                 renderUI(gc);
                 break;
+            } case GameState.WIN:{
+                RenderGame(gc);
+                renderUI(gc);
             }
-
         }
         screenFade.render(gc);
     }
@@ -220,23 +195,13 @@ public class Game extends AnimationTimer{
                 break;
             }
             case GameState.PLAYING: {
-
-                background.update(dt);
-
-
-                boss.update(dt);
-                playerbulletPool.updateAll(dt);
-                player.update(dt);
-                bossBulletPool.updateAll(dt);
-
-                ParticleSystem.INSTANCE.update(dt);
-
-                CollisionSystem.CheckPlayerHit(bossBulletPool, player);
-                CollisionSystem.CheckBossHit(playerbulletPool, boss);
-
-                //UI
+                UpdateGame(dt);
                 updateUI(dt);
+
                 break;
+            }case GameState.WIN:{
+                UpdateGame(dt);
+                updateUI(dt);
             }
         }
 
@@ -252,6 +217,55 @@ public class Game extends AnimationTimer{
         healthbar.render(gc);
         gameStatUI.render(gc);
         ultimateBar.render(gc);
+
+
+    }
+
+    private void RenderGame(GraphicsContext gc){
+
+        bloom1.setInput(glow1);
+        double width = canvas.getWidth();
+        double height = canvas.getHeight();
+
+        gc.save();
+        gc.setImageSmoothing(false);
+        gc.setFill(Color.rgb(72, 86, 125));
+        gc.fillRect(0, 0, width, height);
+
+        gc.translate(GameManager.getInstance().getScreenShake().getX(), (GameManager.getInstance().getScreenShake().getY()));
+
+        background.render(gc);
+
+
+        boss.render(gc);
+
+        //gc.setEffect(bloom2);
+        playerbulletPool.renderAll(gc);
+
+        player.render(gc);
+        bossBulletPool.renderAll(gc);
+
+        //gc.setEffect(bloom1); // THE REASON WHY ITS LAGGY WHEN PRESS ULT ( WRITE THIS SO I DONT FORGET )
+        ParticleSystem.INSTANCE.render(gc);
+        canvas.setEffect(bloom);
+
+
+        gc.restore();
+    }
+
+    private void UpdateGame(double dt){
+        background.update(dt);
+
+
+        boss.update(dt);
+        playerbulletPool.updateAll(dt);
+        player.update(dt);
+        bossBulletPool.updateAll(dt);
+
+        ParticleSystem.INSTANCE.update(dt);
+
+        CollisionSystem.CheckPlayerHit(bossBulletPool, player);
+        CollisionSystem.CheckBossHit(playerbulletPool, boss);
 
 
     }

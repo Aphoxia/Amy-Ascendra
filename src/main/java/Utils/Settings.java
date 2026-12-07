@@ -15,7 +15,7 @@ public class Settings {
 
     //STAT
     public static final int BOSSHP= 150000;
-    public static final int PLAYERHITPOINT = 30;
+    public static final int PLAYERHITPOINT = 25;
 
 
 

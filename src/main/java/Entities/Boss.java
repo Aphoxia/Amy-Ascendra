@@ -2,7 +2,10 @@ package Entities;
 
 import BossStates.*;
 import Managers.GameManager;
+import Managers.GameState;
+import Managers.SoundManager;
 import ProjectiesLogic.BulletPool;
+import Sound.SoundId;
 import Utils.Settings;
 import Utils.Utility;
 import javafx.animation.Interpolator;
@@ -42,6 +45,7 @@ public class Boss extends Entity{
         PHASE1,
         PHASE2,
         PHASE3,
+        DEATH
     }
 
     private Phase phase;
@@ -57,6 +61,7 @@ public class Boss extends Entity{
     private int animationSpeed = 15;
 
     private final BossState ENTER = new PHASEENTER(bossbulletPool);
+    private final BossState PHASEDEATH = new PHASEDEATH(bossbulletPool);
 
 
 
@@ -98,6 +103,7 @@ public class Boss extends Entity{
     }
 
     public void render(GraphicsContext gc){
+        if (phase == Phase.DEATH) return;
 
         renderRing(gc);
         gc.save();
@@ -136,6 +142,7 @@ public class Boss extends Entity{
     }
 
     public void update(double dt) {
+        if (phase == Phase.DEATH) return;
         updateMovement(dt);
         ringRotation += (dt * rotateSpeed);
 
@@ -151,6 +158,7 @@ public class Boss extends Entity{
         }
 
         if (getHpPercent() < Phase2Threshold && phase == Phase.PHASE1){
+            GameManager.instance.Score += 20000;
             currentState.exit(this);
             phase = Phase.PHASE2;
             bossbulletPool.clearAll();
@@ -159,11 +167,25 @@ public class Boss extends Entity{
         }
 
         if (getHpPercent() < Phase3Threshold && phase == Phase.PHASE2){
+            GameManager.instance.Score += 30000;
             currentState.exit(this);
             phase = Phase.PHASE3;
             bossbulletPool.clearAll();
             currentState = PHASEEND;
             currentState.enter(this);
+        }
+
+        if (getHpPercent() < 0 && phase == Phase.PHASE3){
+            GameManager.instance.Score += 40000;
+            currentState.exit(this);
+            phase = Phase.DEATH;
+            bossbulletPool.clearAll();
+            currentState = PHASEDEATH;
+            currentState.enter(this);
+            SoundManager.instance.play(SoundId.BOSSCLEARSCREEN);
+            SoundManager.instance.stopMusic();
+           GameManager.getInstance().getScreenShake().trigger(.25 , 18);
+           GameManager.instance.StateChange(GameState.WIN);
         }
 
         //System.out.println(getHpPercent());
