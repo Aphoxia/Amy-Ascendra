@@ -21,7 +21,7 @@ public class UltimateBar {
     public static UltimateBar Instance;
 
     private final double MAXULTENERGY = 50;
-    private double GAINULTRATE = 10;
+    private double GAINULTRATE = 1;
     private double currentEnergy;
 
     private final double UlTDURATION = 30;
