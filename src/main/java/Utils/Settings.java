@@ -4,7 +4,7 @@ public class Settings {
     //SETTINGS
     public static final int HORIZONTAL_RESOLUTION = 1280;
     public static final int VERTICAL_RESOLUTION = 720;
-    public static final int FPS = 120;
+    public static final int FPS = 60;
     public static final int UPS = 60;
     public static final int PIXELSCALE = 1;
 
@@ -14,7 +14,8 @@ public class Settings {
 
 
     //STAT
-    public static final int BOSSHP= 75000;
+    public static final int BOSSHP= 150000;
+    public static final int PLAYERHITPOINT = 25;
 
 
 

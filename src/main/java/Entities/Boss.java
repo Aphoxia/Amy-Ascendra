@@ -2,11 +2,15 @@ package Entities;
 
 import BossStates.*;
 import Managers.GameManager;
+import Managers.GameState;
+import Managers.SoundManager;
 import ProjectiesLogic.BulletPool;
+import Sound.SoundId;
 import Utils.Settings;
 import Utils.Utility;
 import javafx.animation.Interpolator;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 import java.util.List;
@@ -26,18 +30,22 @@ public class Boss extends Entity{
     private int maxHp;
     private int stateIndex = -1;
     private int prevstateIndex = -1;
+    private int prevprevstateIndex = -1;
     private BossState currentState;
     private final BossState PHASEEND= new PHASEEND(bulletPool);
 
     private final double AmpetudeSwing = 2;
     private final double AmpetudeSwingTime = 4;
 
-    private Interpolator moveEasing;
+    private Image ringImage = Utility.loadSprite("Images/Boss/Ring.png");
+    private double ringRotation = 0;
+    private double rotateSpeed = 180;
 
     private enum Phase{
         PHASE1,
         PHASE2,
         PHASE3,
+        DEATH
     }
 
     private Phase phase;
@@ -46,6 +54,14 @@ public class Boss extends Entity{
     private double targetX, targetY;
     private double moveDuration, moveElapsed;
     private boolean isMoving;
+
+    private final Image[] sprites = new Image[4];
+    private int spriteIndex = 0;
+    private int spriteCounter = 0;
+    private int animationSpeed = 15;
+
+    private final BossState ENTER = new PHASEENTER(bossbulletPool);
+    private final BossState PHASEDEATH = new PHASEDEATH(bossbulletPool);
 
 
 
@@ -57,6 +73,11 @@ public class Boss extends Entity{
         maxHp = Settings.BOSSHP;
         this.bossbulletPool = bossbulletPool;
         phase = Phase.PHASE1;
+
+        sprites[0] = Utility.loadSprite("Images/Boss/ConstellaAnit1.png");
+        sprites[1] = Utility.loadSprite("Images/Boss/ConstellaAnit2.png");
+        sprites[2] = Utility.loadSprite("Images/Boss/ConstellaAnit3.png");
+        sprites[3] = Utility.loadSprite("Images/Boss/ConstellaAnit4.png");
 
         states = List.of(
                 new Phase1State1(bossbulletPool),
@@ -71,30 +92,59 @@ public class Boss extends Entity{
                 new Phase2State4(bossbulletPool),
                 new Phase2State5(bossbulletPool),
                 new Phase2State6(bossbulletPool),
+                new Phase2State7(bossbulletPool),
                 new Phase2_3Shared(bossbulletPool),
                 new Phase3State1(bossbulletPool),
                 new Phase3State2(bossbulletPool)
         );
 
-        currentState = new PHASEENTER(bossbulletPool);
+        currentState = new Phase2State7(bossbulletPool);
         //TESTING
-        //currentState = new Phase2State5(bossbulletPool);
     }
 
     public void render(GraphicsContext gc){
+        if (phase == Phase.DEATH) return;
 
+        renderRing(gc);
         gc.save();
+        gc.setImageSmoothing(false);
 
-        gc.setFill(Color.RED);
-        gc.fillRect(x - 32, y - 32 , 64 , 64);
+        gc.drawImage(sprites[spriteIndex],x-96,y-96,192,192);
+        spriteCounter++;
+
+        if (spriteCounter >= animationSpeed) {
+            spriteIndex++;
+
+            // Loop back to the first image (0) after the 4th image (3)
+            if (spriteIndex >= sprites.length) {
+                spriteIndex = 0;
+            }
+
+            spriteCounter = 0; // Reset counter
+
+        }
         currentState.render(gc);
+
 
         gc.restore();
 
     }
 
+    private void renderRing(GraphicsContext gc){
+        gc.save();
+
+        gc.setImageSmoothing(true);
+        gc.setGlobalAlpha(.75);
+        gc.translate(x,y);
+        gc.rotate(ringRotation);
+        gc.drawImage(ringImage,-128 , -128,256,256);
+        gc.restore();
+    }
+
     public void update(double dt) {
+        if (phase == Phase.DEATH) return;
         updateMovement(dt);
+        ringRotation += (dt * rotateSpeed);
 
         if (currentState == null) {
             advanceState();
@@ -108,6 +158,7 @@ public class Boss extends Entity{
         }
 
         if (getHpPercent() < Phase2Threshold && phase == Phase.PHASE1){
+            GameManager.instance.Score += 20000;
             currentState.exit(this);
             phase = Phase.PHASE2;
             bossbulletPool.clearAll();
@@ -116,11 +167,25 @@ public class Boss extends Entity{
         }
 
         if (getHpPercent() < Phase3Threshold && phase == Phase.PHASE2){
+            GameManager.instance.Score += 30000;
             currentState.exit(this);
             phase = Phase.PHASE3;
             bossbulletPool.clearAll();
             currentState = PHASEEND;
             currentState.enter(this);
+        }
+
+        if (getHpPercent() < 0 && phase == Phase.PHASE3){
+            GameManager.instance.Score += 40000;
+            currentState.exit(this);
+            phase = Phase.DEATH;
+            bossbulletPool.clearAll();
+            currentState = PHASEDEATH;
+            currentState.enter(this);
+            SoundManager.instance.play(SoundId.BOSSCLEARSCREEN);
+            SoundManager.instance.stopMusic();
+           GameManager.getInstance().getScreenShake().trigger(.25 , 18);
+           GameManager.instance.StateChange(GameState.WIN);
         }
 
         //System.out.println(getHpPercent());
@@ -134,40 +199,33 @@ public class Boss extends Entity{
 
 
 
-        while (stateIndex == prevstateIndex){
+        while (stateIndex == prevstateIndex || stateIndex == prevprevstateIndex){
             switch (phase){
                 case PHASE1 -> stateIndex = Utility.RandomInt(0,5);
-                case PHASE2 -> stateIndex = Utility.RandomInt(6,12);
-                case PHASE3 -> stateIndex = Utility.RandomInt(12,14);
+                case PHASE2 -> stateIndex = Utility.RandomInt(6,13);
+                case PHASE3 -> stateIndex = Utility.RandomInt(13,15);
             }
 
 
         }
-        //System.out.println(stateIndex);
+
 
         currentState = states.get(stateIndex);
+        prevprevstateIndex = prevstateIndex;
         prevstateIndex = stateIndex;
+
         currentState.enter(this);
 
-//        for (int checked = 0; checked < states.size(); checked++) {
-//            stateIndex = (stateIndex + 1) % states.size();
-//            BossState candidate = states.get(stateIndex);
-//
-//            if (!candidate.lowHpOnly() || getHpPercent() <= Phase2Threshold) {
-//                currentState = candidate;
-//                currentState.enter(this);
-//                return;
-//            }
-//        }
+
     }
 
     public void moveTo(double targetX, double targetY, double duration , Interpolator moveEasing) {
+
         this.targetX = targetX;
         this.targetY = targetY;
         this.startX = x;
         this.startY = y;
         this.moveDuration = duration;
-        this.moveEasing = moveEasing;
         this.moveElapsed = 0;
         this.isMoving = true;
 
@@ -179,6 +237,13 @@ public class Boss extends Entity{
     }
 
     public void moveToRandom(double duration){
+
+        double Xcord = Utility.RandomDouble(-200,200);
+        double Ycord = Utility.RandomDouble(50,300);
+        while (Utility.Distance(Xcord - x , Ycord - y) < 100){
+            Xcord = Utility.RandomDouble(-200,200);
+            Ycord = Utility.RandomDouble(50,300);
+        }
         moveTo(Utility.shiftCordX(Utility.RandomDouble(-200,200)), Utility.shiftCordY(Utility.RandomDouble(50,300)), duration, Interpolator.EASE_BOTH);
     }
 
@@ -200,10 +265,27 @@ public class Boss extends Entity{
         }
     }
 
+    public void resetBoss(){
+        currentState.exit(this);
+        setX(Utility.shiftCordX(0));
+        setY(Utility.shiftCordY(800));
+
+        isMoving = false;
+
+        hp = Settings.BOSSHP;
+        phase = Phase.PHASE1;
+        bossbulletPool.clearAll();
+        currentState = ENTER;
+        //currentState = new Phase2State7(bossbulletPool);
+        currentState.enter(this);
+
+    }
+
     public double getHpPercent(){
         if (maxHp == 0) return 1;
         return (double) hp / maxHp;
     }
+
 
     public void setHp(int hp) {
         this.hp = hp;

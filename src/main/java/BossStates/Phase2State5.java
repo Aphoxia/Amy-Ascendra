@@ -2,8 +2,10 @@ package BossStates;
 
 import Entities.Boss;
 import Entities.Player;
+import Managers.SoundManager;
 import PrefabPattern.*;
 import ProjectiesLogic.*;
+import Sound.SoundId;
 import SpriteLoader.BulletType;
 import SpriteLoader.SpriteLoader;
 import Utils.TimedAction;
@@ -12,6 +14,8 @@ import javafx.animation.Interpolator;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import System.CollisionSystem;
+import javafx.scene.paint.Color;
+import System.ParticleSystem;
 
 
 import java.util.List;
@@ -54,6 +58,7 @@ public class Phase2State5 implements BossState{
                 }),
                 new TimedAction(14, boss -> {
                     Star1.StartSpawn();
+                    SoundManager.instance.play(SoundId.SPAWNSFX1);
                 }),
                 new TimedAction(18, boss -> {
                     DisableAllSpawner();
@@ -110,6 +115,8 @@ public class Phase2State5 implements BossState{
     public void exit(Boss boss) {
         for (BaseSpawner spawner : spawners) {
             spawner.StopSpawn();
+            ParticleSystem.INSTANCE.flashCircle(spawner.getx(), spawner.gety(),3);
+
         }
     }
 

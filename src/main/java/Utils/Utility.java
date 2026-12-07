@@ -2,6 +2,7 @@ package Utils;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.WritableImage;
+import javafx.scene.text.Font;
 
 import java.util.Random;
 
@@ -50,6 +51,12 @@ public class Utility {
     public static double easeOutCubic(double t) {
         t = Math.max(0.0, Math.min(1.0, t));
         return 1.0 - Math.pow(1.0 - t, 3.0);
+    }
+
+    public static Font loadFont(String resourcePath , int Size){
+        Font newFont = Font.loadFont(Utility.class.getResourceAsStream(resourcePath),
+                Size);
+        return newFont;
     }
 
 

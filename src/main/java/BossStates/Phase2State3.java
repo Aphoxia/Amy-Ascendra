@@ -113,7 +113,7 @@ public class Phase2State3 implements BossState{
                 new TimedAction( 5.5 , boss -> {
                     bouncespawner1.StartSpawn();
                     boss.moveToRandom(3.5);}),
-                new TimedAction( 13 , boss -> DAllSpawner())
+                new TimedAction( 13 , boss -> DisableAllSpawner())
         );
     }
     @Override
@@ -122,11 +122,12 @@ public class Phase2State3 implements BossState{
         nextAction = 0;
 
         for (BaseSpawner spawner : spawners) {
-            spawner.StopSpawn();
-            spawner.StopObject();
             if (spawner instanceof IResetMove iResetMove){
                 iResetMove.ResetMove();
             }
+            spawner.StopSpawn();
+            spawner.StopObject();
+
         }
     }
 
