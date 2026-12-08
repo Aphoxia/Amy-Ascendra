@@ -26,7 +26,7 @@ public class GameWinScreen {
 
     public void updateLogic(double dt){
         if (elapsed >= 3 && !Songplayed){
-            SoundManager.instance.playMusic("Sound/Music/GameOverSong.wav");
+            SoundManager.instance.playMusic("Sound/Music/WinningSong.wav");
             Songplayed = true;
             GameManager.instance.Cantrasition = true;
             GameFinishScreen.INSTANCE.start();

@@ -20,7 +20,7 @@ public class Settings {
 
 
     //DEBUG SETTING
-    public static final boolean DEBUG_DRAW_HITBOXES = false;
+    public static final boolean DEBUG_DRAW_HITBOXES = true;
     public static final boolean DEBUG_PLAYER_HIT = false;
     public static final boolean DEBUG_BULLET_POOLCOUNT = false;
 

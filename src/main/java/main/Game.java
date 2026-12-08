@@ -221,7 +221,6 @@ public class Game extends AnimationTimer{
             }
         }
 
-        System.out.println(Player.Instance.getx());
 
 
     }
@@ -231,9 +230,9 @@ public class Game extends AnimationTimer{
 
     private void renderUI(GraphicsContext gc){
         border.render(gc);
+        ultimateBar.render(gc);
         healthbar.render(gc);
         gameStatUI.render(gc);
-        ultimateBar.render(gc);
 
 
     }

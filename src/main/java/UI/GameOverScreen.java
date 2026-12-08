@@ -24,6 +24,7 @@ public class GameOverScreen {
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, Settings.HORIZONTAL_RESOLUTION, Settings.VERTICAL_RESOLUTION);
         gc.drawImage(sprite, Player.Instance.getx() - 64 ,Player.Instance.gety() - 64,128,128);
+        gc.restore();
 
     }
     public void update(double dt){

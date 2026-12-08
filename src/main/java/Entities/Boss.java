@@ -278,11 +278,11 @@ public class Boss extends Entity{
         hp = Settings.BOSSHP;
         phase = Phase.PHASE1;
         bossbulletPool.clearAll();
-        currentState = ENTER;
-        isAlive = false;
+//        currentState = ENTER;
+//        isAlive = false;
 
-        //currentState = new Phase2State7(bossbulletPool);
-        //isAlive = true
+        currentState = new Phase3State3(bossbulletPool);
+        isAlive = true;
 
         currentState.enter(this);
     }

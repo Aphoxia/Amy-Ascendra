@@ -194,7 +194,7 @@ public class Phase2State3 implements BossState{
         SpawnerConfig spawnerConfig4 = new SpawnerConfig(270 , 0 , 0 , 0, 1, 2);
 
         Image image = SpriteLoader.loadSprite("Images/Bullets/BulletSpriteSheet.png",32,32,13,0);
-        double vy = 200;
+
         double Size=  32;
         StarSpawner1 = new BoundSpawner(Utility.shiftCordX(-270) ,Utility.shiftCordY(-360), Size , .5 , pool,true ,image , 120, config2 , pattern2, spawnerConfig4,90,0);
         StarSpawner2 = new BoundSpawner(Utility.shiftCordX(270) ,Utility.shiftCordY(360), Size , .5 , pool,true ,image , 120, config2 , pattern2, spawnerConfig2,-90,0);

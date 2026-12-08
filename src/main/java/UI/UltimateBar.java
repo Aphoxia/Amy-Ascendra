@@ -13,7 +13,6 @@ import javafx.scene.effect.BlendMode;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
 
 import static java.lang.Math.*;
 
@@ -22,7 +21,7 @@ public class UltimateBar {
     public static UltimateBar Instance;
 
     private final double MAXULTENERGY = 50;
-    private double GAINULTRATE = 1;
+    private double GAINULTRATE = 30;
     private double currentEnergy;
 
     private final double UlTDURATION = 30;
@@ -36,6 +35,9 @@ public class UltimateBar {
     private Image UltBarBorder = Utility.loadSprite("Images/UltBar/UltimateBarBorder.png");
     private Image UltBarDetail = Utility.loadSprite("Images/UltBar/UltimateBarDetail.png");
     private Image UltBarText = Utility.loadSprite("Images/UltBar/UltimateBarText.png");
+    private Image UltDetail1 = Utility.loadSprite("Images/UltBar/Concert.png");
+    private Image EdgeGradient = Utility.loadSprite("Images/UltBar/EdgeGradient.png");
+
 
 
 
@@ -89,10 +91,11 @@ public class UltimateBar {
         if (!InUltimate) return;
         gc.save();
         double ultelapse = Math.min(1.0, Math.min(UlTtimer * 0.5 , 30.0 - UlTtimer));
-        double rightX = Utility.easeOutCubic(ultelapse);
+        double Offset = Utility.easeOutCubic(ultelapse);
         System.out.println(spriteIndex);
-        gc.drawImage(UltAnimation[spriteIndex], Settings.HORIZONTAL_RESOLUTION - (300 * rightX), 420, 300, 300);
-        gc.drawImage(UltAnimation[spriteIndex], 300 * rightX, 420, -300, 300);
+        gc.drawImage(UltAnimation[spriteIndex], Settings.HORIZONTAL_RESOLUTION - (300 * Offset), 420, 300, 300);
+        gc.drawImage(UltAnimation[spriteIndex], 300 * Offset, 420, -300, 300);
+        gc.drawImage(UltDetail1,0,-710 + (Offset * 700) + Math.sin(GameManager.instance.getGameTime() * PI / 2) * 10,1280,720);
         spriteCounter++;
 
         if (spriteCounter >= animationSpeed) {
@@ -110,6 +113,10 @@ public class UltimateBar {
         Color overlayPaint = floor(UlTtimer) % 2 == 0 ? Color.color(0.859, 0.753, 0.467) : Color.color(0.596, 0.141, 0.831);
         gc.setFill(overlayPaint);
         gc.fillRect(0,0,1280,720);
+
+        gc.setGlobalBlendMode(BlendMode.ADD);
+        gc.setGlobalAlpha(ultelapse);
+        gc.drawImage(EdgeGradient,0,0,1280,720);
         gc.restore();
     }
 
