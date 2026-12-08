@@ -2,6 +2,7 @@ package UI;
 
 import Entities.Boss;
 import Managers.GameManager;
+import Managers.GameState;
 import Managers.SoundManager;
 import Sound.SoundId;
 import Utils.Settings;
@@ -21,7 +22,7 @@ public class UltimateBar {
     public static UltimateBar Instance;
 
     private final double MAXULTENERGY = 50;
-    private double GAINULTRATE = 1;
+    private double GAINULTRATE = 20;
     private double currentEnergy;
 
     private final double UlTDURATION = 30;
@@ -114,6 +115,7 @@ public class UltimateBar {
     }
 
     public void playULTIMATE(){
+        if (GameManager.instance.getGameState() != GameState.PLAYING) return;
         InUltimate = true;
         SoundManager.instance.playMusic("Sound/Music/AmyTheme.wav");
         Boss.instance.getbossbulletPool().clearAll();

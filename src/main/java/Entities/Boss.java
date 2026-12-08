@@ -11,7 +11,7 @@ import Utils.Utility;
 import javafx.animation.Interpolator;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
+import System.ParticleSystem;
 
 import java.util.List;
 
@@ -184,8 +184,9 @@ public class Boss extends Entity{
             currentState.enter(this);
             SoundManager.instance.play(SoundId.BOSSCLEARSCREEN);
             SoundManager.instance.stopMusic();
-           GameManager.getInstance().getScreenShake().trigger(.25 , 18);
-           GameManager.instance.StateChange(GameState.WIN);
+            GameManager.getInstance().getScreenShake().trigger(.25 , 18);
+            GameManager.instance.StateChange(GameState.WIN);
+            ParticleSystem.INSTANCE.flashCircle(x,y,2,512);
         }
 
         //System.out.println(getHpPercent());

@@ -174,6 +174,7 @@ public class Game extends AnimationTimer{
             }
             case GameState.PLAYING: {
                 RenderGame(gc);
+                ParticleSystem.INSTANCE.render(gc);
                 renderUI(gc);
                 break;
             } case GameState.WIN:{
@@ -196,6 +197,7 @@ public class Game extends AnimationTimer{
             }
             case GameState.PLAYING: {
                 UpdateGame(dt);
+
                 updateUI(dt);
 
                 break;

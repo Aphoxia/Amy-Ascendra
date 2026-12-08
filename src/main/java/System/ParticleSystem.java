@@ -12,6 +12,9 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Random;
 
+import static java.lang.Math.clamp;
+import static java.lang.Math.max;
+
 public final class ParticleSystem {
 
 
@@ -74,8 +77,15 @@ public final class ParticleSystem {
     public void flashCircle(
             double x, double y, double duration) {
         Flash flash = obtain();
-        flash.reset(x,y,duration);
+        flash.reset(x,y,duration,256);
     }
+
+    public void flashCircle(
+            double x, double y, double duration, int Size) {
+        Flash flash = obtain();
+        flash.reset(x,y,duration,Size);
+    }
+
 
     public void resetParticleSystem() {
         for (int i = active.size() - 1 ; i >= 0 ; i-- ) {
@@ -90,11 +100,13 @@ public final class ParticleSystem {
         double duration ;
         double age ;
         boolean active;
+        int Size;
         private Image sprite = SpriteLoader.loadSprite("Images/Bullets/HitTestSprite.png",128, 128,0,0);
 
-        void reset(double x , double y , double duration){
+        void reset(double x , double y , double duration, int Size){
             this.x = x;
             this.y = y;
+            this.Size = Size;
             age = 0;
             this.duration = duration;
             active = true;
@@ -119,19 +131,17 @@ public final class ParticleSystem {
             if (!active) return;
 
             gc.save();
-            double t = Math.min(age / duration, 1.0);
             double alpha = flashEnvelope(age, 0.02, duration);
 
 
 
-            gc.setImageSmoothing(false);
+            gc.setImageSmoothing(true);
 
-            double Size = alpha * 256;
+            double Sizet = alpha * Size;
 
-            gc.drawImage(sprite,x - Size / 2, y - Size / 2,Size,Size);
+            gc.drawImage(sprite,x - Sizet / 2, y - Sizet / 2,Sizet,Sizet);
 
-
-            gc.restore();;
+            gc.restore();
         }
 
         private double flashEnvelope(double age, double attack, double duration) {
@@ -142,7 +152,7 @@ public final class ParticleSystem {
             }
 
             double decayT = (age - attack) / (duration - attack);
-            return Math.pow(1.0 - decayT, 2); // gradual fade to 0
+            return clamp(Math.pow(1.0 - decayT, 2),0,1); // gradual fade to 0
         }
     }
 

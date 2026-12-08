@@ -21,12 +21,14 @@ public class GameManager {
 
     private double transitiontimer = 1;
     private double transitiontime = 0;
+    public boolean Cantrasition;
     private boolean startTransition;
 
     public GameManager(){
         gameState = GameState.MENU;
         timer = 0;
         startTransition = false;
+        Cantrasition = true;
     }
 
     public void update(double dt){
@@ -38,12 +40,35 @@ public class GameManager {
 
                 if (KeyBoardInput.getInstance().isHeld(KeyCode.Z)) {
                     StateTransition(GameState.PLAYING);
+                    Cantrasition = false;
                     Game.INSTANCE.resetGame();
+
                 }
                 break;
             }
             case GameState.PLAYING: {
                 timer += dt;
+                break;
+            }
+
+            case GameState.GAMEOVER: {
+                if (KeyBoardInput.getInstance().isHeld(KeyCode.Z) && Cantrasition) {
+                    StateTransition(GameState.PLAYING);
+                    Cantrasition = false;
+                    Game.INSTANCE.resetGame();
+                }
+                if (KeyBoardInput.getInstance().isHeld(KeyCode.X) && Cantrasition) {
+                    StateTransition(GameState.MENU);
+                    Cantrasition = false;
+                }
+                break;
+            }
+
+            case GameState.WIN: {
+                if (KeyBoardInput.getInstance().isHeld(KeyCode.X) && Cantrasition) {
+                    StateTransition(GameState.MENU);
+                    Cantrasition = false;
+                }
                 break;
             }
         }
@@ -61,7 +86,7 @@ public class GameManager {
 
 
 
-
+        //TEST
         if (gameState == GameState.PLAYING && KeyBoardInput.getInstance().isHeld(KeyCode.C)){
             Game.INSTANCE.resetGame();
             gameState = GameState.MENU;
