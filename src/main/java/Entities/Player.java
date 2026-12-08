@@ -1,6 +1,8 @@
 package Entities;
 
 import Managers.GameManager;
+import Managers.GameState;
+import Managers.SoundManager;
 import PrefabPattern.BaseSpawner;
 import ProjectiesLogic.*;
 import Sound.SoundId;
@@ -169,8 +171,7 @@ public class Player extends Entity{
         double coreX = x - 3;
         double coreY = y - 3;
 
-//        gc.setFill(Color.RED);
-//        gc.fillOval(coreX , coreY, coreSize, coreSize);
+
             gc.drawImage(HitboxSprite,coreX,coreY);
     }
         gc.restore();
@@ -179,6 +180,13 @@ public class Player extends Entity{
     private void logicUpdate(double dt){
         focus = KeyBoardInput.getInstance().isHeld(KeyCode.SHIFT);
         invincibleElapse = max(0,invincibleElapse - dt);
+        if (hitpoint == 0){
+            GameManager.getInstance().getScreenShake().trigger(.50 , 100);
+            SoundManager.instance.stopMusic();
+            GameManager.instance.setGameState(GameState.GAMEOVER);
+            SoundManager.instance.play(SoundId.PLAYERDEAD);
+
+        }
     }
 
     private void updatePos(double dt) {

@@ -22,7 +22,7 @@ public class UltimateBar {
     public static UltimateBar Instance;
 
     private final double MAXULTENERGY = 50;
-    private double GAINULTRATE = 20;
+    private double GAINULTRATE = 1;
     private double currentEnergy;
 
     private final double UlTDURATION = 30;
@@ -63,7 +63,6 @@ public class UltimateBar {
     public void update(double dt){
         double Rate  = InUltimate ? drainRate : GAINULTRATE;
         currentEnergy = min((currentEnergy +  (Rate * dt)) , MAXULTENERGY);
-        //System.out.println(currentEnergy);
 
         if (!InUltimate && KeyBoardInput.getInstance().isHeld(KeyCode.X) && currentEnergy >= MAXULTENERGY){
             playULTIMATE();

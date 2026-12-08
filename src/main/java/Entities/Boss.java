@@ -26,6 +26,7 @@ public class Boss extends Entity{
     private final double Phase2Threshold = 0.70;
     private final double Phase3Threshold = 0.30;
 
+    private boolean isAlive ;
     private int hp;
     private int maxHp;
     private int stateIndex = -1;
@@ -187,6 +188,7 @@ public class Boss extends Entity{
             GameManager.getInstance().getScreenShake().trigger(.25 , 18);
             GameManager.instance.StateChange(GameState.WIN);
             ParticleSystem.INSTANCE.flashCircle(x,y,2,512);
+            isAlive = false;
         }
 
         //System.out.println(getHpPercent());
@@ -277,9 +279,12 @@ public class Boss extends Entity{
         phase = Phase.PHASE1;
         bossbulletPool.clearAll();
         currentState = ENTER;
-        //currentState = new Phase2State7(bossbulletPool);
-        currentState.enter(this);
+        isAlive = false;
 
+        //currentState = new Phase2State7(bossbulletPool);
+        //isAlive = true
+
+        currentState.enter(this);
     }
 
     public double getHpPercent(){
@@ -298,5 +303,13 @@ public class Boss extends Entity{
 
     public BulletPool getbossbulletPool(){
         return bossbulletPool;
+    }
+
+    public boolean isAlive(){
+        return isAlive;
+    }
+
+    public void setAlive(boolean isAlive){
+        this.isAlive = isAlive;
     }
 }

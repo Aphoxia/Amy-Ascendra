@@ -57,7 +57,9 @@ public class CollisionSystem {
     }
 
     public static void CheckBossHit(BulletPool bulletPool, Boss boss) {
+        if (!boss.isAlive()) return;
         for (Bullet b : bulletPool.getActiveBullets()) {
+
             if (!b.isActive()) continue;
 
             if (checkCollisionCircle(boss.getx(), boss.gety(), (boss.getVisualSize() * boss.getHitboxPercentage() / 2), b.getX(), b.getY(), b.getHitboxSize() / 2)) {

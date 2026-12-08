@@ -1,6 +1,5 @@
 package Managers;
 
-import Utils.GameTimer;
 import input.KeyBoardInput;
 import javafx.scene.input.KeyCode;
 import main.Game;
@@ -19,7 +18,7 @@ public class GameManager {
 
     private double timer;
 
-    private double transitiontimer = 1;
+    private double transitiontimer = 2;
     private double transitiontime = 0;
     public boolean Cantrasition;
     private boolean startTransition;
@@ -41,7 +40,7 @@ public class GameManager {
                 if (KeyBoardInput.getInstance().isHeld(KeyCode.Z)) {
                     StateTransition(GameState.PLAYING);
                     Cantrasition = false;
-                    Game.INSTANCE.resetGame();
+
 
                 }
                 break;
@@ -55,7 +54,7 @@ public class GameManager {
                 if (KeyBoardInput.getInstance().isHeld(KeyCode.Z) && Cantrasition) {
                     StateTransition(GameState.PLAYING);
                     Cantrasition = false;
-                    Game.INSTANCE.resetGame();
+
                 }
                 if (KeyBoardInput.getInstance().isHeld(KeyCode.X) && Cantrasition) {
                     StateTransition(GameState.MENU);
@@ -80,6 +79,10 @@ public class GameManager {
                     transitiontime = 0;
                 }
                 if (transitiontime > (transitiontimer / 2) && gameState != nextState) {
+                    if (nextState == GameState.PLAYING){
+                        Game.INSTANCE.resetGame();
+                    }
+                    SoundManager.instance.stopMusic();
                     gameState = nextState;
                 }
             }
@@ -112,6 +115,7 @@ public class GameManager {
     public void GameReset(){
         timer = 0;
         Score = 0;
+
     }
 
     public static GameManager getInstance() {
