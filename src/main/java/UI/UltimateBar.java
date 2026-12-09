@@ -21,7 +21,7 @@ public class UltimateBar {
     public static UltimateBar Instance;
 
     private final double MAXULTENERGY = 50;
-    private double GAINULTRATE = 30;
+    private double GAINULTRATE = 1;
     private double currentEnergy;
 
     private final double UlTDURATION = 30;
@@ -79,8 +79,9 @@ public class UltimateBar {
 
             if (UlTtimer >= UlTDURATION || currentEnergy <= 0){
                 UlTtimer = 0;
-                SoundManager.instance.playMusic("Sound/Music/BossTheme.wav");
-                //System.out.println("RUN2");
+                if (GameManager.instance.getGameState() == GameState.PLAYING) {
+                    SoundManager.instance.playMusic("Sound/Music/BossTheme.wav");
+                }
                 InUltimate = false;
             }
         }

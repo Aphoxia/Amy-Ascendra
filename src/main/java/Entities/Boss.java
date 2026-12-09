@@ -96,7 +96,9 @@ public class Boss extends Entity{
                 new Phase2State7(bossbulletPool),
                 new Phase2_3Shared(bossbulletPool),
                 new Phase3State1(bossbulletPool),
-                new Phase3State2(bossbulletPool)
+                new Phase3State2(bossbulletPool),
+                new Phase3State3(bossbulletPool),
+                new Phase3State4(bossbulletPool)
         );
 
         currentState = new Phase2State7(bossbulletPool);
@@ -206,7 +208,7 @@ public class Boss extends Entity{
             switch (phase){
                 case PHASE1 -> stateIndex = Utility.RandomInt(0,5);
                 case PHASE2 -> stateIndex = Utility.RandomInt(6,13);
-                case PHASE3 -> stateIndex = Utility.RandomInt(13,15);
+                case PHASE3 -> stateIndex = Utility.RandomInt(13,17);
             }
 
 
@@ -278,11 +280,11 @@ public class Boss extends Entity{
         hp = Settings.BOSSHP;
         phase = Phase.PHASE1;
         bossbulletPool.clearAll();
-//        currentState = ENTER;
-//        isAlive = false;
+        currentState = ENTER;
+        isAlive = false;
 
-        currentState = new Phase3State3(bossbulletPool);
-        isAlive = true;
+        //currentState = new Phase3State4(bossbulletPool);
+        //isAlive = true;
 
         currentState.enter(this);
     }

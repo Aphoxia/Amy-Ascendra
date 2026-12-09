@@ -15,12 +15,12 @@ public class Settings {
 
     //STAT
     public static final int BOSSHP= 150000;
-    public static final int PLAYERHITPOINT = 20;
+    public static final int PLAYERHITPOINT = 30;
 
 
 
     //DEBUG SETTING
-    public static final boolean DEBUG_DRAW_HITBOXES = true;
+    public static final boolean DEBUG_DRAW_HITBOXES = false;
     public static final boolean DEBUG_PLAYER_HIT = false;
     public static final boolean DEBUG_BULLET_POOLCOUNT = false;
 
