@@ -5,7 +5,8 @@ public enum SoundId {
     PLAYER_SHOT("Sound/ShootingSound/PlayerShoot.wav", SoundBus.SFX, 30,.1),
     BOSSCLEARSCREEN("Sound/Effects/BossClearScreen.wav", SoundBus.SFX, 30,.8),
     SPAWNSFX1("Sound/Effects/SpawnSFX1.wav", SoundBus.SFX, 30,.7),
-    PLAYER_HIT("Sound/Effects/PlayerDamage.wav", SoundBus.SFX, 30,1);
+    PLAYER_HIT("Sound/Effects/PlayerDamage.wav", SoundBus.SFX, 30,1),
+    PLAYERDEAD("Sound/Effects/PlayerDead.wav",SoundBus.SFX, 30,1);
 
     public final String path;
     public final SoundBus bus;

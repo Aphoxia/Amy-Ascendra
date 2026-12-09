@@ -46,12 +46,10 @@ public class Game extends AnimationTimer{
 
     private Player player; //There only 1 player lol
 
-    //region TEST
+
     private BulletPool bossBulletPool = new BulletPool(8192);;
 
-    private BaseSpawner test1;
-    private BaseSpawner test2;
-    //endregion
+
 
     private BulletSpawner playerbulletSpawner;
     private BulletPool playerbulletPool;
@@ -80,6 +78,7 @@ public class Game extends AnimationTimer{
     private GameStatUI gameStatUI = new GameStatUI();
 
     private MainMenu mainMenu = new MainMenu();
+    private GameOverScreen gameOverScreen = new GameOverScreen();
 
     //ENTITIES
     private Boss boss = new Boss(Utility.shiftCordX(0), Utility.shiftCordY(800) , 1.25, 96, bossBulletPool);
@@ -174,12 +173,19 @@ public class Game extends AnimationTimer{
             }
             case GameState.PLAYING: {
                 RenderGame(gc);
-                ParticleSystem.INSTANCE.render(gc);
+
                 renderUI(gc);
                 break;
             } case GameState.WIN:{
                 RenderGame(gc);
                 renderUI(gc);
+                GameWinScreen.INSTANCE.render(gc);
+                GameFinishScreen.INSTANCE.render(gc);
+                break;
+            } case GameState.GAMEOVER:{
+                gameOverScreen.render(gc);
+                GameFinishScreen.INSTANCE.render(gc);
+                break;
             }
         }
         screenFade.render(gc);
@@ -204,6 +210,14 @@ public class Game extends AnimationTimer{
             }case GameState.WIN:{
                 UpdateGame(dt);
                 updateUI(dt);
+                GameFinishScreen.INSTANCE.update(dt);
+                GameWinScreen.INSTANCE.update(dt);
+                break;
+            }
+            case GameState.GAMEOVER:{
+                gameOverScreen.update(dt);
+                GameFinishScreen.INSTANCE.update(dt);
+                break;
             }
         }
 
@@ -216,9 +230,9 @@ public class Game extends AnimationTimer{
 
     private void renderUI(GraphicsContext gc){
         border.render(gc);
+        ultimateBar.render(gc);
         healthbar.render(gc);
         gameStatUI.render(gc);
-        ultimateBar.render(gc);
 
 
     }
@@ -285,6 +299,11 @@ public class Game extends AnimationTimer{
         boss.resetBoss();
 
         GameManager.instance.GameReset();
+
+        gameOverScreen.reset();
+        GameFinishScreen.INSTANCE.reset();
+        GameWinScreen.INSTANCE.reset();
+
 
 
 

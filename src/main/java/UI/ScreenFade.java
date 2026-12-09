@@ -11,8 +11,8 @@ public class ScreenFade {
     public void render(GraphicsContext gc){
         gc.save();
 
-        double opacity = 4 * GameManager.instance.getTransitiontime() * (1 - GameManager.instance.getTransitiontime());
-        gc.setGlobalAlpha(opacity * 2);
+        double opacity = 2 * GameManager.instance.getTransitiontime() * (2 - GameManager.instance.getTransitiontime());
+        gc.setGlobalAlpha(opacity );
         gc.setFill(Color.BLACK);
         gc.fillRect(0,0,1280,760);
 

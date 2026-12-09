@@ -7,6 +7,7 @@ import ProjectiesLogic.BulletPool;
 import ProjectiesLogic.SpawnerConfig;
 import Sound.SoundId;
 import Utils.Settings;
+import Utils.Utility;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -39,6 +40,32 @@ public class BounceSpawner extends BaseSpawner implements IResetMove {
         super(x, y, visualSize, hitboxPercentage, bulletPool, canHit, sprite, visualSpinSpeed, bulletConfig, bulletPattern, spawnerConfig);
         this.vx = vx;
         this.vy = vy;
+
+        this.Startx = x;
+        this.Starty = y;
+
+        this.Startvy = vy;
+        this.Startvx = vx;
+    }
+
+    public BounceSpawner(
+            double x,
+            double y,
+            double visualSize,
+            double hitboxPercentage,
+            BulletPool bulletPool,
+            boolean canHit,
+            Image sprite,
+            double visualSpinSpeed,
+            BulletConfig bulletConfig,
+            BulletPattern bulletPattern,
+            SpawnerConfig spawnerConfig,
+            double Speed)
+    {
+        super(x, y, visualSize, hitboxPercentage, bulletPool, canHit, sprite, visualSpinSpeed, bulletConfig, bulletPattern, spawnerConfig);
+        double degree = Math.toRadians(Utility.RandomInt(0,360));
+        this.vx = Speed * Math.cos(degree);
+        this.vy = Speed * Math.sin(degree);
 
         this.Startx = x;
         this.Starty = y;
