@@ -14,26 +14,25 @@ import javafx.scene.image.Image;
 import System.ParticleSystem;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 public class Boss extends Entity{
 
-    private BulletPool bossbulletPool;
+    private final BulletPool bossbulletPool;
 
     public static Boss instance;
 
     private final List<BossState> states;
 
-    private final double Phase2Threshold = 0.70;
-    private final double Phase3Threshold = 0.30;
+    private static final double MIN_RANDOM_MOVE_DISTANCE = 100;
 
     private boolean isAlive ;
     private int hp;
     private int maxHp;
-    private int stateIndex = -1;
     private int prevstateIndex = -1;
     private int prevprevstateIndex = -1;
     private BossState currentState;
-    private final BossState PHASEEND= new PHASEEND(bulletPool);
+    private final BossState phaseEnd;
 
     private final double AmpetudeSwing = 2;
     private final double AmpetudeSwingTime = 4;
@@ -42,11 +41,14 @@ public class Boss extends Entity{
     private double ringRotation = 0;
     private double rotateSpeed = 180;
 
-    private enum Phase{
-        PHASE1,
-        PHASE2,
-        PHASE3,
-        DEATH
+    private enum Phase {
+        PHASE1(0), PHASE2(20_000), PHASE3(30_000), DEATH(40_000);
+
+        private final int entryBonus;
+
+        Phase(int entryBonus) {
+            this.entryBonus = entryBonus;
+        }
     }
 
     private Phase phase;
@@ -55,24 +57,28 @@ public class Boss extends Entity{
     private double targetX, targetY;
     private double moveDuration, moveElapsed;
     private boolean isMoving;
+    private Interpolator moveEasing;
 
     private final Image[] sprites = new Image[4];
     private int spriteIndex = 0;
     private int spriteCounter = 0;
     private int animationSpeed = 15;
 
-    private final BossState ENTER = new PHASEENTER(bossbulletPool);
-    private final BossState PHASEDEATH = new PHASEDEATH(bossbulletPool);
+    private final BossState phaseEnter;
+    private final BossState phaseDeath;
 
 
 
-    public Boss(double x , double y , double hitboxPercentage , double visualSize , BulletPool bossbulletPool){
-        super(x,y,visualSize,hitboxPercentage,bossbulletPool,true);
+    public Boss(double x, double y, double hitboxPercentage, double visualSize, BulletPool bossbulletPool) {
+        super(x, y, visualSize, hitboxPercentage, bossbulletPool, true);
         instance = this;
         this.hitboxPercentage = hitboxPercentage;
         hp = Settings.BOSSHP;
         maxHp = Settings.BOSSHP;
         this.bossbulletPool = bossbulletPool;
+        phaseEnter = new PHASEENTER(bossbulletPool);
+        phaseEnd = new PHASEEND(bossbulletPool);
+        phaseDeath = new PHASEDEATH(bossbulletPool);
         phase = Phase.PHASE1;
 
         sprites[0] = Utility.loadSprite("Images/Boss/ConstellaAnit1.png");
@@ -96,11 +102,12 @@ public class Boss extends Entity{
                 new Phase2State7(bossbulletPool),
                 new Phase2_3Shared(bossbulletPool),
                 new Phase3State1(bossbulletPool),
-                new Phase3State2(bossbulletPool)
+                new Phase3State2(bossbulletPool),
+                new Phase3State3(bossbulletPool)
         );
 
-        currentState = new Phase2State7(bossbulletPool);
-        //TESTING
+        currentState = phaseEnter;
+        currentState.enter(this);
     }
 
     public void render(GraphicsContext gc){
@@ -158,41 +165,39 @@ public class Boss extends Entity{
             advanceState();
         }
 
-        if (getHpPercent() < Phase2Threshold && phase == Phase.PHASE1){
-            GameManager.instance.Score += 20000;
-            currentState.exit(this);
-            phase = Phase.PHASE2;
-            bossbulletPool.clearAll();
-            currentState = PHASEEND;
-            currentState.enter(this);
+        Phase nextPhase = nextPhaseAtCurrentHealth();
+        while (nextPhase != phase) {
+            enterPhase(nextPhase);
+            nextPhase = nextPhaseAtCurrentHealth();
         }
+    }
 
-        if (getHpPercent() < Phase3Threshold && phase == Phase.PHASE2){
-            GameManager.instance.Score += 30000;
-            currentState.exit(this);
-            phase = Phase.PHASE3;
-            bossbulletPool.clearAll();
-            currentState = PHASEEND;
-            currentState.enter(this);
-        }
+    private Phase nextPhaseAtCurrentHealth() {
+        double health = getHpPercent();
+        return switch (phase) {
+            case PHASE1 -> health < 0.70 ? Phase.PHASE2 : phase;
+            case PHASE2 -> health < 0.30 ? Phase.PHASE3 : phase;
+            case PHASE3 -> health <= 0 ? Phase.DEATH : phase;
+            case DEATH -> phase;
+        };
+    }
 
-        if (getHpPercent() < 0 && phase == Phase.PHASE3){
-            GameManager.instance.Score += 40000;
-            currentState.exit(this);
-            phase = Phase.DEATH;
-            bossbulletPool.clearAll();
-            currentState = PHASEDEATH;
-            currentState.enter(this);
+    private void enterPhase(Phase nextPhase) {
+        GameManager.instance.Score += nextPhase.entryBonus;
+        currentState.exit(this);
+        phase = nextPhase;
+        bossbulletPool.clearAll();
+        currentState = phase == Phase.DEATH ? phaseDeath : phaseEnd;
+        currentState.enter(this);
+
+        if (phase == Phase.DEATH) {
             SoundManager.instance.play(SoundId.BOSSCLEARSCREEN);
             SoundManager.instance.stopMusic();
-            GameManager.getInstance().getScreenShake().trigger(.25 , 18);
+            GameManager.instance.getScreenShake().trigger(.25, 18);
             GameManager.instance.StateChange(GameState.WIN);
-            ParticleSystem.INSTANCE.flashCircle(x,y,2,512);
+            ParticleSystem.INSTANCE.flashCircle(x, y, 2, 512);
             isAlive = false;
         }
-
-        //System.out.println(getHpPercent());
-
     }
 
     private void advanceState() {
@@ -202,24 +207,21 @@ public class Boss extends Entity{
 
 
 
-        while (stateIndex == prevstateIndex || stateIndex == prevprevstateIndex){
-            switch (phase){
-                case PHASE1 -> stateIndex = Utility.RandomInt(0,5);
-                case PHASE2 -> stateIndex = Utility.RandomInt(6,13);
-                case PHASE3 -> stateIndex = Utility.RandomInt(13,15);
-            }
-
-
-        }
-
+        IntStream phaseAttacks = switch (phase) {
+            case PHASE1 -> IntStream.rangeClosed(0, 5);
+            case PHASE2 -> IntStream.rangeClosed(6, 13);
+            case PHASE3 -> IntStream.range(13, states.size());
+            case DEATH -> throw new IllegalStateException("A defeated boss cannot select an attack");
+        };
+        int[] candidates = phaseAttacks
+                .filter(index -> index != prevstateIndex && index != prevprevstateIndex)
+                .toArray();
+        int stateIndex = candidates[Utility.RandomInt(0, candidates.length - 1)];
 
         currentState = states.get(stateIndex);
         prevprevstateIndex = prevstateIndex;
         prevstateIndex = stateIndex;
-
         currentState.enter(this);
-
-
     }
 
     public void moveTo(double targetX, double targetY, double duration , Interpolator moveEasing) {
@@ -229,6 +231,7 @@ public class Boss extends Entity{
         this.startX = x;
         this.startY = y;
         this.moveDuration = duration;
+        this.moveEasing = moveEasing;
         this.moveElapsed = 0;
         this.isMoving = true;
 
@@ -239,22 +242,32 @@ public class Boss extends Entity{
         }
     }
 
-    public void moveToRandom(double duration){
+    public void moveToRandom(double duration) {
+        double left = Utility.shiftCordX(-200);
+        double right = Utility.shiftCordX(200);
+        double top = Utility.shiftCordY(300);
+        double bottom = Utility.shiftCordY(50);
 
-        double Xcord = Utility.RandomDouble(-200,200);
-        double Ycord = Utility.RandomDouble(50,300);
-        while (Utility.Distance(Xcord - x , Ycord - y) < 100){
-            Xcord = Utility.RandomDouble(-200,200);
-            Ycord = Utility.RandomDouble(50,300);
+        for (int attempt = 0; attempt < 16; attempt++) {
+            double destinationX = Utility.RandomDouble(left, right);
+            double destinationY = Utility.RandomDouble(top, bottom);
+            if (Math.hypot(destinationX - x, destinationY - y) >= MIN_RANDOM_MOVE_DISTANCE) {
+                moveTo(destinationX, destinationY, duration, Interpolator.EASE_BOTH);
+                return;
+            }
         }
-        moveTo(Utility.shiftCordX(Utility.RandomDouble(-200,200)), Utility.shiftCordY(Utility.RandomDouble(50,300)), duration, Interpolator.EASE_BOTH);
+
+        // The farthest corner is always far enough, even if every random draw was too close.
+        double destinationX = x < (left + right) / 2 ? right : left;
+        double destinationY = y < (top + bottom) / 2 ? bottom : top;
+        moveTo(destinationX, destinationY, duration, Interpolator.EASE_BOTH);
     }
 
     private void updateMovement(double dt) {
         if (!isMoving) return;
         moveElapsed = Math.min(moveElapsed + dt, moveDuration);
         double t = moveDuration <= 0.0  ? 1.0 : moveElapsed / moveDuration;
-        double eased = Utility.easeOutCubic(t);
+        double eased = moveEasing.interpolate(0.0, 1.0, t);
 
         x = startX + (targetX - startX) * eased;
         y = startY + (targetY - startY) * eased;
@@ -278,11 +291,10 @@ public class Boss extends Entity{
         hp = Settings.BOSSHP;
         phase = Phase.PHASE1;
         bossbulletPool.clearAll();
-//        currentState = ENTER;
-//        isAlive = false;
-
-        currentState = new Phase3State3(bossbulletPool);
-        isAlive = true;
+        prevstateIndex = -1;
+        prevprevstateIndex = -1;
+        currentState = phaseEnter;
+        isAlive = false;
 
         currentState.enter(this);
     }

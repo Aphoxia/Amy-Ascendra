@@ -180,7 +180,7 @@ public class Player extends Entity{
     private void logicUpdate(double dt){
         focus = KeyBoardInput.getInstance().isHeld(KeyCode.SHIFT);
         invincibleElapse = max(0,invincibleElapse - dt);
-        if (hitpoint == 0){
+        if (hitpoint <= 0){
             GameManager.getInstance().getScreenShake().trigger(.50 , 100);
             SoundManager.instance.stopMusic();
             GameManager.instance.setGameState(GameState.GAMEOVER);
@@ -190,40 +190,22 @@ public class Player extends Entity{
     }
 
     private void updatePos(double dt) {
-
-
-        if (x < Settings.HORIZONTAL_RESOLUTION / 2 - Settings.PlayAreaX / 2) x = Settings.HORIZONTAL_RESOLUTION / 2 - Settings.PlayAreaX / 2;
-        if (x > Settings.HORIZONTAL_RESOLUTION / 2 + Settings.PlayAreaX / 2) x = Settings.HORIZONTAL_RESOLUTION / 2 + Settings.PlayAreaX / 2;
-        if (y < Settings.VERTICAL_RESOLUTION / 2 - Settings.PlayAreaY / 2) y = Settings.VERTICAL_RESOLUTION / 2 - Settings.PlayAreaY / 2;
-        if (y > Settings.VERTICAL_RESOLUTION / 2 + Settings.PlayAreaY / 2) y = Settings.VERTICAL_RESOLUTION / 2 + Settings.PlayAreaY / 2;
-
-
-
         KeyBoardInput input = KeyBoardInput.getInstance();
-        up = input.isHeld(KeyCode.W) || input.isHeld(KeyCode.UP) ;
-        down = input.isHeld(KeyCode.S) || input.isHeld(KeyCode.DOWN) ;
-        left = input.isHeld(KeyCode.A) || input.isHeld(KeyCode.LEFT) ;
-        right = input.isHeld(KeyCode.D)|| input.isHeld(KeyCode.RIGHT) ;
-
-
+        up = input.isHeld(KeyCode.W) || input.isHeld(KeyCode.UP);
+        down = input.isHeld(KeyCode.S) || input.isHeld(KeyCode.DOWN);
+        left = input.isHeld(KeyCode.A) || input.isHeld(KeyCode.LEFT);
+        right = input.isHeld(KeyCode.D) || input.isHeld(KeyCode.RIGHT);
 
         xDir = (right ? 1 : 0) - (left ? 1 : 0);
         yDir = (down ? 1 : 0) - (up ? 1 : 0);
-        isMoving = (xDir != 0 || yDir != 0);
-        double movementSpeed = (focus) ? focusSpeed : normalSpeed;
+        isMoving = xDir != 0 || yDir != 0;
+        double speed = focus ? focusSpeed : normalSpeed;
 
-
-        if (!isMoving) return;
-
-        double norm = Normalize(xDir , yDir);
-        //Utilities should return 1 or .707 if I am not wrong.
-
-        x = (x + (movementSpeed * norm * xDir * dt));
-        y = (y + (movementSpeed * norm * yDir * dt));
-
-        //TEST
-        //System.out.println(Utility.Distance(movementSpeed * norm * xDir , movementSpeed * norm * yDir));
-
+        double distance = speed * Normalize(xDir, yDir) * dt;
+        double minX = (Settings.HORIZONTAL_RESOLUTION - Settings.PlayAreaX) / 2.0;
+        double minY = (Settings.VERTICAL_RESOLUTION - Settings.PlayAreaY) / 2.0;
+        x = Math.clamp(x + distance * xDir, minX, minX + Settings.PlayAreaX);
+        y = Math.clamp(y + distance * yDir, minY, minY + Settings.PlayAreaY);
     }
 
     private void shoot(double dt){

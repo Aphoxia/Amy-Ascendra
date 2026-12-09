@@ -18,12 +18,12 @@ public class GameManager {
 
     private double timer;
 
-    private double transitiontimer = 2;
+    private static final double TRANSITION_DURATION = 2;
     private double transitiontime = 0;
     public boolean Cantrasition;
     private boolean startTransition;
 
-    public GameManager(){
+    public GameManager() {
         gameState = GameState.MENU;
         timer = 0;
         startTransition = false;
@@ -72,22 +72,20 @@ public class GameManager {
             }
         }
 
-            if (startTransition) {
-                transitiontime += dt;
-                if (transitiontime > transitiontimer){
-                    startTransition = false;
-                    transitiontime = 0;
+        if (startTransition) {
+            transitiontime += dt;
+            if (transitiontime > TRANSITION_DURATION / 2 && gameState != nextState) {
+                if (nextState == GameState.PLAYING) {
+                    Game.INSTANCE.resetGame();
                 }
-                if (transitiontime > (transitiontimer / 2) && gameState != nextState) {
-                    if (nextState == GameState.PLAYING){
-                        Game.INSTANCE.resetGame();
-                    }
-                    SoundManager.instance.stopMusic();
-                    gameState = nextState;
-                }
+                SoundManager.instance.stopMusic();
+                gameState = nextState;
             }
-
-
+            if (transitiontime >= TRANSITION_DURATION) {
+                startTransition = false;
+                transitiontime = 0;
+            }
+        }
 
         //TEST
         if (gameState == GameState.PLAYING && KeyBoardInput.getInstance().isHeld(KeyCode.C)){
@@ -102,7 +100,7 @@ public class GameManager {
     }
     // USE THIS IF WANT FADE
     public void StateTransition(GameState state){
-        if (state == gameState) return;
+        if (state == gameState || startTransition) return;
         nextState = state;
         startTransition = true;
     }
@@ -110,6 +108,8 @@ public class GameManager {
     public void StateChange(GameState state){
         nextState = state;
         gameState = state;
+        startTransition = false;
+        transitiontime = 0;
     }
 
     public void GameReset(){

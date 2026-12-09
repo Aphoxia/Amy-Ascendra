@@ -36,11 +36,11 @@ public final class SoundManager {
         }
     }
 
-    // Returns false if the sound is still inside its cooldown.
+    // Returns false if the clip is unavailable or still inside its cooldown.
     public boolean play(SoundId id) {
         AudioClip clip = clips.get(id);
         if (clip == null) {
-            throw new IllegalStateException("SoundManager.load() has not loaded: " + id);
+            return false;
         }
 
         long now = System.nanoTime();

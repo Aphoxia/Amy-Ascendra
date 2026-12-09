@@ -62,7 +62,7 @@ public final class ParticleSystem {
 
     public Flash obtain() {
         Flash flash = free.pollLast();
-        if (!flash.active){
+        if (flash != null && !flash.active){
             active.add(flash);
             return flash;
         }
