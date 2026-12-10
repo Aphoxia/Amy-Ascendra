@@ -1,0 +1,1384 @@
+@startuml
+class main.Game {
++ {static} Game INSTANCE
+- {static} double TARGET_UPS
+- {static} double TARGET_RENDER_FPS
+- {static} double FIXED_DT
+- {static} double RENDER_DT
+- {static} double MAX_FRAME_TIME
+- Canvas canvas
+- GraphicsContext gc
+- Player player
+- BulletPool bossBulletPool
+- BulletPool playerbulletPool
+- long previousNanoTime
+- double accumulator
+- double renderAccumulator
+- long fpsTimerNano
+- int framesThisSecond
+- int updatesThisSecond
+- Bloom bloom
+- BackGround background
+- Healthbar healthbar
+- Border border
+- UltimateBar ultimateBar
+- ScreenFade screenFade
+- GameStatUI gameStatUI
+- MainMenu mainMenu
+- GameOverScreen gameOverScreen
+- CharacterScroller characterScroller
+- Boss boss
+~ Bloom bloom1
+~ Glow glow1
++ <<Create>> Game(Canvas)
+- void initClasses()
++ void handle(long)
++ void stop()
+- void render()
+- void update(double)
+- void renderUI(GraphicsContext)
+- void RenderGame(GraphicsContext)
+- void UpdateGame(double)
+- void updateUI(double)
++ void resetGame()
+}
+
+
+class BossStates.Phase3State2 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State2(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+abstract class Entities.Entity {
+# BulletPool bulletPool
+# double x
+# double y
+# double visualSize
+# double hitboxPercentage
+# boolean canHit
++ <<Create>> Entity(double,double,double,double,BulletPool,boolean)
++ {abstract}void update(double)
++ {abstract}void render(GraphicsContext)
++ double getx()
++ void setX(double)
++ double gety()
++ void setY(double)
++ boolean isCanHit()
++ void setCanHit(boolean)
++ double getHitboxPercentage()
++ void setHitboxPercentage(double)
++ double getVisualSize()
++ void setVisualSize(double)
+}
+
+
+class UI.GameStatUI {
+- Font Bigfont
+- Font Smallfont
++ void render(GraphicsContext)
+}
+
+
+class UI.GameFinishScreen {
++ {static} GameFinishScreen INSTANCE
+- double elapsed
+- boolean start
+- Font Bigfont
+- Font Smallfont
+- Font Tinyfont
+- Image GameWin
++ void reset()
++ void update(double)
++ void start()
++ void render(GraphicsContext)
+}
+
+
+class BossStates.Phase1State4 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner bulletspawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State4(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class System.ScreenShake {
+- double elapsed
+- double remaining
+- double duration
+- double strength
++ void trigger(double,double)
++ void update(double)
++ double getX()
++ double getY()
+}
+
+
+interface PrefabPattern.IResetMove {
++ void ResetMove()
+}
+
+class Entities.Boss {
+- BulletPool bossbulletPool
++ {static} Boss instance
+- List<BossState> states
+- double Phase2Threshold
+- double Phase3Threshold
+- double LASTATTACK3Threshold
+- boolean isAlive
+- int hp
+- int maxHp
+- int stateIndex
+- int prevstateIndex
+- int prevprevstateIndex
+- BossState currentState
+- BossState PHASEEND
+- double AmpetudeSwing
+- double AmpetudeSwingTime
+- Image ringImage
+- double ringRotation
+- double rotateSpeed
+- Phase phase
+- double startX
+- double targetX
+- double moveDuration
+- boolean isMoving
+- Image[] sprites
+- int spriteIndex
+- int spriteCounter
+- int animationSpeed
+- BossState ENTER
+- BossState PHASEDEATH
+- BossState PHASELast
++ <<Create>> Boss(double,double,double,double,BulletPool)
++ void render(GraphicsContext)
+- void renderRing(GraphicsContext)
++ void update(double)
+- void advanceState()
++ void moveTo(double,double,double,Interpolator)
++ void moveToRandom(double)
+- void updateMovement(double)
++ void resetBoss()
++ double getHpPercent()
++ void setHp(int)
++ int getHp()
++ BulletPool getbossbulletPool()
++ boolean isAlive()
++ void setAlive(boolean)
+}
+
+
+enum Entities.Phase {
++  PHASE1
++  PHASE2
++  PHASE3
++  PHASE4
++  DEATH
+}
+
+class UI.UltimateBar {
++ {static} UltimateBar Instance
+- double MAXULTENERGY
+- double GAINULTRATE
+- double currentEnergy
+- double UlTDURATION
+- double UlTtimer
+- boolean InUltimate
+- double drainRate
+- Image[] UltAnimation
+- Image UltBar
+- Image UltBarBorder
+- Image UltBarDetail
+- Image UltBarText
+- Image UltDetail1
+- Image EdgeGradient
+- int spriteIndex
+- int spriteCounter
+- int animationSpeed
++ <<Create>> UltimateBar()
++ void update(double)
++ void render(GraphicsContext)
++ void playULTIMATE()
++ void resetUltBar()
++ boolean isInUltimate()
+- void barRender(GraphicsContext)
+}
+
+
+class UI.GameWinScreen {
++ {static} GameWinScreen INSTANCE
+- double elapsed
+- boolean Songplayed
++ <<Create>> GameWinScreen()
++ void render(GraphicsContext)
++ void update(double)
++ void updateLogic(double)
++ void reset()
+}
+
+
+enum UI.ScrollerType {
++  AMY
++  CONSTELLA
+}
+
+class Entities.Player {
++ {static} Player Instance
+- double normalSpeed
+- double focusSpeed
+- double hitboxPercentage
+- int xDir
+- int yDir
+- boolean isMoving
+- boolean left
+- boolean shotting
+- boolean focus
+- double INVINCIBLE_TIME
+- double ULTINVINCIBLE_TIME
+- double invincibleElapse
+- int maxHitPoint
+- int hitpoint
+- Image[] sprites
+- int spriteIndex
+- int spriteCounter
+- int animationSpeed
+- Image HitboxSprite
+- DropShadow dropShadow
+- BaseSpawner playerbulletspawner1
++ <<Create>> Player(double,double,double,double,BulletPool)
++ void update(double)
++ void render(GraphicsContext)
+- void logicUpdate(double)
+- void updatePos(double)
+- void shoot(double)
++ void resetInvincibleElapse()
++ void resetPlayer()
++ void setDirectionX(int)
++ int getDirectionX()
++ void setDirectionY(int)
++ int getDirectionY()
++ boolean getIsMoving()
++ boolean isDown()
++ boolean isLeft()
++ boolean isRight()
++ boolean isUp()
++ void setDown(boolean)
++ void setLeft(boolean)
++ void setRight(boolean)
++ void set_Up(boolean)
++ {static} Player getInstance()
++ void setHitpoint(int)
++ int getHitpoint()
++ double getHitpointPercent()
++ double getInvincibleElapse()
+}
+
+
+class BossStates.Phase3State3 {
+- double DURATION
+- BaseSpawner EdgeSpawner1
+- BaseSpawner EdgeSpawner2
+- BaseSpawner EdgeSpawner3
+- BaseSpawner EdgeSpawner4
+- BaseSpawner EdgeSpawner5
+- BaseSpawner EdgeSpawner6
+- BaseSpawner EdgeSpawner7
+- BaseSpawner EdgeSpawner8
+- BaseSpawner StarSpawner1
+- BaseSpawner StarSpawner2
+- BaseSpawner StarSpawner3
+- BaseSpawner StarSpawner4
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State3(BulletPool)
++ void DisableAllSpawner()
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+enum Sound.SoundBus {
++  SFX
++  MUSIC
++  AMBIENCE
++  UI
+}
+
+class BossStates.Phase1State5 {
+- double DURATION
+- BaseSpawner randomspawner1
+- BaseSpawner randomspawner2
+- BaseSpawner bulletspawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State5(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
++ void DisableAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class ProjectiesLogic.Bullet {
+- boolean isPlayer
+- boolean active
+- double x
+- double vx
+- double currentSpeed
+- double acceleration
+- double currentDegree
+- BulletType type
+- double visualSpinSpeed
+- double lifetime
+- double Size
+- double hitboxSize
++ <<Create>> Bullet()
++ void update(double)
++ void reset(BulletType,double,double,double,double,double,double,double,boolean,double)
++ void render(GraphicsContext)
++ boolean isActive()
++ void setActive(boolean)
++ double getX()
++ double getY()
++ double getHitboxSize()
+}
+
+
+class Managers.SoundManager {
++ {static} SoundManager instance
+- Map<SoundId,AudioClip> clips
+- Map<SoundId,Long> lastPlayed
+- Map<SoundBus,Double> busVolumes
+- MediaPlayer musicPlayer
+- <<Create>> SoundManager()
++ void load()
++ boolean play(SoundId)
++ void setBusVolume(SoundBus,double)
++ void playMusic(String)
++ void stopMusic()
+}
+
+
+class BossStates.Phase2State1 {
+- double DURATION
+- BaseSpawner edge1
+- BaseSpawner edge2
+- BaseSpawner edge3
+- BaseSpawner edge4
+- BaseSpawner edge5
+- BaseSpawner edge6
+- BaseSpawner ringspawner1
+- BaseSpawner bulletspawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State1(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
++ void DisableAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+enum SpriteLoader.BulletType {
++  ENEMY_ORB1
++  ENEMY_ORB2
++  ENEMY_ORB3
++  ENEMY_ORB4
++  ENEMY_ORB5
++  ENEMY_ORB6
++  ENEMY_ORB7
++  ENEMY_ORB8
++  ENEMY_ORB9
++  ENEMY_ORB10
++  ENEMY_ORB11
++  ENEMY_ORB12
++  ENEMY_ORB13
++  ENEMY_ORB14
++  ENEMY_ORB15
++  ENEMY_HORB1
++  ENEMY_HORB2
++  ENEMY_HORB3
++  ENEMY_HORB4
++  ENEMY_HORB5
++  ENEMY_HORB6
++  ENEMY_HORB7
++  ENEMY_HORB8
++  ENEMY_HORB9
++  ENEMY_HORB10
++  ENEMY_HORB11
++  ENEMY_HORB12
++  ENEMY_HORB13
++  ENEMY_HORB14
++  ENEMY_HORB15
++  ENEMY_Bullet1
++  ENEMY_Bullet2
++  ENEMY_Bullet3
++  ENEMY_Bullet4
++  ENEMY_Bullet5
++  ENEMY_Bullet6
++  ENEMY_Bullet7
++  ENEMY_Bullet8
++  ENEMY_Bullet9
++  ENEMY_Bullet10
++  ENEMY_Bullet11
++  ENEMY_Bullet12
++  ENEMY_Bullet13
++  ENEMY_Bullet14
++  ENEMY_Bullet15
++  ENEMY_Star1
++  ENEMY_Star2
++  ENEMY_Star3
++  ENEMY_Star4
++  ENEMY_Star5
++  ENEMY_Star6
++  ENEMY_Star7
++  ENEMY_Star8
++  ENEMY_Star9
++  ENEMY_Star10
++  ENEMY_Star11
++  ENEMY_Star12
++  ENEMY_Star13
++  ENEMY_Star14
++  ENEMY_Star15
++  ENEMY_HStar1
++  ENEMY_HStar2
++  ENEMY_HStar3
++  ENEMY_HStar4
++  ENEMY_HStar5
++  ENEMY_HStar6
++  ENEMY_HStar7
++  ENEMY_HStar8
++  ENEMY_HStar9
++  ENEMY_HStar10
++  ENEMY_HStar11
++  ENEMY_HStar12
++  ENEMY_HStar13
++  ENEMY_HStar14
++  ENEMY_HStar15
++  Player_Bullet1
++  Player_Bullet2
++  Player_Bullet3
++  Player_Bullet4
++  ENEMY_BSTAR1
++  ENEMY_BSTAR2
++  ENEMY_BSTAR3
++  ENEMY_BSTAR4
++  ENEMY_BSTAR5
++  ENEMY_BSTAR6
++  ENEMY_BSTAR7
++  ENEMY_BSTAR8
++  ENEMY_BSTAR9
++  ENEMY_BSTAR10
++  ENEMY_BSTAR11
++  ENEMY_BSTAR12
++  ENEMY_BSTAR13
++  ENEMY_BSTAR14
++  ENEMY_BSTAR15
++ double visualSize
++ double hitRadiusPecentage
++ Image sprite
+~ <<Create>> BulletType(int,double,int,int)
+}
+
+
+class PrefabPattern.SpeedSpawner {
+- double vx
+- double vy
+- double Startx
+- double Starty
++ <<Create>> SpeedSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig,double,double)
++ void update(double)
++ void render(GraphicsContext)
+- void moveLogic(double)
++ void ResetMove()
+}
+
+
+class BossStates.PHASEENTER {
+- double DURATION
+- List<BulletSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> PHASEENTER(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+}
+
+
+enum Managers.GameState {
++  MENU
++  PLAYING
++  GAMEOVER
++  WIN
+}
+
+class Utils.Utility {
+- {static} Random rand
++ {static} double Normalize(int,int)
++ {static} double Distance(double,double)
++ {static} double RandomDouble(double,double)
++ {static} int RandomInt(int,int)
++ {static} Image loadSprite(String)
++ {static} double shiftCordX(double)
++ {static} double shiftCordY(double)
++ {static} double smoothStep(double)
++ {static} double easeOutCubic(double)
++ {static} Font loadFont(String,int)
++ {static} double fadeCurve(double)
+}
+
+
+class BossStates.Phase3State4 {
+- double DURATION
+- BaseSpawner RingSpawner1
+- BaseSpawner RingSpawner2
+- BaseSpawner RingSpawner3
+- BaseSpawner RingSpawner4
+- BaseSpawner RingSpawner5
+- BaseSpawner RingSpawner6
+- BaseSpawner RingSpawner7
+- BaseSpawner RingSpawner8
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State4(BulletPool)
++ void DisableAllSpawner()
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase3State1 {
+- double DURATION
+- BaseSpawner edge1
+- BaseSpawner edge2
+- BaseSpawner edge3
+- BaseSpawner StarSpawner1
+- BaseSpawner StarSpawner2
+- BaseSpawner StarSpawner3
+- BaseSpawner StarSpawner4
+- BaseSpawner StarSpawner5
+- BaseSpawner StarSpawner6
+- BaseSpawner StarSpawner7
+- BaseSpawner StarSpawner8
+- BaseSpawner StarSpawner9
+- BaseSpawner StarSpawner10
+- BaseSpawner StarSpawner11
+- BaseSpawner StarSpawner12
+- BaseSpawner StarSpawner13
+- BaseSpawner StarSpawner14
+- BaseSpawner StarSpawner15
+- BaseSpawner StarSpawner16
+- BaseSpawner StarSpawner17
+- BaseSpawner StarSpawner18
+- BaseSpawner StarSpawner19
+- BaseSpawner StarSpawner20
+- BaseSpawner StarSpawner21
+- BaseSpawner StarSpawner22
+- BaseSpawner StarSpawner23
+- BaseSpawner StarSpawner24
+- BaseSpawner StarSpawner25
+- BaseSpawner StarSpawner26
+- BaseSpawner StarSpawner27
+- BaseSpawner StarSpawner28
+- BaseSpawner StarSpawner29
+- BaseSpawner StarSpawner30
+- BaseSpawner StarSpawner31
+- BaseSpawner StarSpawner32
+- BaseSpawner RingSpawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State1(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class ProjectiesLogic.SpawnerConfig {
+- double baseAngle
+- double spinSpeed
+- double spawnRandomAngle
+- double burstInterval
+- int shotsPerBurst
+- double cooldownTime
++ <<Create>> SpawnerConfig(double,double,double,double,int,double)
++ double getBaseAngle()
++ double getSpawnRandomAngle()
++ double getCooldownTime()
++ double getSpinSpeed()
++ int getShotsPerBurst()
++ double getBurstInterval()
+}
+
+
+class ProjectiesLogic.BulletConfig {
+- List<BulletType> types
+- double visualSpinSpeed
+- double minSpeed
+- double maxSpeed
+- double acceleration
+- double angularVelocity
+- double lifetime
+- boolean playerBullet
+- boolean Lockon
+~ Random random
++ <<Create>> BulletConfig(List<BulletType>,double,double,double,double,double,double,boolean,boolean)
++ List<BulletType> getTypes()
++ BulletType getRandomType()
++ double getRandomSpeed()
++ double getAcceleration()
++ double getAngularVelocity()
++ double getLifetime()
++ boolean isPlayerBullet()
++ boolean isLockon()
++ double getVisualSpinSpeed()
+}
+
+
+class BossStates.Phase3State6 {
+- double DURATION
+- BaseSpawner SmallStar1
+- BaseSpawner SmallStar2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State6(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase1State3 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner fanspawner1
+- BaseSpawner fanspawner2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State3(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase1State6 {
+- double DURATION
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State6(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
+- void initSpawner(BulletPool)
+}
+
+
+class Managers.GameManager {
++ {static} GameManager instance
+- ScreenShake screenShake
+- GameState gameState
+- GameState nextState
++ int Score
+- double timer
+- double transitiontimer
+- double transitiontime
++ boolean Cantrasition
+- boolean startTransition
++ <<Create>> GameManager()
++ void update(double)
++ void StateTransition(GameState)
++ void StateChange(GameState)
++ void GameReset()
++ {static} GameManager getInstance()
++ ScreenShake getScreenShake()
++ double getGameTime()
++ double getTransitiontime()
++ void setGameState(GameState)
++ GameState getGameState()
++ int getScore()
+}
+
+
+class BossStates.PHASELAST {
+- double DURATION
+- BaseSpawner bulletspawner1
+- BaseSpawner StarSpawner1
+- BaseSpawner StarSpawner2
+- BaseSpawner StarSpawner3
+- BaseSpawner StarSpawner4
+- BaseSpawner StarSpawner5
+- BaseSpawner StarSpawner6
+- BaseSpawner StarSpawner7
+- BaseSpawner StarSpawner8
+- BaseSpawner StarSpawner9
+- BaseSpawner StarSpawner10
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> PHASELAST(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase2State6 {
+- double DURATION
+- BaseSpawner BigStar1
+- BaseSpawner SmallStar1
+- BaseSpawner SmallStar2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State6(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class UI.MainMenu {
+- boolean SongPlayed
+- Font Bigfont
+- Font Midfont
+- Image EdgeGradient
+- double elapsed
++ <<Create>> MainMenu()
++ void update(double)
++ void render(GraphicsContext)
++ void reset()
+}
+
+
+class main.Main {
+- KeyBoardInput keyBoardInput
+- Game game
++ void start(Stage)
++ {static} void main(String[])
+}
+
+
+class SpriteLoader.SpriteLoader {
+- {static} Map<String,Image> SHEETS
++ {static} Image loadSprite(String,int,int,int,int)
++ {static} Image loadSpriteSheet(String)
+}
+
+
+class BossStates.PHASEDEATH {
+- double DURATION
+- List<BulletSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> PHASEDEATH(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+}
+
+
+class BossStates.Phase2State3 {
+- double DURATION
+- BaseSpawner edge1
+- BaseSpawner edge2
+- BaseSpawner edge3
+- BaseSpawner StarSpawner1
+- BaseSpawner StarSpawner2
+- BaseSpawner StarSpawner3
+- BaseSpawner StarSpawner4
+- BaseSpawner StarSpawner5
+- BaseSpawner StarSpawner6
+- BaseSpawner StarSpawner7
+- BaseSpawner StarSpawner8
+- BounceSpawner bouncespawner1
+- BounceSpawner bouncespawner2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State3(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase3State5 {
+- double DURATION
+- BaseSpawner EdgeSpawner1
+- BaseSpawner EdgeSpawner2
+- BaseSpawner EdgeSpawner3
+- BaseSpawner EdgeSpawner4
+- BaseSpawner EdgeSpawner5
+- BaseSpawner EdgeSpawner6
+- BaseSpawner EdgeSpawner7
+- BaseSpawner EdgeSpawner8
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State5(BulletPool)
++ void DisableAllSpawner()
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class System.CollisionSystem {
++ {static} boolean checkCollisionCircle(double,double,double,double,double,double)
++ {static} void CheckPlayerHit(BulletPool,Player)
++ {static} void CheckBossHit(BulletPool,Boss)
++ {static} void CheckPlayerHitObject(BaseSpawner,Player)
+}
+
+class ProjectiesLogic.BulletPool {
+- ArrayList<Bullet> activeBullets
+- Deque<Bullet> free
++ <<Create>> BulletPool(int)
++ Bullet obtain()
++ void updateAll(double)
++ void renderAll(GraphicsContext)
++ ArrayList<Bullet> getActiveBullets()
++ Deque<Bullet> getFreeBullets()
++ void clearAll()
+}
+
+
+class Utils.Settings {
++ {static} int HORIZONTAL_RESOLUTION
++ {static} int VERTICAL_RESOLUTION
++ {static} int FPS
++ {static} int UPS
++ {static} int PIXELSCALE
++ {static} int PlayAreaX
++ {static} int PlayAreaY
++ {static} int BOSSHP
++ {static} int PLAYERHITPOINT
++ {static} int PLAYERULTGAIN
++ {static} int BonustimeScoreStart
++ {static} boolean DEBUG_DRAW_HITBOXES
++ {static} boolean DEBUG_PLAYER_HIT
++ {static} boolean DEBUG_BULLET_POOLCOUNT
++ {static} boolean DEBUG_FPS_UPS
+}
+
+class PrefabPattern.BounceSpawner {
+- double vx
+- double vy
+- double Startx
+- double Starty
+- double Startvy
+- double Startvx
++ <<Create>> BounceSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig,double,double)
++ <<Create>> BounceSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig,double)
++ void update(double)
++ void render(GraphicsContext)
+- void moveLogic(double)
++ void ResetMove()
+}
+
+
+class BossStates.Phase1State1 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State1(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
+- void initSpawner(BulletPool)
+}
+
+
+class UI.CharacterScroller {
++ {static} CharacterScroller INSTANCE
+- boolean Active
+- double elapsed
+- double duration
+- Image AmyImage
+- Image ConstellaImage
+- Image currentImage
+- double xPos
+- double yPos
++ <<Create>> CharacterScroller()
++ void play(ScrollerType)
++ void render(GraphicsContext)
++ void update(double)
+}
+
+
+class input.KeyBoardInput {
+- {static} KeyBoardInput instance
+- Set<KeyCode> heldKeys
++ <<Create>> KeyBoardInput()
++ {static} KeyBoardInput getInstance()
++ void attachTo(Scene)
++ boolean isHeld(KeyCode)
++ void clearHeldKeys()
++ void keyReleased(KeyEvent)
++ void keyPressed(KeyEvent)
++ void keyTyped(KeyEvent)
+}
+
+
+interface BossStates.BossState {
+~ void enter(Boss)
+~ boolean update(Boss,double)
+~ void exit(Boss)
+~ void render(GraphicsContext)
+~ boolean lowHpOnly()
+}
+
+class UI.ScreenFade {
++ void render(GraphicsContext)
+}
+
+class BossStates.Phase2State4 {
+- double DURATION
+- BaseSpawner BigStar1
+- BaseSpawner SmallStar1
+- BaseSpawner SmallStar2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State4(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase1State2 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State2(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
+- void initSpawner(BulletPool)
+}
+
+
+class ProjectiesLogic.BulletPattern {
+- int bulletCount
+- double spreadAngle
++ <<Create>> BulletPattern(int,double)
++ double getSpreadAngle()
++ int getBulletCount()
+}
+
+
+class UI.Border {
++ void render(GraphicsContext)
+}
+
+class System.ParticleSystem {
++ {static} ParticleSystem INSTANCE
+- ArrayList<Flash> active
+- ArrayDeque<Flash> free
++ <<Create>> ParticleSystem(int)
++ void update(double)
++ void render(GraphicsContext)
++ Flash obtain()
++ void flashCircle(double,double,double)
++ void flashCircle(double,double,double,int)
++ void resetParticleSystem()
+}
+
+
+class System.ParticleSystem$Flash {
+~ double x
+~ double duration
+~ double age
+~ boolean active
+~ int Size
+- Image sprite
+~ void reset(double,double,double,int)
+~ void update(double)
+~ boolean isFinished()
+~ void render(GraphicsContext)
+- double flashEnvelope(double,double,double)
+}
+
+
+class BossStates.Phase2State7 {
+- double DURATION
+- BaseSpawner SmallStar1
+- BaseSpawner SmallStar2
+- BaseSpawner BorderStar1
+- BaseSpawner BorderStar2
+- BaseSpawner BorderStar3
+- BaseSpawner BorderStar4
+- BaseSpawner RingSpawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State7(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+enum Sound.SoundId {
++  STAR_SHOT
++  PLAYER_SHOT
++  BOSSCLEARSCREEN
++  SPAWNSFX1
++  PLAYER_HIT
++  PLAYERDEAD
++ String path
++ SoundBus bus
++ long minimumIntervalMs
++ double volume
+~ <<Create>> SoundId(String,SoundBus,long,double)
+}
+
+
+class BossStates.PHASEEND {
+- double DURATION
+- List<BulletSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> PHASEEND(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+}
+
+
+class PrefabPattern.BoundSpawner {
+- double vx
+- double vy
+- double Startx
+- double Starty
++ <<Create>> BoundSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig,double,double)
++ void update(double)
++ void render(GraphicsContext)
+- void moveLogic(double)
++ void ResetMove()
+}
+
+
+class ProjectiesLogic.BulletSpawner {
+- BulletPool bulletPool
+- boolean isActive
+- double x
+- double baseAngle
+- double spinSpeed
+- double spawnRandomAngle
+- BulletPattern bPattern
+- BulletConfig bConfig
++ double burstInterval
++ int shotsPerBurst
++ double cooldownTime
++ double elapse
+- int shotsFired
+- boolean inCooldown
+- SoundId soundId
++ <<Create>> BulletSpawner(BulletPool,double,double,SpawnerConfig,BulletConfig,BulletPattern)
++ void update(double)
+- void fire()
++ void start()
++ void stop()
++ BulletConfig getbConfig()
++ void setbConfig(BulletConfig)
++ BulletPattern getbPattern()
++ void setbPattern(BulletPattern)
++ BulletPool getBulletPool()
++ void setActive(boolean)
++ boolean isActive()
++ void setX(double)
++ double getX()
++ void setY(double)
++ double getY()
++ void setBaseAngle(double)
++ double getBaseAngle()
++ double getSpawnRandomAngle()
++ void setSpawnRandomAngle(double)
++ void setSpinSpeed(double)
++ double getSpinSpeed()
++ void setBurstInterval(double)
++ double getBurstInterval()
++ void setShotsPerBurst(int)
++ int getShotsFired()
++ void setCooldownTime(double)
++ double getCooldownTime()
++ boolean isInCooldown()
++ double getElapse()
++ void setSoundId(SoundId)
+}
+
+
+class BossStates.Phase2State5 {
+- double DURATION
+- BaseSpawner areaSpawner1
+- BaseSpawner edge1
+- BaseSpawner edge2
+- BaseSpawner ringspawner1
+- BaseSpawner Star1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State5(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DisableAllObject()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase2State2 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner ringspawner4
+- BaseSpawner ringspawner3
+- BaseSpawner bulletspawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State2(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
++ void DisableAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class Utils.TimedAction {
+- double time
+- Consumer<Boss> action
++ <<Create>> TimedAction(double,Consumer<Boss>)
++ double getTime()
++ void run(Boss)
+}
+
+
+class UI.GameOverScreen {
+- double elapsed
+- boolean Songplayed
+- Image sprite
++ <<Create>> GameOverScreen()
++ void render(GraphicsContext)
++ void update(double)
++ void updateLogic(double)
++ void reset()
+}
+
+
+class UI.Healthbar {
+- Image hpBar
+- Image hpBarBorder
++ void render(GraphicsContext)
+}
+
+
+class PrefabPattern.BaseSpawner {
+# Image sprite
+# double visualSpinSpeed
+# boolean active
+# BulletSpawner bulletSpawner
++ <<Create>> BaseSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig)
++ void update(double)
++ void render(GraphicsContext)
++ void StopSpawn()
++ void StartSpawn()
++ void StartObject()
++ void StopObject()
++ BulletSpawner getBulletSpawner()
++ void setX(double)
++ void setY(double)
++ boolean isActive()
+}
+
+
+class UI.BackGround {
+- double width
+- double height
+- Image Stars1
+- Image Stars2
+- Image Stars3
+- Image Stars4
+- Image Stars5
+- Image Stars6
+- Image Stars7
+- Image Stars8
+- Image bgOverlay
+- double offsetY1
+- double offsetY2
+- double offsetY3
+- double offsetY4
++ void update(double)
++ void render(GraphicsContext)
+}
+
+
+class BossStates.Phase2_3Shared {
+- double DURATION
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2_3Shared(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
+- void initSpawner(BulletPool)
+}
+
+
+
+
+javafx.animation.AnimationTimer <|-- main.Game
+BossStates.BossState <|.. BossStates.Phase3State2
+BossStates.BossState <|.. BossStates.Phase1State4
+Entities.Entity <|-- Entities.Boss
+Entities.Entity <|-- Entities.Player
+BossStates.BossState <|.. BossStates.Phase3State3
+BossStates.BossState <|.. BossStates.Phase1State5
+BossStates.BossState <|.. BossStates.Phase2State1
+PrefabPattern.IResetMove <|.. PrefabPattern.SpeedSpawner
+PrefabPattern.BaseSpawner <|-- PrefabPattern.SpeedSpawner
+BossStates.BossState <|.. BossStates.PHASEENTER
+BossStates.BossState <|.. BossStates.Phase3State4
+BossStates.BossState <|.. BossStates.Phase3State1
+BossStates.BossState <|.. BossStates.Phase3State6
+BossStates.BossState <|.. BossStates.Phase1State3
+BossStates.BossState <|.. BossStates.Phase1State6
+BossStates.BossState <|.. BossStates.PHASELAST
+BossStates.BossState <|.. BossStates.Phase2State6
+javafx.application.Application <|-- main.Main
+BossStates.BossState <|.. BossStates.PHASEDEATH
+BossStates.BossState <|.. BossStates.Phase2State3
+BossStates.BossState <|.. BossStates.Phase3State5
+PrefabPattern.IResetMove <|.. PrefabPattern.BounceSpawner
+PrefabPattern.BaseSpawner <|-- PrefabPattern.BounceSpawner
+BossStates.BossState <|.. BossStates.Phase1State1
+BossStates.BossState <|.. BossStates.Phase2State4
+BossStates.BossState <|.. BossStates.Phase1State2
+System.ParticleSystem +.. System.ParticleSystem$Flash
+BossStates.BossState <|.. BossStates.Phase2State7
+BossStates.BossState <|.. BossStates.PHASEEND
+PrefabPattern.IResetMove <|.. PrefabPattern.BoundSpawner
+PrefabPattern.BaseSpawner <|-- PrefabPattern.BoundSpawner
+BossStates.BossState <|.. BossStates.Phase2State5
+BossStates.BossState <|.. BossStates.Phase2State2
+Entities.Entity <|-- PrefabPattern.BaseSpawner
+BossStates.BossState <|.. BossStates.Phase2_3Shared
+@enduml

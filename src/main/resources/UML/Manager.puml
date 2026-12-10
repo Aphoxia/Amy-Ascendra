@@ -1,0 +1,64 @@
+@startuml
+class input.KeyBoardInput {
+- {static} KeyBoardInput instance
+- Set<KeyCode> heldKeys
++ <<Create>> KeyBoardInput()
++ {static} KeyBoardInput getInstance()
++ void attachTo(Scene)
++ boolean isHeld(KeyCode)
++ void clearHeldKeys()
++ void keyReleased(KeyEvent)
++ void keyPressed(KeyEvent)
++ void keyTyped(KeyEvent)
+}
+
+
+enum Managers.GameState {
++  MENU
++  PLAYING
++  GAMEOVER
++  WIN
+}
+
+class Managers.GameManager {
++ {static} GameManager instance
+- ScreenShake screenShake
+- GameState gameState
+- GameState nextState
++ int Score
+- double timer
+- double transitiontimer
+- double transitiontime
++ boolean Cantrasition
+- boolean startTransition
++ <<Create>> GameManager()
++ void update(double)
++ void StateTransition(GameState)
++ void StateChange(GameState)
++ void GameReset()
++ {static} GameManager getInstance()
++ ScreenShake getScreenShake()
++ double getGameTime()
++ double getTransitiontime()
++ void setGameState(GameState)
++ GameState getGameState()
++ int getScore()
+}
+
+
+class Managers.SoundManager {
++ {static} SoundManager instance
+- Map<SoundId,AudioClip> clips
+- Map<SoundId,Long> lastPlayed
+- Map<SoundBus,Double> busVolumes
+- MediaPlayer musicPlayer
+- <<Create>> SoundManager()
++ void load()
++ boolean play(SoundId)
++ void setBusVolume(SoundBus,double)
++ void playMusic(String)
++ void stopMusic()
+}
+
+
+@enduml

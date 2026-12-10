@@ -1,0 +1,140 @@
+@startuml
+class ProjectiesLogic.BulletPattern {
+- int bulletCount
+- double spreadAngle
++ <<Create>> BulletPattern(int,double)
++ double getSpreadAngle()
++ int getBulletCount()
+}
+
+
+class ProjectiesLogic.BulletPool {
+- ArrayList<Bullet> activeBullets
+- Deque<Bullet> free
++ <<Create>> BulletPool(int)
++ Bullet obtain()
++ void updateAll(double)
++ void renderAll(GraphicsContext)
++ ArrayList<Bullet> getActiveBullets()
++ Deque<Bullet> getFreeBullets()
++ void clearAll()
+}
+
+
+class ProjectiesLogic.Bullet {
+- boolean isPlayer
+- boolean active
+- double x
+- double vx
+- double currentSpeed
+- double acceleration
+- double currentDegree
+- BulletType type
+- double visualSpinSpeed
+- double lifetime
+- double Size
+- double hitboxSize
++ <<Create>> Bullet()
++ void update(double)
++ void reset(BulletType,double,double,double,double,double,double,double,boolean,double)
++ void render(GraphicsContext)
++ boolean isActive()
++ void setActive(boolean)
++ double getX()
++ double getY()
++ double getHitboxSize()
+}
+
+
+class ProjectiesLogic.SpawnerConfig {
+- double baseAngle
+- double spinSpeed
+- double spawnRandomAngle
+- double burstInterval
+- int shotsPerBurst
+- double cooldownTime
++ <<Create>> SpawnerConfig(double,double,double,double,int,double)
++ double getBaseAngle()
++ double getSpawnRandomAngle()
++ double getCooldownTime()
++ double getSpinSpeed()
++ int getShotsPerBurst()
++ double getBurstInterval()
+}
+
+
+class ProjectiesLogic.BulletConfig {
+- List<BulletType> types
+- double visualSpinSpeed
+- double minSpeed
+- double maxSpeed
+- double acceleration
+- double angularVelocity
+- double lifetime
+- boolean playerBullet
+- boolean Lockon
+~ Random random
++ <<Create>> BulletConfig(List<BulletType>,double,double,double,double,double,double,boolean,boolean)
++ List<BulletType> getTypes()
++ BulletType getRandomType()
++ double getRandomSpeed()
++ double getAcceleration()
++ double getAngularVelocity()
++ double getLifetime()
++ boolean isPlayerBullet()
++ boolean isLockon()
++ double getVisualSpinSpeed()
+}
+
+
+class ProjectiesLogic.BulletSpawner {
+- BulletPool bulletPool
+- boolean isActive
+- double x
+- double baseAngle
+- double spinSpeed
+- double spawnRandomAngle
+- BulletPattern bPattern
+- BulletConfig bConfig
++ double burstInterval
++ int shotsPerBurst
++ double cooldownTime
++ double elapse
+- int shotsFired
+- boolean inCooldown
+- SoundId soundId
++ <<Create>> BulletSpawner(BulletPool,double,double,SpawnerConfig,BulletConfig,BulletPattern)
++ void update(double)
+- void fire()
++ void start()
++ void stop()
++ BulletConfig getbConfig()
++ void setbConfig(BulletConfig)
++ BulletPattern getbPattern()
++ void setbPattern(BulletPattern)
++ BulletPool getBulletPool()
++ void setActive(boolean)
++ boolean isActive()
++ void setX(double)
++ double getX()
++ void setY(double)
++ double getY()
++ void setBaseAngle(double)
++ double getBaseAngle()
++ double getSpawnRandomAngle()
++ void setSpawnRandomAngle(double)
++ void setSpinSpeed(double)
++ double getSpinSpeed()
++ void setBurstInterval(double)
++ double getBurstInterval()
++ void setShotsPerBurst(int)
++ int getShotsFired()
++ void setCooldownTime(double)
++ double getCooldownTime()
++ boolean isInCooldown()
++ double getElapse()
++ void setSoundId(SoundId)
+}
+
+
+@enduml

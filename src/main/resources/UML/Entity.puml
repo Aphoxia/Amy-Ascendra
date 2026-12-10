@@ -1,0 +1,211 @@
+@startuml
+abstract class Entities.Entity {
+# BulletPool bulletPool
+# double x
+# double y
+# double visualSize
+# double hitboxPercentage
+# boolean canHit
++ <<Create>> Entity(double,double,double,double,BulletPool,boolean)
++ {abstract}void update(double)
++ {abstract}void render(GraphicsContext)
++ double getx()
++ void setX(double)
++ double gety()
++ void setY(double)
++ boolean isCanHit()
++ void setCanHit(boolean)
++ double getHitboxPercentage()
++ void setHitboxPercentage(double)
++ double getVisualSize()
++ void setVisualSize(double)
+}
+
+
+class PrefabPattern.SpeedSpawner {
+- double vx
+- double vy
+- double Startx
+- double Starty
++ <<Create>> SpeedSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig,double,double)
++ void update(double)
++ void render(GraphicsContext)
+- void moveLogic(double)
++ void ResetMove()
+}
+
+
+class Entities.Player {
++ {static} Player Instance
+- double normalSpeed
+- double focusSpeed
+- double hitboxPercentage
+- int xDir
+- int yDir
+- boolean isMoving
+- boolean left
+- boolean shotting
+- boolean focus
+- double INVINCIBLE_TIME
+- double ULTINVINCIBLE_TIME
+- double invincibleElapse
+- int maxHitPoint
+- int hitpoint
+- Image[] sprites
+- int spriteIndex
+- int spriteCounter
+- int animationSpeed
+- Image HitboxSprite
+- DropShadow dropShadow
+- BaseSpawner playerbulletspawner1
++ <<Create>> Player(double,double,double,double,BulletPool)
++ void update(double)
++ void render(GraphicsContext)
+- void logicUpdate(double)
+- void updatePos(double)
+- void shoot(double)
++ void resetInvincibleElapse()
++ void resetPlayer()
++ void setDirectionX(int)
++ int getDirectionX()
++ void setDirectionY(int)
++ int getDirectionY()
++ boolean getIsMoving()
++ boolean isDown()
++ boolean isLeft()
++ boolean isRight()
++ boolean isUp()
++ void setDown(boolean)
++ void setLeft(boolean)
++ void setRight(boolean)
++ void set_Up(boolean)
++ {static} Player getInstance()
++ void setHitpoint(int)
++ int getHitpoint()
++ double getHitpointPercent()
++ double getInvincibleElapse()
+}
+
+
+class PrefabPattern.BaseSpawner {
+# Image sprite
+# double visualSpinSpeed
+# boolean active
+# BulletSpawner bulletSpawner
++ <<Create>> BaseSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig)
++ void update(double)
++ void render(GraphicsContext)
++ void StopSpawn()
++ void StartSpawn()
++ void StartObject()
++ void StopObject()
++ BulletSpawner getBulletSpawner()
++ void setX(double)
++ void setY(double)
++ boolean isActive()
+}
+
+
+interface PrefabPattern.IResetMove {
++ void ResetMove()
+}
+
+class Entities.Boss {
+- BulletPool bossbulletPool
++ {static} Boss instance
+- List<BossState> states
+- double Phase2Threshold
+- double Phase3Threshold
+- double LASTATTACK3Threshold
+- boolean isAlive
+- int hp
+- int maxHp
+- int stateIndex
+- int prevstateIndex
+- int prevprevstateIndex
+- BossState currentState
+- BossState PHASEEND
+- double AmpetudeSwing
+- double AmpetudeSwingTime
+- Image ringImage
+- double ringRotation
+- double rotateSpeed
+- Phase phase
+- double startX
+- double targetX
+- double moveDuration
+- boolean isMoving
+- Image[] sprites
+- int spriteIndex
+- int spriteCounter
+- int animationSpeed
+- BossState ENTER
+- BossState PHASEDEATH
+- BossState PHASELast
++ <<Create>> Boss(double,double,double,double,BulletPool)
++ void render(GraphicsContext)
+- void renderRing(GraphicsContext)
++ void update(double)
+- void advanceState()
++ void moveTo(double,double,double,Interpolator)
++ void moveToRandom(double)
+- void updateMovement(double)
++ void resetBoss()
++ double getHpPercent()
++ void setHp(int)
++ int getHp()
++ BulletPool getbossbulletPool()
++ boolean isAlive()
++ void setAlive(boolean)
+}
+
+
+enum Entities.Phase {
++  PHASE1
++  PHASE2
++  PHASE3
++  PHASE4
++  DEATH
+}
+
+class PrefabPattern.BounceSpawner {
+- double vx
+- double vy
+- double Startx
+- double Starty
+- double Startvy
+- double Startvx
++ <<Create>> BounceSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig,double,double)
++ <<Create>> BounceSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig,double)
++ void update(double)
++ void render(GraphicsContext)
+- void moveLogic(double)
++ void ResetMove()
+}
+
+
+class PrefabPattern.BoundSpawner {
+- double vx
+- double vy
+- double Startx
+- double Starty
++ <<Create>> BoundSpawner(double,double,double,double,BulletPool,boolean,Image,double,BulletConfig,BulletPattern,SpawnerConfig,double,double)
++ void update(double)
++ void render(GraphicsContext)
+- void moveLogic(double)
++ void ResetMove()
+}
+
+
+
+
+PrefabPattern.IResetMove <|.. PrefabPattern.SpeedSpawner
+PrefabPattern.BaseSpawner <|-- PrefabPattern.SpeedSpawner
+Entities.Entity <|-- Entities.Player
+Entities.Entity <|-- PrefabPattern.BaseSpawner
+Entities.Entity <|-- Entities.Boss
+PrefabPattern.IResetMove <|.. PrefabPattern.BounceSpawner
+PrefabPattern.BaseSpawner <|-- PrefabPattern.BounceSpawner
+PrefabPattern.IResetMove <|.. PrefabPattern.BoundSpawner
+PrefabPattern.BaseSpawner <|-- PrefabPattern.BoundSpawner
+@enduml

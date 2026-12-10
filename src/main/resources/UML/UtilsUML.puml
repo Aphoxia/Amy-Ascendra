@@ -1,0 +1,45 @@
+@startuml
+class Utils.TimedAction {
+- double time
+- Consumer<Boss> action
++ <<Create>> TimedAction(double,Consumer<Boss>)
++ double getTime()
++ void run(Boss)
+}
+
+
+class Utils.Settings {
++ {static} int HORIZONTAL_RESOLUTION
++ {static} int VERTICAL_RESOLUTION
++ {static} int FPS
++ {static} int UPS
++ {static} int PIXELSCALE
++ {static} int PlayAreaX
++ {static} int PlayAreaY
++ {static} int BOSSHP
++ {static} int PLAYERHITPOINT
++ {static} int PLAYERULTGAIN
++ {static} int BonustimeScoreStart
++ {static} boolean DEBUG_DRAW_HITBOXES
++ {static} boolean DEBUG_PLAYER_HIT
++ {static} boolean DEBUG_BULLET_POOLCOUNT
++ {static} boolean DEBUG_FPS_UPS
+}
+
+class Utils.Utility {
+- {static} Random rand
++ {static} double Normalize(int,int)
++ {static} double Distance(double,double)
++ {static} double RandomDouble(double,double)
++ {static} int RandomInt(int,int)
++ {static} Image loadSprite(String)
++ {static} double shiftCordX(double)
++ {static} double shiftCordY(double)
++ {static} double smoothStep(double)
++ {static} double easeOutCubic(double)
++ {static} Font loadFont(String,int)
++ {static} double fadeCurve(double)
+}
+
+
+@enduml

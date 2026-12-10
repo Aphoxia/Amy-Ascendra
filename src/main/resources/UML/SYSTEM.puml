@@ -1,0 +1,184 @@
+@startuml
+enum SpriteLoader.BulletType {
++  ENEMY_ORB1
++  ENEMY_ORB2
++  ENEMY_ORB3
++  ENEMY_ORB4
++  ENEMY_ORB5
++  ENEMY_ORB6
++  ENEMY_ORB7
++  ENEMY_ORB8
++  ENEMY_ORB9
++  ENEMY_ORB10
++  ENEMY_ORB11
++  ENEMY_ORB12
++  ENEMY_ORB13
++  ENEMY_ORB14
++  ENEMY_ORB15
++  ENEMY_HORB1
++  ENEMY_HORB2
++  ENEMY_HORB3
++  ENEMY_HORB4
++  ENEMY_HORB5
++  ENEMY_HORB6
++  ENEMY_HORB7
++  ENEMY_HORB8
++  ENEMY_HORB9
++  ENEMY_HORB10
++  ENEMY_HORB11
++  ENEMY_HORB12
++  ENEMY_HORB13
++  ENEMY_HORB14
++  ENEMY_HORB15
++  ENEMY_Bullet1
++  ENEMY_Bullet2
++  ENEMY_Bullet3
++  ENEMY_Bullet4
++  ENEMY_Bullet5
++  ENEMY_Bullet6
++  ENEMY_Bullet7
++  ENEMY_Bullet8
++  ENEMY_Bullet9
++  ENEMY_Bullet10
++  ENEMY_Bullet11
++  ENEMY_Bullet12
++  ENEMY_Bullet13
++  ENEMY_Bullet14
++  ENEMY_Bullet15
++  ENEMY_Star1
++  ENEMY_Star2
++  ENEMY_Star3
++  ENEMY_Star4
++  ENEMY_Star5
++  ENEMY_Star6
++  ENEMY_Star7
++  ENEMY_Star8
++  ENEMY_Star9
++  ENEMY_Star10
++  ENEMY_Star11
++  ENEMY_Star12
++  ENEMY_Star13
++  ENEMY_Star14
++  ENEMY_Star15
++  ENEMY_HStar1
++  ENEMY_HStar2
++  ENEMY_HStar3
++  ENEMY_HStar4
++  ENEMY_HStar5
++  ENEMY_HStar6
++  ENEMY_HStar7
++  ENEMY_HStar8
++  ENEMY_HStar9
++  ENEMY_HStar10
++  ENEMY_HStar11
++  ENEMY_HStar12
++  ENEMY_HStar13
++  ENEMY_HStar14
++  ENEMY_HStar15
++  Player_Bullet1
++  Player_Bullet2
++  Player_Bullet3
++  Player_Bullet4
++  ENEMY_BSTAR1
++  ENEMY_BSTAR2
++  ENEMY_BSTAR3
++  ENEMY_BSTAR4
++  ENEMY_BSTAR5
++  ENEMY_BSTAR6
++  ENEMY_BSTAR7
++  ENEMY_BSTAR8
++  ENEMY_BSTAR9
++  ENEMY_BSTAR10
++  ENEMY_BSTAR11
++  ENEMY_BSTAR12
++  ENEMY_BSTAR13
++  ENEMY_BSTAR14
++  ENEMY_BSTAR15
++ double visualSize
++ double hitRadiusPecentage
++ Image sprite
+~ <<Create>> BulletType(int,double,int,int)
+}
+
+
+class SpriteLoader.SpriteLoader {
+- {static} Map<String,Image> SHEETS
++ {static} Image loadSprite(String,int,int,int,int)
++ {static} Image loadSpriteSheet(String)
+}
+
+
+class System.CollisionSystem {
++ {static} boolean checkCollisionCircle(double,double,double,double,double,double)
++ {static} void CheckPlayerHit(BulletPool,Player)
++ {static} void CheckBossHit(BulletPool,Boss)
++ {static} void CheckPlayerHitObject(BaseSpawner,Player)
+}
+
+enum Sound.SoundBus {
++  SFX
++  MUSIC
++  AMBIENCE
++  UI
+}
+
+class System.ScreenShake {
+- double elapsed
+- double remaining
+- double duration
+- double strength
++ void trigger(double,double)
++ void update(double)
++ double getX()
++ double getY()
+}
+
+
+class System.ParticleSystem {
++ {static} ParticleSystem INSTANCE
+- ArrayList<Flash> active
+- ArrayDeque<Flash> free
++ <<Create>> ParticleSystem(int)
++ void update(double)
++ void render(GraphicsContext)
++ Flash obtain()
++ void flashCircle(double,double,double)
++ void flashCircle(double,double,double,int)
++ void resetParticleSystem()
+}
+
+
+class System.ParticleSystem$Flash {
+~ double x
+~ double duration
+~ double age
+~ boolean active
+~ int Size
+- Image sprite
+~ void reset(double,double,double,int)
+~ void update(double)
+~ boolean isFinished()
+~ void render(GraphicsContext)
+- double flashEnvelope(double,double,double)
+}
+
+
+enum Sound.SoundId {
++  STAR_SHOT
++  PLAYER_SHOT
++  BOSSCLEARSCREEN
++  SPAWNSFX1
++  PLAYER_HIT
++  PLAYERDEAD
++ String path
++ SoundBus bus
++ long minimumIntervalMs
++ double volume
+~ <<Create>> SoundId(String,SoundBus,long,double)
+}
+
+
+
+
+System.ParticleSystem +.. System.ParticleSystem$Flash
+@enduml

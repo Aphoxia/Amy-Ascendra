@@ -1,0 +1,59 @@
+@startuml
+class main.Main {
+- KeyBoardInput keyBoardInput
+- Game game
++ void start(Stage)
++ {static} void main(String[])
+}
+
+
+class main.Game {
++ {static} Game INSTANCE
+- {static} double TARGET_UPS
+- {static} double TARGET_RENDER_FPS
+- {static} double FIXED_DT
+- {static} double RENDER_DT
+- {static} double MAX_FRAME_TIME
+- Canvas canvas
+- GraphicsContext gc
+- Player player
+- BulletPool bossBulletPool
+- BulletPool playerbulletPool
+- long previousNanoTime
+- double accumulator
+- double renderAccumulator
+- long fpsTimerNano
+- int framesThisSecond
+- int updatesThisSecond
+- Bloom bloom
+- BackGround background
+- Healthbar healthbar
+- Border border
+- UltimateBar ultimateBar
+- ScreenFade screenFade
+- GameStatUI gameStatUI
+- MainMenu mainMenu
+- GameOverScreen gameOverScreen
+- CharacterScroller characterScroller
+- Boss boss
+~ Bloom bloom1
+~ Glow glow1
++ <<Create>> Game(Canvas)
+- void initClasses()
++ void handle(long)
++ void stop()
+- void render()
+- void update(double)
+- void renderUI(GraphicsContext)
+- void RenderGame(GraphicsContext)
+- void UpdateGame(double)
+- void updateUI(double)
++ void resetGame()
+}
+
+
+
+
+javafx.application.Application <|-- main.Main
+javafx.animation.AnimationTimer <|-- main.Game
+@enduml

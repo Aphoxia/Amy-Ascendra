@@ -1,0 +1,148 @@
+@startuml
+enum UI.ScrollerType {
++  AMY
++  CONSTELLA
+}
+
+class UI.CharacterScroller {
++ {static} CharacterScroller INSTANCE
+- boolean Active
+- double elapsed
+- double duration
+- Image AmyImage
+- Image ConstellaImage
+- Image currentImage
+- double xPos
+- double yPos
++ <<Create>> CharacterScroller()
++ void play(ScrollerType)
++ void render(GraphicsContext)
++ void update(double)
+}
+
+
+class UI.GameOverScreen {
+- double elapsed
+- boolean Songplayed
+- Image sprite
++ <<Create>> GameOverScreen()
++ void render(GraphicsContext)
++ void update(double)
++ void updateLogic(double)
++ void reset()
+}
+
+
+class UI.GameStatUI {
+- Font Bigfont
+- Font Smallfont
++ void render(GraphicsContext)
+}
+
+
+class UI.Healthbar {
+- Image hpBar
+- Image hpBarBorder
++ void render(GraphicsContext)
+}
+
+
+class UI.GameFinishScreen {
++ {static} GameFinishScreen INSTANCE
+- double elapsed
+- boolean start
+- Font Bigfont
+- Font Smallfont
+- Font Tinyfont
+- Image GameWin
++ void reset()
++ void update(double)
++ void start()
++ void render(GraphicsContext)
+}
+
+
+class UI.Border {
++ void render(GraphicsContext)
+}
+
+class UI.ScreenFade {
++ void render(GraphicsContext)
+}
+
+class UI.BackGround {
+- double width
+- double height
+- Image Stars1
+- Image Stars2
+- Image Stars3
+- Image Stars4
+- Image Stars5
+- Image Stars6
+- Image Stars7
+- Image Stars8
+- Image bgOverlay
+- double offsetY1
+- double offsetY2
+- double offsetY3
+- double offsetY4
++ void update(double)
++ void render(GraphicsContext)
+}
+
+
+class UI.UltimateBar {
++ {static} UltimateBar Instance
+- double MAXULTENERGY
+- double GAINULTRATE
+- double currentEnergy
+- double UlTDURATION
+- double UlTtimer
+- boolean InUltimate
+- double drainRate
+- Image[] UltAnimation
+- Image UltBar
+- Image UltBarBorder
+- Image UltBarDetail
+- Image UltBarText
+- Image UltDetail1
+- Image EdgeGradient
+- int spriteIndex
+- int spriteCounter
+- int animationSpeed
++ <<Create>> UltimateBar()
++ void update(double)
++ void render(GraphicsContext)
++ void playULTIMATE()
++ void resetUltBar()
++ boolean isInUltimate()
+- void barRender(GraphicsContext)
+}
+
+
+class UI.GameWinScreen {
++ {static} GameWinScreen INSTANCE
+- double elapsed
+- boolean Songplayed
++ <<Create>> GameWinScreen()
++ void render(GraphicsContext)
++ void update(double)
++ void updateLogic(double)
++ void reset()
+}
+
+
+class UI.MainMenu {
+- boolean SongPlayed
+- Font Bigfont
+- Font Midfont
+- Image EdgeGradient
+- double elapsed
++ <<Create>> MainMenu()
++ void update(double)
++ void render(GraphicsContext)
++ void reset()
+}
+
+
+@enduml

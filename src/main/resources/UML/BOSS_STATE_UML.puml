@@ -1,0 +1,553 @@
+@startuml
+class BossStates.Phase3State2 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State2(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.PHASEDEATH {
+- double DURATION
+- List<BulletSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> PHASEDEATH(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+}
+
+
+class BossStates.Phase2State3 {
+- double DURATION
+- BaseSpawner edge1
+- BaseSpawner edge2
+- BaseSpawner edge3
+- BaseSpawner StarSpawner1
+- BaseSpawner StarSpawner2
+- BaseSpawner StarSpawner3
+- BaseSpawner StarSpawner4
+- BaseSpawner StarSpawner5
+- BaseSpawner StarSpawner6
+- BaseSpawner StarSpawner7
+- BaseSpawner StarSpawner8
+- BounceSpawner bouncespawner1
+- BounceSpawner bouncespawner2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State3(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase3State5 {
+- double DURATION
+- BaseSpawner EdgeSpawner1
+- BaseSpawner EdgeSpawner2
+- BaseSpawner EdgeSpawner3
+- BaseSpawner EdgeSpawner4
+- BaseSpawner EdgeSpawner5
+- BaseSpawner EdgeSpawner6
+- BaseSpawner EdgeSpawner7
+- BaseSpawner EdgeSpawner8
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State5(BulletPool)
++ void DisableAllSpawner()
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase1State4 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner bulletspawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State4(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase1State1 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State1(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase3State3 {
+- double DURATION
+- BaseSpawner EdgeSpawner1
+- BaseSpawner EdgeSpawner2
+- BaseSpawner EdgeSpawner3
+- BaseSpawner EdgeSpawner4
+- BaseSpawner EdgeSpawner5
+- BaseSpawner EdgeSpawner6
+- BaseSpawner EdgeSpawner7
+- BaseSpawner EdgeSpawner8
+- BaseSpawner StarSpawner1
+- BaseSpawner StarSpawner2
+- BaseSpawner StarSpawner3
+- BaseSpawner StarSpawner4
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State3(BulletPool)
++ void DisableAllSpawner()
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+interface BossStates.BossState {
+~ void enter(Boss)
+~ boolean update(Boss,double)
+~ void exit(Boss)
+~ void render(GraphicsContext)
+~ boolean lowHpOnly()
+}
+
+class BossStates.Phase1State5 {
+- double DURATION
+- BaseSpawner randomspawner1
+- BaseSpawner randomspawner2
+- BaseSpawner bulletspawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State5(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
++ void DisableAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase2State4 {
+- double DURATION
+- BaseSpawner BigStar1
+- BaseSpawner SmallStar1
+- BaseSpawner SmallStar2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State4(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase1State2 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State2(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase2State1 {
+- double DURATION
+- BaseSpawner edge1
+- BaseSpawner edge2
+- BaseSpawner edge3
+- BaseSpawner edge4
+- BaseSpawner edge5
+- BaseSpawner edge6
+- BaseSpawner ringspawner1
+- BaseSpawner bulletspawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State1(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
++ void DisableAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.PHASEENTER {
+- double DURATION
+- List<BulletSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> PHASEENTER(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+}
+
+
+class BossStates.Phase3State4 {
+- double DURATION
+- BaseSpawner RingSpawner1
+- BaseSpawner RingSpawner2
+- BaseSpawner RingSpawner3
+- BaseSpawner RingSpawner4
+- BaseSpawner RingSpawner5
+- BaseSpawner RingSpawner6
+- BaseSpawner RingSpawner7
+- BaseSpawner RingSpawner8
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State4(BulletPool)
++ void DisableAllSpawner()
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase2State7 {
+- double DURATION
+- BaseSpawner SmallStar1
+- BaseSpawner SmallStar2
+- BaseSpawner BorderStar1
+- BaseSpawner BorderStar2
+- BaseSpawner BorderStar3
+- BaseSpawner BorderStar4
+- BaseSpawner RingSpawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State7(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase3State1 {
+- double DURATION
+- BaseSpawner edge1
+- BaseSpawner edge2
+- BaseSpawner edge3
+- BaseSpawner StarSpawner1
+- BaseSpawner StarSpawner2
+- BaseSpawner StarSpawner3
+- BaseSpawner StarSpawner4
+- BaseSpawner StarSpawner5
+- BaseSpawner StarSpawner6
+- BaseSpawner StarSpawner7
+- BaseSpawner StarSpawner8
+- BaseSpawner StarSpawner9
+- BaseSpawner StarSpawner10
+- BaseSpawner StarSpawner11
+- BaseSpawner StarSpawner12
+- BaseSpawner StarSpawner13
+- BaseSpawner StarSpawner14
+- BaseSpawner StarSpawner15
+- BaseSpawner StarSpawner16
+- BaseSpawner StarSpawner17
+- BaseSpawner StarSpawner18
+- BaseSpawner StarSpawner19
+- BaseSpawner StarSpawner20
+- BaseSpawner StarSpawner21
+- BaseSpawner StarSpawner22
+- BaseSpawner StarSpawner23
+- BaseSpawner StarSpawner24
+- BaseSpawner StarSpawner25
+- BaseSpawner StarSpawner26
+- BaseSpawner StarSpawner27
+- BaseSpawner StarSpawner28
+- BaseSpawner StarSpawner29
+- BaseSpawner StarSpawner30
+- BaseSpawner StarSpawner31
+- BaseSpawner StarSpawner32
+- BaseSpawner RingSpawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State1(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.PHASEEND {
+- double DURATION
+- List<BulletSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> PHASEEND(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+}
+
+
+class BossStates.Phase2State5 {
+- double DURATION
+- BaseSpawner areaSpawner1
+- BaseSpawner edge1
+- BaseSpawner edge2
+- BaseSpawner ringspawner1
+- BaseSpawner Star1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State5(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DisableAllObject()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase2State2 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner ringspawner4
+- BaseSpawner ringspawner3
+- BaseSpawner bulletspawner1
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State2(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
++ void DisableAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase3State6 {
+- double DURATION
+- BaseSpawner SmallStar1
+- BaseSpawner SmallStar2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase3State6(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase1State3 {
+- double DURATION
+- BaseSpawner ringspawner1
+- BaseSpawner ringspawner2
+- BaseSpawner fanspawner1
+- BaseSpawner fanspawner2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State3(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase1State6 {
+- double DURATION
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase1State6(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.PHASELAST {
+- double DURATION
+- BaseSpawner bulletspawner1
+- BaseSpawner StarSpawner1
+- BaseSpawner StarSpawner2
+- BaseSpawner StarSpawner3
+- BaseSpawner StarSpawner4
+- BaseSpawner StarSpawner5
+- BaseSpawner StarSpawner6
+- BaseSpawner StarSpawner7
+- BaseSpawner StarSpawner8
+- BaseSpawner StarSpawner9
+- BaseSpawner StarSpawner10
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> PHASELAST(BulletPool)
++ void enter(Boss)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void render(GraphicsContext)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase2_3Shared {
+- double DURATION
+- BaseSpawner ringspawner3
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2_3Shared(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
+- void initSpawner(BulletPool)
+}
+
+
+class BossStates.Phase2State6 {
+- double DURATION
+- BaseSpawner BigStar1
+- BaseSpawner SmallStar1
+- BaseSpawner SmallStar2
+- List<BaseSpawner> spawners
+- List<TimedAction> actions
+- double elapsed
+- int nextAction
++ <<Create>> Phase2State6(BulletPool)
++ void enter(Boss)
++ void render(GraphicsContext)
++ boolean update(Boss,double)
++ void exit(Boss)
++ void DisableAllSpawner()
++ void DAllSpawner()
+- void initSpawner(BulletPool)
+}
+
+
+
+
+BossStates.BossState <|.. BossStates.Phase3State2
+BossStates.BossState <|.. BossStates.PHASEDEATH
+BossStates.BossState <|.. BossStates.Phase2State3
+BossStates.BossState <|.. BossStates.Phase3State5
+BossStates.BossState <|.. BossStates.Phase1State4
+BossStates.BossState <|.. BossStates.Phase1State1
+BossStates.BossState <|.. BossStates.Phase3State3
+BossStates.BossState <|.. BossStates.Phase1State5
+BossStates.BossState <|.. BossStates.Phase2State4
+BossStates.BossState <|.. BossStates.Phase1State2
+BossStates.BossState <|.. BossStates.Phase2State1
+BossStates.BossState <|.. BossStates.PHASEENTER
+BossStates.BossState <|.. BossStates.Phase3State4
+BossStates.BossState <|.. BossStates.Phase2State7
+BossStates.BossState <|.. BossStates.Phase3State1
+BossStates.BossState <|.. BossStates.PHASEEND
+BossStates.BossState <|.. BossStates.Phase2State5
+BossStates.BossState <|.. BossStates.Phase2State2
+BossStates.BossState <|.. BossStates.Phase3State6
+BossStates.BossState <|.. BossStates.Phase1State3
+BossStates.BossState <|.. BossStates.Phase1State6
+BossStates.BossState <|.. BossStates.PHASELAST
+BossStates.BossState <|.. BossStates.Phase2_3Shared
+BossStates.BossState <|.. BossStates.Phase2State6
+@enduml
