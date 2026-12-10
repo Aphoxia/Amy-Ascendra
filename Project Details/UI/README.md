@@ -13,11 +13,11 @@ Save the captures as PNG files in this folder. In the [game README](../../README
 | Game over result | `game-over.png` |
 
 ```markdown
-![Amy facing Constella in the arena](docs/screenshots/cover.png)
-![Amy Ascendra title screen](docs/screenshots/title-screen.png)
-![Battle arena and HUD showing health, Ultimate, score, and time](docs/screenshots/gameplay-hud.png)
-![Amy's hitbox visible while Focus is held](docs/screenshots/focus-mode.png)
-![Concert effects on screen while Amy's Ultimate is active](docs/screenshots/ultimate.png)
-![Victory screen with final score and elapsed time](docs/screenshots/victory.png)
-![Game over screen with retry and return to title options](docs/screenshots/game-over.png)
+![Amy facing Constella in the arena](Project%20Details/UI/cover.png)
+![Amy Ascendra title screen](Project%20Details/UI/title-screen.png)
+![Battle arena and HUD showing health, Ultimate, score, and time](Project%20Details/UI/gameplay-hud.png)
+![Amy's hitbox visible while Focus is held](Project%20Details/UI/focus-mode.png)
+![Concert effects on screen while Amy's Ultimate is active](Project%20Details/UI/ultimate.png)
+![Victory screen with final score and elapsed time](Project%20Details/UI/victory.png)
+![Game over screen with retry and return to title options](Project%20Details/UI/game-over.png)
 ```

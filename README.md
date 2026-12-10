@@ -12,7 +12,11 @@ Amy Ascendra is a single-player 2D bullet hell game built in Java with JavaFX. Y
 
 ## Game Development Details
 
-[Read about the game loop, boss state machine, projectile system, and object-oriented design.](docs/DEVELOPMENT.md)
+| Document | Contents |
+| --- | --- |
+| [Game Development Details](Project%20Details/DEV.md) | Package map, game flow, OOP design, and boss patterns |
+| [Project Documentation](Project%20Details/DOCS.md) | Source reference for classes, fields, and methods |
+| [Project Setup](Project%20Details/SETUP.md) | JDK, Gradle, IntelliJ IDEA, and Git workflow |
 
 ---
 
@@ -60,7 +64,7 @@ Defeat Constella across all three phases before Amy runs out of health. The resu
 
 > **Screenshots to add.** The victory and game over screens, including score, time, and the available keys.
 
-[Screenshot filenames and Markdown snippets](docs/screenshots/README.md)
+[Screenshot filenames and Markdown snippets](Project%20Details/UI/README.md)
 
 ---
 
