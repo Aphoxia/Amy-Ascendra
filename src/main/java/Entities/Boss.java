@@ -15,6 +15,8 @@ import System.ParticleSystem;
 
 import java.util.List;
 
+import static java.lang.Math.max;
+
 public class Boss extends Entity{
 
     private BulletPool bossbulletPool;
@@ -98,10 +100,11 @@ public class Boss extends Entity{
                 new Phase3State1(bossbulletPool),
                 new Phase3State2(bossbulletPool),
                 new Phase3State3(bossbulletPool),
-                new Phase3State4(bossbulletPool)
+                new Phase3State4(bossbulletPool),
+                new Phase3State5(bossbulletPool)
         );
 
-        currentState = new Phase2State7(bossbulletPool);
+        currentState = new PHASEENTER(bossbulletPool);
         //TESTING
     }
 
@@ -190,6 +193,8 @@ public class Boss extends Entity{
             GameManager.getInstance().getScreenShake().trigger(.25 , 18);
             GameManager.instance.StateChange(GameState.WIN);
             ParticleSystem.INSTANCE.flashCircle(x,y,2,512);
+            int BonusScore = max(0,(int) (Settings.BonustimeScoreStart - ( GameManager.instance.getGameTime() * ((double) Settings.BonustimeScoreStart / 600))));
+            GameManager.instance.Score += BonusScore;
             isAlive = false;
         }
 
@@ -208,7 +213,7 @@ public class Boss extends Entity{
             switch (phase){
                 case PHASE1 -> stateIndex = Utility.RandomInt(0,5);
                 case PHASE2 -> stateIndex = Utility.RandomInt(6,13);
-                case PHASE3 -> stateIndex = Utility.RandomInt(13,17);
+                case PHASE3 -> stateIndex = Utility.RandomInt(13,18);
             }
 
 
@@ -283,7 +288,7 @@ public class Boss extends Entity{
         currentState = ENTER;
         isAlive = false;
 
-        //currentState = new Phase3State4(bossbulletPool);
+        //currentState = new Phase3State5(bossbulletPool);
         //isAlive = true;
 
         currentState.enter(this);

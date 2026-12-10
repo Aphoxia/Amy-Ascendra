@@ -5,6 +5,7 @@ import Utils.Utility;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.TextAlignment;
 
 import static java.lang.Math.round;
 
@@ -25,6 +26,14 @@ public class GameStatUI {
         String second = String.format("%02d",Math.min(99,((int) GameManager.instance.getGameTime()) % 60));
         String milSecond = String.format("%02d",Math.min(99,(int) Math.round((GameManager.instance.getGameTime() % 1) * 100)));
         gc.fillText("Time :" + minute + ":" + second + ":" + milSecond , 920 ,140);
+
+        gc.setTextAlign(TextAlignment.LEFT);
+        gc.fillText(" - Control - ",100,280);
+        gc.fillText("Arrow - Move ",100,300);
+        gc.fillText("    Z - Shoot",100,320);
+        gc.fillText("    X - Ult  ",100,340);
+
+
         gc.restore();
     }
 

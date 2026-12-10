@@ -16,6 +16,8 @@ public class Settings {
     //STAT
     public static final int BOSSHP= 150000;
     public static final int PLAYERHITPOINT = 30;
+    public static final int PLAYERULTGAIN = 1;
+    public static final int BonustimeScoreStart = 100000;
 
 
 

@@ -7,6 +7,8 @@ import PrefabPattern.BaseSpawner;
 import ProjectiesLogic.*;
 import Sound.SoundId;
 import SpriteLoader.BulletType;
+import UI.CharacterScroller;
+import UI.ScrollerType;
 import Utils.TimedAction;
 import Utils.Utility;
 import javafx.animation.Interpolator;
@@ -47,6 +49,7 @@ public class Phase2State1 implements BossState{
                     boss.getbossbulletPool().clearAll();
                     GameManager.getInstance().getScreenShake().trigger(.25 , 18);
                     SoundManager.instance.play(SoundId.BOSSCLEARSCREEN);
+                    CharacterScroller.INSTANCE.play(ScrollerType.CONSTELLA);
                 }),
                 new TimedAction( 1.5 , boss -> {
                     edge1.StartSpawn();

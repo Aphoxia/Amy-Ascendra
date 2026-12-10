@@ -21,7 +21,7 @@ public class UltimateBar {
     public static UltimateBar Instance;
 
     private final double MAXULTENERGY = 50;
-    private double GAINULTRATE = 1;
+    private double GAINULTRATE = Settings.PLAYERULTGAIN;
     private double currentEnergy;
 
     private final double UlTDURATION = 30;
@@ -128,6 +128,7 @@ public class UltimateBar {
         Boss.instance.getbossbulletPool().clearAll();
         GameManager.instance.getScreenShake().trigger(.25,30);
         SoundManager.instance.play(SoundId.BOSSCLEARSCREEN);
+        CharacterScroller.INSTANCE.play(ScrollerType.AMY);
         //System.out.println("RUN");
 
     }
