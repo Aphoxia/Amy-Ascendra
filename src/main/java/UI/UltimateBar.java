@@ -20,7 +20,7 @@ import static java.lang.Math.*;
 public class UltimateBar {
     public static UltimateBar Instance;
 
-    private final double MAXULTENERGY = 50;
+    private final double MAXULTENERGY = 60;
     private double GAINULTRATE = Settings.PLAYERULTGAIN;
     private double currentEnergy;
 
@@ -72,8 +72,6 @@ public class UltimateBar {
 
         if (InUltimate){
             UlTtimer += dt;
-
-
 
             }
 

@@ -26,7 +26,8 @@ public class Boss extends Entity{
     private final List<BossState> states;
 
     private final double Phase2Threshold = 0.70;
-    private final double Phase3Threshold = 0.30;
+    private final double Phase3Threshold = 0.35;
+    private final double LASTATTACK3Threshold = 0.05;
 
     private boolean isAlive ;
     private int hp;
@@ -35,7 +36,7 @@ public class Boss extends Entity{
     private int prevstateIndex = -1;
     private int prevprevstateIndex = -1;
     private BossState currentState;
-    private final BossState PHASEEND= new PHASEEND(bulletPool);
+    private BossState PHASEEND;
 
     private final double AmpetudeSwing = 2;
     private final double AmpetudeSwingTime = 4;
@@ -48,6 +49,7 @@ public class Boss extends Entity{
         PHASE1,
         PHASE2,
         PHASE3,
+        PHASE4,
         DEATH
     }
 
@@ -63,8 +65,9 @@ public class Boss extends Entity{
     private int spriteCounter = 0;
     private int animationSpeed = 15;
 
-    private final BossState ENTER = new PHASEENTER(bossbulletPool);
-    private final BossState PHASEDEATH = new PHASEDEATH(bossbulletPool);
+    private BossState ENTER;
+    private BossState PHASEDEATH;
+    private BossState PHASELast;
 
 
 
@@ -76,6 +79,11 @@ public class Boss extends Entity{
         maxHp = Settings.BOSSHP;
         this.bossbulletPool = bossbulletPool;
         phase = Phase.PHASE1;
+
+        PHASELast = new PHASELAST(bossbulletPool);
+        ENTER = new PHASEENTER(bossbulletPool);
+        PHASEDEATH = new PHASEDEATH(bossbulletPool);
+        PHASEEND = new PHASEEND(bulletPool);
 
         sprites[0] = Utility.loadSprite("Images/Boss/ConstellaAnit1.png");
         sprites[1] = Utility.loadSprite("Images/Boss/ConstellaAnit2.png");
@@ -101,7 +109,8 @@ public class Boss extends Entity{
                 new Phase3State2(bossbulletPool),
                 new Phase3State3(bossbulletPool),
                 new Phase3State4(bossbulletPool),
-                new Phase3State5(bossbulletPool)
+                new Phase3State5(bossbulletPool),
+                new Phase3State6(bossbulletPool)
         );
 
         currentState = new PHASEENTER(bossbulletPool);
@@ -181,7 +190,16 @@ public class Boss extends Entity{
             currentState.enter(this);
         }
 
-        if (getHpPercent() < 0 && phase == Phase.PHASE3){
+        if (getHpPercent() < LASTATTACK3Threshold && phase == Phase.PHASE3){
+            GameManager.instance.Score += 10000;
+            currentState.exit(this);
+            phase = Phase.PHASE4;
+            bossbulletPool.clearAll();
+            currentState = PHASELast;
+            currentState.enter(this);
+        }
+
+        if (getHpPercent() < 0 && phase == Phase.PHASE4){
             GameManager.instance.Score += 40000;
             currentState.exit(this);
             phase = Phase.DEATH;
@@ -203,7 +221,10 @@ public class Boss extends Entity{
     }
 
     private void advanceState() {
-        if (currentState != null) {
+
+        if(phase == Phase.PHASE4) return;
+
+        if (currentState != null ) {
             currentState.exit(this);
         }
 
@@ -213,7 +234,8 @@ public class Boss extends Entity{
             switch (phase){
                 case PHASE1 -> stateIndex = Utility.RandomInt(0,5);
                 case PHASE2 -> stateIndex = Utility.RandomInt(6,13);
-                case PHASE3 -> stateIndex = Utility.RandomInt(13,18);
+                case PHASE3 -> stateIndex = Utility.RandomInt(13,19);
+
             }
 
 
@@ -288,7 +310,7 @@ public class Boss extends Entity{
         currentState = ENTER;
         isAlive = false;
 
-        //currentState = new Phase3State5(bossbulletPool);
+        //currentState = new Phase3State6(bossbulletPool);
         //isAlive = true;
 
         currentState.enter(this);

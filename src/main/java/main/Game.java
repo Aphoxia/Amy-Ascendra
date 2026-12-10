@@ -50,8 +50,6 @@ public class Game extends AnimationTimer{
     private BulletPool bossBulletPool = new BulletPool(8192);;
 
 
-
-    private BulletSpawner playerbulletSpawner;
     private BulletPool playerbulletPool;
 
 
@@ -144,8 +142,9 @@ public class Game extends AnimationTimer{
         }
 
         if (now - fpsTimerNano >= 1_000_000_000L) {
-            //TEST
-            //System.out.println("FPS: " + framesThisSecond + " | UPS: " + updatesThisSecond);
+            if (Settings.DEBUG_FPS_UPS) {
+                System.out.println("FPS: " + framesThisSecond + " | UPS: " + updatesThisSecond);
+            }
             framesThisSecond = 0;
             updatesThisSecond = 0;
             fpsTimerNano = now;
