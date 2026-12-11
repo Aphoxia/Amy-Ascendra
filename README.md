@@ -17,6 +17,7 @@ Amy Ascendra is a single-player 2D bullet hell game built in Java with JavaFX. Y
 | [Game Development Details](Project%20Details/DEV.md) | Package map, game flow, OOP design, and boss patterns |
 | [Project Documentation](Project%20Details/DOCS.md) | Source reference for classes, fields, and methods |
 | [Project Setup](Project%20Details/SETUP.md) | JDK, Gradle, IntelliJ IDEA, and Git workflow |
+| [Testing](Project%20Details/TESTING.md) | Automated test coverage and Gradle commands |
 
 ---
 
@@ -28,7 +29,7 @@ Amy Ascendra is a single-player 2D bullet hell game built in Java with JavaFX. Y
 
 ### Objective
 
-Defeat Constella across all three phases before Amy runs out of health. The result screen shows your final score and elapsed time.
+Defeat Constella across all four phases before Amy runs out of health. The result screen shows your final score and elapsed time.
 
 ### How to Play
 
@@ -52,7 +53,7 @@ Defeat Constella across all three phases before Amy runs out of health. The resu
 
 **Gameplay and HUD**
 
-> **Screenshot to add.** The arena, Constella's health bar across the top, and Amy's health, Ultimate gauge, score, and timer on the right.
+> **Screenshot to add.** The arena, Constella's HP across the top, the controls at left, and Amy's HP, Ultimate gauge, score, and timer at right.
 
 **Focus mode and Ultimate**
 
@@ -70,13 +71,16 @@ Defeat Constella across all three phases before Amy runs out of health. The resu
 
 ## Boss Phase Overview
 
-Constella's remaining health determines her phase. Within each phase, attacks are drawn from that phase's pool, so the sequence can vary between attempts. A phase transition clears the boss bullets on screen and awards a score bonus.
+Constella's remaining health determines her phase. The first three phases draw attacks from their own pools, so the sequence can vary between attempts. The fourth phase uses a dedicated final attack. A phase transition clears the boss bullets on screen and awards a score bonus.
 
 | Phase | Starts when | What changes |
 | --- | --- | --- |
 | Phase 1 | The fight begins | Constella enters the arena and uses the first set of attack patterns. |
 | Phase 2 | Boss health drops below 70% | Constella switches to the second set of patterns. |
-| Phase 3 | Boss health drops below 30% | Constella switches to the final set of patterns. |
+| Phase 3 | Boss health drops below 35% | Constella switches to the third set of patterns, including waves of moving stars from the arena edges. |
+| Phase 4 | Boss health drops below 5% | Constella’s final attack adds star volleys in waves and continues until she is defeated. |
+
+Constella is defeated at zero HP. A win awards a time bonus of up to 100,000 points that decreases to zero at ten minutes.
 
 ## Running the Game
 

@@ -1,6 +1,6 @@
 # Project Documentation
 
-[Game Overview](../README.md) · [Game Development Details](DEV.md) · [Project Setup](SETUP.md)
+[Game Overview](../README.md) · [Game Development Details](DEV.md) · [Project Setup](SETUP.md) · [Testing](TESTING.md)
 
 The reference follows the Java package names and lists declarations from the source. Each type has **Fields** and **Methods** tables for its declared members, with a link to each source line. Java modifiers are written directly in the signatures. Constructors appear with methods, and enum values appear with fields. Inherited members are listed under the type that declares them.
 
@@ -18,7 +18,6 @@ The reference follows the Java package names and lists declarations from the sou
 | [`SpriteLoader`](#package-spriteloader) | Sprite sheets, projectile sprite metadata, and cropping |
 | [`Sound`](#package-sound) | Sound identifiers and volume buses |
 | [`Utils`](#package-utils) | Tuning constants, coordinate conversion, and timed callbacks |
-| [`Collectable`](#package-collectable) | Types reserved for future collectible behavior |
 
 ## Package `main`
 
@@ -40,24 +39,24 @@ Owns the game loop, entity updates, collision checks, and rendering for each gam
 | [`private final GraphicsContext gc`](../src/main/java/main/Game.java#L45) | JavaFX drawing context associated with the Canvas. |
 | [`private Player player`](../src/main/java/main/Game.java#L47) | Active Amy entity for the current run. |
 | [`private BulletPool bossBulletPool`](../src/main/java/main/Game.java#L50) | Projectile pool reserved for boss attacks. |
-| [`private BulletSpawner playerbulletSpawner`](../src/main/java/main/Game.java#L54) | Declared player emitter reference. Amy owns the emitter actually used for firing. |
-| [`private BulletPool playerbulletPool`](../src/main/java/main/Game.java#L55) | Projectile pool reserved for Amy's shots. |
-| [`private long previousNanoTime`](../src/main/java/main/Game.java#L59) | Timestamp from the preceding JavaFX animation callback. |
-| [`private double accumulator`](../src/main/java/main/Game.java#L60) | Simulation time waiting to be processed in fixed steps. |
-| [`private double renderAccumulator`](../src/main/java/main/Game.java#L61) | Time accumulated since the last scheduled Canvas render. |
-| [`private long fpsTimerNano`](../src/main/java/main/Game.java#L63) | Timestamp used to reset the per-second update and render counters. |
-| [`private int framesThisSecond`](../src/main/java/main/Game.java#L64) | Number of Canvas renders in the current one-second interval. |
-| [`private int updatesThisSecond`](../src/main/java/main/Game.java#L65) | Number of simulation steps in the current one-second interval. |
-| [`private Bloom bloom`](../src/main/java/main/Game.java#L67) | Bloom effect applied to the JavaFX Canvas. |
-| [`private BackGround background`](../src/main/java/main/Game.java#L73) | Renderer for the scrolling combat background. |
-| [`private Healthbar healthbar`](../src/main/java/main/Game.java#L74) | Renderer for Amy's and Constella's health indicators. |
-| [`private Border border`](../src/main/java/main/Game.java#L75) | Renderer for the black side strips around the arena. |
-| [`private UltimateBar ultimateBar`](../src/main/java/main/Game.java#L76) | Controller and renderer for Ultimate charge and effects. |
-| [`private ScreenFade screenFade`](../src/main/java/main/Game.java#L77) | Renderer for the overlay used during state transitions. |
-| [`private GameStatUI gameStatUI`](../src/main/java/main/Game.java#L78) | HUD renderer for score and elapsed gameplay time. |
-| [`private MainMenu mainMenu`](../src/main/java/main/Game.java#L80) | Title state renderer. |
-| [`private GameOverScreen gameOverScreen`](../src/main/java/main/Game.java#L81) | Renderer and sequence controller for a failed run. |
-| [`private Boss boss`](../src/main/java/main/Game.java#L84) | Active Constella entity for the current run. |
+| [`private BulletPool playerbulletPool`](../src/main/java/main/Game.java#L53) | Projectile pool reserved for Amy's shots. |
+| [`private long previousNanoTime`](../src/main/java/main/Game.java#L57) | Timestamp from the preceding JavaFX animation callback. |
+| [`private double accumulator`](../src/main/java/main/Game.java#L58) | Simulation time waiting to be processed in fixed steps. |
+| [`private double renderAccumulator`](../src/main/java/main/Game.java#L59) | Time accumulated since the last scheduled Canvas render. |
+| [`private long fpsTimerNano`](../src/main/java/main/Game.java#L61) | Timestamp used to reset the per-second update and render counters. |
+| [`private int framesThisSecond`](../src/main/java/main/Game.java#L62) | Number of Canvas renders in the current one-second interval. |
+| [`private int updatesThisSecond`](../src/main/java/main/Game.java#L63) | Number of simulation steps in the current one-second interval. |
+| [`private Bloom bloom`](../src/main/java/main/Game.java#L65) | Bloom effect applied to the JavaFX Canvas. |
+| [`private BackGround background`](../src/main/java/main/Game.java#L71) | Renderer for the scrolling combat background. |
+| [`private Healthbar healthbar`](../src/main/java/main/Game.java#L72) | Renderer for Amy's and Constella's health indicators. |
+| [`private Border border`](../src/main/java/main/Game.java#L73) | Renderer for the black side strips around the arena. |
+| [`private UltimateBar ultimateBar`](../src/main/java/main/Game.java#L74) | Controller and renderer for Ultimate charge and effects. |
+| [`private ScreenFade screenFade`](../src/main/java/main/Game.java#L75) | Renderer for the overlay used during state transitions. |
+| [`private GameStatUI gameStatUI`](../src/main/java/main/Game.java#L76) | HUD renderer for score and elapsed gameplay time. |
+| [`private MainMenu mainMenu`](../src/main/java/main/Game.java#L78) | Title state renderer. |
+| [`private GameOverScreen gameOverScreen`](../src/main/java/main/Game.java#L79) | Renderer and sequence controller for a failed run. |
+| [`private CharacterScroller characterScroller`](../src/main/java/main/Game.java#L80) | Updates and draws the shared Amy and Constella portrait overlay. |
+| [`private Boss boss`](../src/main/java/main/Game.java#L83) | Active Constella entity for the current run. |
 | [`Bloom bloom1`](../src/main/java/main/Game.java#L162) | Bloom effect prepared for gameplay rendering. |
 | [`Glow glow1`](../src/main/java/main/Game.java#L163) | Glow used as the input for a secondary bloom effect. |
 
@@ -65,17 +64,17 @@ Owns the game loop, entity updates, collision checks, and rendering for each gam
 
 | Method | Behavior or purpose |
 | --- | --- |
-| [`public Game(Canvas canvas)`](../src/main/java/main/Game.java#L86) | Stores the Canvas and its drawing context, registers the game instance, and initializes combat and audio. |
-| [`private void initClasses()`](../src/main/java/main/Game.java#L93) | Creates Amy and her projectile pool, then loads the audio resources. |
-| [`public void handle(long now)`](../src/main/java/main/Game.java#L114) | Accumulates frame time, caps a long frame at 0.25 seconds, runs fixed simulation steps, and schedules drawing. |
+| [`public Game(Canvas canvas)`](../src/main/java/main/Game.java#L85) | Stores the Canvas and its drawing context, registers the game instance, and initializes combat and audio. |
+| [`private void initClasses()`](../src/main/java/main/Game.java#L92) | Creates Amy and her projectile pool, then loads the audio resources. |
+| [`public void handle(long now)`](../src/main/java/main/Game.java#L113) | Accumulates frame time, caps a long frame at 0.25 seconds, runs fixed simulation steps, and schedules drawing. |
 | [`public void stop()`](../src/main/java/main/Game.java#L154) | Stops the animation timer and resets the previous-frame timestamp and simulation accumulator. |
 | [`private void render()`](../src/main/java/main/Game.java#L166) | Selects the render path for MENU, PLAYING, WIN, or GAMEOVER and draws the fade last. |
 | [`private void update(double dt)`](../src/main/java/main/Game.java#L195) | Advances the manager and routes updates according to the current game state. |
-| [`private void renderUI(GraphicsContext gc)`](../src/main/java/main/Game.java#L231) | Draws the border, Ultimate gauge, health indicators, and score and time HUD. |
-| [`private void RenderGame(GraphicsContext gc)`](../src/main/java/main/Game.java#L240) | Draws the arena and combatants in the camera's translated coordinate space. |
-| [`private void UpdateGame(double dt)`](../src/main/java/main/Game.java#L272) | Updates the background, entities, projectiles, and particles, then checks projectile collisions. |
-| [`private void updateUI(double dt)`](../src/main/java/main/Game.java#L289) | Advances Ultimate charging and activation. |
-| [`public void resetGame()`](../src/main/java/main/Game.java#L293) | Resets the player, boss, Ultimate, particle system, score, timer, and result screens. |
+| [`private void renderUI(GraphicsContext gc)`](../src/main/java/main/Game.java#L231) | Draws the arena border, Ultimate effects, character portrait, health, score, timer, and controls. |
+| [`private void RenderGame(GraphicsContext gc)`](../src/main/java/main/Game.java#L242) | Draws the arena and combatants in the camera's translated coordinate space. |
+| [`private void UpdateGame(double dt)`](../src/main/java/main/Game.java#L274) | Updates the background, entities, projectiles, and particles, then checks projectile collisions. |
+| [`private void updateUI(double dt)`](../src/main/java/main/Game.java#L291) | Advances the Ultimate gauge and portrait animation. |
+| [`public void resetGame()`](../src/main/java/main/Game.java#L297) | Resets combatants, Ultimate, particles, score, time, and title and result screen state. |
 
 ### Main
 
@@ -111,7 +110,7 @@ Tracks the current and next game states, score, elapsed time, and fade transitio
 | [`private GameState nextState`](../src/main/java/Managers/GameManager.java#L14) | Destination waiting for the current screen transition. |
 | [`public int Score`](../src/main/java/Managers/GameManager.java#L16) | Points accumulated from hits, phase bonuses, and the victory bonus. |
 | [`private double timer`](../src/main/java/Managers/GameManager.java#L19) | Elapsed gameplay time in seconds, advanced while PLAYING. |
-| [`private double transitiontimer`](../src/main/java/Managers/GameManager.java#L21) | Total duration of the fade transition, in seconds. |
+| [`private static final double TRANSITION_DURATION`](../src/main/java/Managers/GameManager.java#L21) | Time allotted to a fade transition, in seconds. |
 | [`private double transitiontime`](../src/main/java/Managers/GameManager.java#L22) | Elapsed time in the currently pending screen transition. |
 | [`public boolean Cantrasition`](../src/main/java/Managers/GameManager.java#L23) | Gate that allows result-screen input once the result sequence is ready. |
 | [`private boolean startTransition`](../src/main/java/Managers/GameManager.java#L24) | Whether a pending game-state transition is in progress. |
@@ -121,9 +120,9 @@ Tracks the current and next game states, score, elapsed time, and fade transitio
 | Method | Behavior or purpose |
 | --- | --- |
 | [`public GameManager()`](../src/main/java/Managers/GameManager.java#L26) | Starts in the menu with zero gameplay time and transitions enabled. |
-| [`public void update(double dt)`](../src/main/java/Managers/GameManager.java#L33) | Handles menu and result keys, advances time in PLAYING, and processes pending transitions. |
-| [`public void StateTransition(GameState state)`](../src/main/java/Managers/GameManager.java#L104) | Queues a faded transition and applies the new state at its midpoint. |
-| [`public void StateChange(GameState state)`](../src/main/java/Managers/GameManager.java#L110) | Applies a new state immediately and synchronizes nextState with it. |
+| [`public void update(double dt)`](../src/main/java/Managers/GameManager.java#L33) | Processes keys and gameplay time, applies a pending state after the fade midpoint, and then clears a finished transition. |
+| [`public void StateTransition(GameState state)`](../src/main/java/Managers/GameManager.java#L102) | Queues a faded transition when the state is different and no other transition is active. |
+| [`public void StateChange(GameState state)`](../src/main/java/Managers/GameManager.java#L108) | Applies the state immediately and clears any pending fade. |
 | [`public void GameReset()`](../src/main/java/Managers/GameManager.java#L115) | Resets elapsed time and score. |
 | [`public static GameManager getInstance()`](../src/main/java/Managers/GameManager.java#L121) | Returns the shared GameManager instance used by the game. |
 | [`public ScreenShake getScreenShake()`](../src/main/java/Managers/GameManager.java#L125) | Returns the combat camera shake whose offsets are applied to the arena drawing. |
@@ -166,7 +165,7 @@ Loads one-shot clips, controls bus volume, and plays looping music. [Source](../
 | --- | --- |
 | [`private SoundManager()`](../src/main/java/Managers/SoundManager.java#L20) | Initializes every audio bus to full volume. |
 | [`public void load()`](../src/main/java/Managers/SoundManager.java#L27) | Loads each configured clip from the classpath and reports a missing resource as an error. |
-| [`public boolean play(SoundId id)`](../src/main/java/Managers/SoundManager.java#L40) | Plays a sound effect if its playback conditions allow it. |
+| [`public boolean play(SoundId id)`](../src/main/java/Managers/SoundManager.java#L40) | Plays the requested effect when its clip is loaded and its cooldown has passed. |
 | [`public void setBusVolume(SoundBus bus, double volume)`](../src/main/java/Managers/SoundManager.java#L60) | Stores the bus multiplier clamped to the range from 0 to 1. |
 | [`public void playMusic(String path)`](../src/main/java/Managers/SoundManager.java#L66) | Loads a music resource into a looping JavaFX MediaPlayer. |
 | [`public void stopMusic()`](../src/main/java/Managers/SoundManager.java#L97) | Stops the current track. The player is disposed when replaced by playMusic. |
@@ -201,77 +200,87 @@ Attaches JavaFX key filters and tracks which keys are held across ticks. [Source
 
 ### Boss
 
-Moves Constella, tracks health and phase, chooses attacks, and triggers the victory state. [Source](../src/main/java/Entities/Boss.java#L18)
+Moves Constella, tracks health and phase, chooses attacks, and triggers the victory state. [Source](../src/main/java/Entities/Boss.java#L19)
 
 #### `Boss` Fields
 
 | Field | Behavior or purpose |
 | --- | --- |
-| [`private BulletPool bossbulletPool`](../src/main/java/Entities/Boss.java#L20) | Projectile pool reserved for boss attacks. |
-| [`public static Boss instance`](../src/main/java/Entities/Boss.java#L22) | Shared instance used by other game components. |
-| [`private final List<BossState> states`](../src/main/java/Entities/Boss.java#L24) | Ordered attack-state list used by the per-phase index ranges. |
-| [`private final double Phase2Threshold`](../src/main/java/Entities/Boss.java#L26) | Phase 2 health threshold (0.70 of maximum). |
-| [`private final double Phase3Threshold`](../src/main/java/Entities/Boss.java#L27) | Phase 3 health threshold (0.30 of maximum). |
+| [`private final BulletPool bossbulletPool`](../src/main/java/Entities/Boss.java#L21) | Projectile pool shared by Constella and all her attack states. |
+| [`public static Boss instance`](../src/main/java/Entities/Boss.java#L23) | Shared instance used by other game components. |
+| [`private final List<BossState> states`](../src/main/java/Entities/Boss.java#L25) | Ordered attack-state list used by the per-phase index ranges. |
+| [`private static final double MIN_RANDOM_MOVE_DISTANCE`](../src/main/java/Entities/Boss.java#L27) | Minimum distance in pixels between Constella's current and randomly selected destination. |
 | [`private boolean isAlive`](../src/main/java/Entities/Boss.java#L29) | Whether the boss can receive projectile hits. |
 | [`private int hp`](../src/main/java/Entities/Boss.java#L30) | Constella's current health in hit points. |
 | [`private int maxHp`](../src/main/java/Entities/Boss.java#L31) | Constella's maximum health used when computing phase thresholds. |
-| [`private int stateIndex`](../src/main/java/Entities/Boss.java#L32) | Index chosen for the boss's current attack. |
-| [`private int prevstateIndex`](../src/main/java/Entities/Boss.java#L33) | Index of the most recent attack, excluded from the next selection. |
-| [`private int prevprevstateIndex`](../src/main/java/Entities/Boss.java#L34) | Index of the second most recent attack, excluded from the next selection. |
-| [`private BossState currentState`](../src/main/java/Entities/Boss.java#L35) | Boss attack or transition currently controlling Constella. |
-| [`private final BossState PHASEEND`](../src/main/java/Entities/Boss.java#L36) | Transition state used when a health threshold changes the boss phase. |
-| [`private final double AmpetudeSwing`](../src/main/java/Entities/Boss.java#L38) | Amplitude factor used by the boss's idle vertical oscillation. |
-| [`private final double AmpetudeSwingTime`](../src/main/java/Entities/Boss.java#L39) | Divisor used when applying the boss's idle oscillation. |
-| [`private Image ringImage`](../src/main/java/Entities/Boss.java#L41) | Image for the ring drawn behind Constella. |
-| [`private double ringRotation`](../src/main/java/Entities/Boss.java#L42) | Current draw angle for Constella's decorative ring. |
-| [`private double rotateSpeed`](../src/main/java/Entities/Boss.java#L43) | Angular speed of Constella's decorative ring in degrees per second. |
-| [`private Phase phase`](../src/main/java/Entities/Boss.java#L52) | Current stage of Constella's encounter. |
-| [`private double startX`](../src/main/java/Entities/Boss.java#L54) | Horizontal coordinate captured at the start of movement. |
-| [`private double startY`](../src/main/java/Entities/Boss.java#L54) | Vertical coordinate captured at the start of movement. |
-| [`private double targetX`](../src/main/java/Entities/Boss.java#L55) | Destination x coordinate for the boss's current movement. |
-| [`private double targetY`](../src/main/java/Entities/Boss.java#L55) | Destination y coordinate for the boss's current movement. |
-| [`private double moveDuration`](../src/main/java/Entities/Boss.java#L56) | Time allotted to complete the boss's current movement. |
-| [`private double moveElapsed`](../src/main/java/Entities/Boss.java#L56) | Seconds spent on the boss's current movement. |
-| [`private boolean isMoving`](../src/main/java/Entities/Boss.java#L57) | Whether movement is underway or movement input is active. |
-| [`private final Image[] sprites`](../src/main/java/Entities/Boss.java#L59) | Sprite frames used to animate the character. |
-| [`private int spriteIndex`](../src/main/java/Entities/Boss.java#L60) | Index of the active animation frame. |
-| [`private int spriteCounter`](../src/main/java/Entities/Boss.java#L61) | Counts rendered frames until the next animation frame. |
-| [`private int animationSpeed`](../src/main/java/Entities/Boss.java#L62) | Number of render calls between sprite frame changes. |
-| [`private final BossState ENTER`](../src/main/java/Entities/Boss.java#L64) | Boss entrance state used when resetting the encounter. |
-| [`private final BossState PHASEDEATH`](../src/main/java/Entities/Boss.java#L65) | Defeat state entered when the boss's final phase ends. |
+| [`private int prevstateIndex`](../src/main/java/Entities/Boss.java#L32) | Index of the most recent attack, excluded from the next selection. |
+| [`private int prevprevstateIndex`](../src/main/java/Entities/Boss.java#L33) | Index of the second most recent attack, excluded from the next selection. |
+| [`private BossState currentState`](../src/main/java/Entities/Boss.java#L34) | Boss attack or transition currently controlling Constella. |
+| [`private final BossState phaseEnd`](../src/main/java/Entities/Boss.java#L35) | Transition state used on entry to Phase 2 and Phase 3. |
+| [`private final double AmpetudeSwing`](../src/main/java/Entities/Boss.java#L37) | Amplitude factor used by the boss's idle vertical oscillation. |
+| [`private final double AmpetudeSwingTime`](../src/main/java/Entities/Boss.java#L38) | Divisor used when applying the boss's idle oscillation. |
+| [`private Image ringImage`](../src/main/java/Entities/Boss.java#L40) | Image for the ring drawn behind Constella. |
+| [`private double ringRotation`](../src/main/java/Entities/Boss.java#L41) | Current draw angle for Constella's decorative ring. |
+| [`private double rotateSpeed`](../src/main/java/Entities/Boss.java#L42) | Angular speed of Constella's decorative ring in degrees per second. |
+| [`private Phase phase`](../src/main/java/Entities/Boss.java#L54) | Current stage of Constella's encounter. |
+| [`private double startX`](../src/main/java/Entities/Boss.java#L56) | Horizontal coordinate captured at the start of movement. |
+| [`private double startY`](../src/main/java/Entities/Boss.java#L56) | Vertical coordinate captured at the start of movement. |
+| [`private double targetX`](../src/main/java/Entities/Boss.java#L57) | Destination x coordinate for the boss's current movement. |
+| [`private double targetY`](../src/main/java/Entities/Boss.java#L57) | Destination y coordinate for the boss's current movement. |
+| [`private double moveDuration`](../src/main/java/Entities/Boss.java#L58) | Time allotted to complete the boss's current movement. |
+| [`private double moveElapsed`](../src/main/java/Entities/Boss.java#L58) | Seconds spent on the boss's current movement. |
+| [`private boolean isMoving`](../src/main/java/Entities/Boss.java#L59) | Whether movement is underway or movement input is active. |
+| [`private Interpolator moveEasing`](../src/main/java/Entities/Boss.java#L60) | JavaFX interpolator used to compute progress for the current move. |
+| [`private final Image[] sprites`](../src/main/java/Entities/Boss.java#L62) | Sprite frames used to animate the character. |
+| [`private int spriteIndex`](../src/main/java/Entities/Boss.java#L63) | Index of the active animation frame. |
+| [`private int spriteCounter`](../src/main/java/Entities/Boss.java#L64) | Counts rendered frames until the next animation frame. |
+| [`private int animationSpeed`](../src/main/java/Entities/Boss.java#L65) | Number of render calls between sprite frame changes. |
+| [`private final BossState phaseEnter`](../src/main/java/Entities/Boss.java#L67) | Entrance state run when the boss is created or reset. |
+| [`private final BossState phaseDeath`](../src/main/java/Entities/Boss.java#L68) | State entered when Constella reaches zero HP and the game enters WIN. |
+| [`private final BossState phaseLast`](../src/main/java/Entities/Boss.java#L69) | State that runs the final scripted attack until the boss is defeated. |
 
 #### `Boss` Methods
 
 | Method | Behavior or purpose |
 | --- | --- |
-| [`public Boss(double x, double y, double hitboxPercentage, double visualSize, BulletPool bossbulletPool)`](../src/main/java/Entities/Boss.java#L69) | Initializes Constella's health, sprite frames, bullet pool, and the available attack states. |
-| [`public void render(GraphicsContext gc)`](../src/main/java/Entities/Boss.java#L108) | Draws the boss, decorative ring, animation frame, and current state's visuals. |
-| [`private void renderRing(GraphicsContext gc)`](../src/main/java/Entities/Boss.java#L136) | Draws the ring around the boss at its current rotation. |
-| [`public void update(double dt)`](../src/main/java/Entities/Boss.java#L147) | Advances movement and attacks, checks health thresholds, and applies phase or defeat effects. |
-| [`private void advanceState()`](../src/main/java/Entities/Boss.java#L200) | Picks a state from the current phase and avoids the previous two selections. |
-| [`public void moveTo(double targetX, double targetY, double duration, Interpolator moveEasing)`](../src/main/java/Entities/Boss.java#L227) | Sets the start, destination, and duration of a movement; the movement update applies cubic easing. |
-| [`public void moveToRandom(double duration)`](../src/main/java/Entities/Boss.java#L244) | Chooses an arena destination and starts a timed move. |
-| [`private void updateMovement(double dt)`](../src/main/java/Entities/Boss.java#L255) | Interpolates toward the current destination and clears the movement flag on arrival. |
-| [`public void resetBoss()`](../src/main/java/Entities/Boss.java#L273) | Restores initial health and position and enters the boss entrance state. |
-| [`public double getHpPercent()`](../src/main/java/Entities/Boss.java#L292) | Returns the fraction of boss HP remaining, or 1 if maximum HP is zero. |
-| [`public void setHp(int hp)`](../src/main/java/Entities/Boss.java#L298) | Updates Constella's current health in hit points. |
-| [`public int getHp()`](../src/main/java/Entities/Boss.java#L302) | Returns Constella's current health in hit points. |
-| [`public BulletPool getbossbulletPool()`](../src/main/java/Entities/Boss.java#L306) | Returns the projectile pool reserved for boss attacks. |
-| [`public boolean isAlive()`](../src/main/java/Entities/Boss.java#L310) | Reports whether the boss can receive projectile hits. |
-| [`public void setAlive(boolean isAlive)`](../src/main/java/Entities/Boss.java#L314) | Controls whether collision checks can damage Constella. |
+| [`public Boss(double x, double y, double hitboxPercentage, double visualSize, BulletPool bossbulletPool)`](../src/main/java/Entities/Boss.java#L73) | Initializes health, sprites, the projectile pool, and the attack states, then enters the entrance sequence. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/Entities/Boss.java#L118) | Draws the boss, decorative ring, animation frame, and current state's visuals. |
+| [`private void renderRing(GraphicsContext gc)`](../src/main/java/Entities/Boss.java#L146) | Draws the ring around the boss at its current rotation. |
+| [`public void update(double dt)`](../src/main/java/Entities/Boss.java#L157) | Advances movement and the current state, then applies each health threshold crossed in order. |
+| [`private Phase nextPhaseAtCurrentHealth()`](../src/main/java/Entities/Boss.java#L180) | Returns the next phase when a health threshold is crossed. Phase 2, Phase 3, and Phase 4 require strictly less than 70%, 35%, and 5% HP respectively; defeat occurs at zero or less. |
+| [`private void enterPhase(Phase nextPhase)`](../src/main/java/Entities/Boss.java#L191) | Awards the entry bonus, exits the current state, clears projectiles, and enters the next state. On defeat, awards the time bonus and triggers WIN with audio, shake, and flash feedback. |
+| [`private void advanceState()`](../src/main/java/Entities/Boss.java#L217) | Chooses an attack from the active pool while excluding the two latest selections. The last phase keeps its dedicated state. |
+| [`public void moveTo(double targetX, double targetY, double duration, Interpolator moveEasing)`](../src/main/java/Entities/Boss.java#L245) | Stores the target position, duration, and easing curve or moves immediately if duration is nonpositive. |
+| [`public void moveToRandom(double duration)`](../src/main/java/Entities/Boss.java#L263) | Samples an in-arena destination at least 100 pixels away, falling back to the farthest corner after 16 unsuccessful samples. |
+| [`private void updateMovement(double dt)`](../src/main/java/Entities/Boss.java#L284) | Uses the stored interpolator to advance the move and snaps to the destination at completion. |
+| [`public void resetBoss()`](../src/main/java/Entities/Boss.java#L302) | Restores HP and starting position, clears bullets and recent attacks, and starts the entrance state. |
+| [`public double getHpPercent()`](../src/main/java/Entities/Boss.java#L320) | Returns the fraction of boss HP remaining, or 1 if maximum HP is zero. |
+| [`public void setHp(int hp)`](../src/main/java/Entities/Boss.java#L326) | Updates Constella's current health in hit points. |
+| [`public int getHp()`](../src/main/java/Entities/Boss.java#L330) | Returns Constella's current health in hit points. |
+| [`public BulletPool getbossbulletPool()`](../src/main/java/Entities/Boss.java#L334) | Returns the projectile pool reserved for boss attacks. |
+| [`public boolean isAlive()`](../src/main/java/Entities/Boss.java#L338) | Reports whether the boss can receive projectile hits. |
+| [`public void setAlive(boolean isAlive)`](../src/main/java/Entities/Boss.java#L342) | Controls whether collision checks can damage Constella. |
 
 ### Boss.Phase
 
-[Source](../src/main/java/Entities/Boss.java#L45)
+[Source](../src/main/java/Entities/Boss.java#L44)
 
 #### `Boss.Phase` Fields
 
 | Field | Behavior or purpose |
 | --- | --- |
-| [`public static final Phase PHASE1`](../src/main/java/Entities/Boss.java#L46) | Initial attack pool used at the start of the encounter. |
-| [`public static final Phase PHASE2`](../src/main/java/Entities/Boss.java#L47) | Second attack pool selected after Constella drops below 70% HP. |
-| [`public static final Phase PHASE3`](../src/main/java/Entities/Boss.java#L48) | Final attack pool selected after Constella drops below 30% HP. |
-| [`public static final Phase DEATH`](../src/main/java/Entities/Boss.java#L49) | Terminal boss phase that stops boss updates and rendering. |
+| [`public static final Phase PHASE1`](../src/main/java/Entities/Boss.java#L45) | Initial attack pool. Entering it adds no score bonus. |
+| [`public static final Phase PHASE2`](../src/main/java/Entities/Boss.java#L45) | Second attack pool, entered below 70% HP for 20,000 points. |
+| [`public static final Phase PHASE3`](../src/main/java/Entities/Boss.java#L45) | Third attack pool, entered below 35% HP for 30,000 points. |
+| [`public static final Phase PHASE4`](../src/main/java/Entities/Boss.java#L45) | Last attack, entered below 5% HP for 10,000 points. |
+| [`public static final Phase DEATH`](../src/main/java/Entities/Boss.java#L45) | Terminal phase at zero or lower HP, with a 40,000-point entry bonus. |
+| [`private final int entryBonus`](../src/main/java/Entities/Boss.java#L47) | Score bonus applied when the boss enters this phase. |
+
+#### `Boss.Phase` Methods
+
+| Method | Behavior or purpose |
+| --- | --- |
+| [`Phase(int entryBonus)`](../src/main/java/Entities/Boss.java#L49) | Stores the entry bonus associated with an enum value. |
 
 ### Entity
 
@@ -347,29 +356,29 @@ Moves Amy, fires shots, implements Focus mode, and tracks health and post-hit in
 | [`public Player(double x, double y, double size, double hitboxPercentage, BulletPool playerbulletpool)`](../src/main/java/Entities/Player.java#L68) | Loads Amy's frames and hitbox marker, initializes health and controls, and sets up her projectile emitter. |
 | [`public void update(double dt)`](../src/main/java/Entities/Player.java#L113) | Processes player logic, movement, and shooting, then moves the emitter to Amy's position. |
 | [`public void render(GraphicsContext gc)`](../src/main/java/Entities/Player.java#L124) | Draws Amy's animation, shows damage flicker, and draws the hitbox marker while Focus is held. |
-| [`private void logicUpdate(double dt)`](../src/main/java/Entities/Player.java#L180) | Reads Focus, advances the invulnerability timer, and enters GAMEOVER at zero HP. |
-| [`private void updatePos(double dt)`](../src/main/java/Entities/Player.java#L192) | Reads movement keys, applies Focus speed, and normalizes diagonal input. |
-| [`private void shoot(double dt)`](../src/main/java/Entities/Player.java#L229) | Updates the player spawner and toggles its activity based on Z. |
-| [`public void resetInvincibleElapse()`](../src/main/java/Entities/Player.java#L241) | Starts one second of invulnerability after a hit, or two seconds during Ultimate. |
-| [`public void resetPlayer()`](../src/main/java/Entities/Player.java#L246) | Restores HP and starting coordinates and clears the player projectile pool. |
-| [`public void setDirectionX(int xDir)`](../src/main/java/Entities/Player.java#L264) | Updates the horizontal direction and sets the moving flag according to it. |
-| [`public int getDirectionX()`](../src/main/java/Entities/Player.java#L269) | Returns the signed horizontal movement direction computed from the held keys. |
-| [`public void setDirectionY(int yDir)`](../src/main/java/Entities/Player.java#L273) | Updates the vertical direction and sets the moving flag according to it. |
-| [`public int getDirectionY()`](../src/main/java/Entities/Player.java#L278) | Returns the signed vertical movement direction computed from the held keys. |
-| [`public boolean getIsMoving()`](../src/main/java/Entities/Player.java#L282) | Returns whether movement is underway or movement input is active. |
-| [`public boolean isDown()`](../src/main/java/Entities/Player.java#L286) | Reports whether downward movement input is held. |
-| [`public boolean isLeft()`](../src/main/java/Entities/Player.java#L290) | Reports whether leftward movement input is held. |
-| [`public boolean isRight()`](../src/main/java/Entities/Player.java#L294) | Reports whether rightward movement input is held. |
-| [`public boolean isUp()`](../src/main/java/Entities/Player.java#L298) | Reports whether upward movement input is held. |
-| [`public void setDown(boolean down)`](../src/main/java/Entities/Player.java#L302) | Updates whether downward movement input is held. |
-| [`public void setLeft(boolean left)`](../src/main/java/Entities/Player.java#L306) | Updates whether leftward movement input is held. |
-| [`public void setRight(boolean right)`](../src/main/java/Entities/Player.java#L310) | Updates whether rightward movement input is held. |
-| [`public void set_Up(boolean up)`](../src/main/java/Entities/Player.java#L314) | Sets the stored upward-input flag. |
-| [`public static Player getInstance()`](../src/main/java/Entities/Player.java#L318) | Returns the shared Player instance used by the game. |
-| [`public void setHitpoint(int hitpoint)`](../src/main/java/Entities/Player.java#L322) | Updates Amy's current health in hit points. |
-| [`public int getHitpoint()`](../src/main/java/Entities/Player.java#L326) | Returns Amy's current health in hit points. |
-| [`public double getHitpointPercent()`](../src/main/java/Entities/Player.java#L330) | Returns Amy's HP divided by her maximum HP. |
-| [`public double getInvincibleElapse()`](../src/main/java/Entities/Player.java#L334) | Returns the seconds remaining before Amy can take damage again. |
+| [`private void logicUpdate(double dt)`](../src/main/java/Entities/Player.java#L180) | Reads Focus, advances invulnerability, and enters GAMEOVER when HP is zero or lower. |
+| [`private void updatePos(double dt)`](../src/main/java/Entities/Player.java#L192) | Reads direction keys, chooses normal or Focus speed, normalizes diagonal motion, and clamps the new position in the same tick. |
+| [`private void shoot(double dt)`](../src/main/java/Entities/Player.java#L211) | Updates the player spawner and toggles its activity based on Z. |
+| [`public void resetInvincibleElapse()`](../src/main/java/Entities/Player.java#L223) | Starts one second of invulnerability after a hit, or two seconds during Ultimate. |
+| [`public void resetPlayer()`](../src/main/java/Entities/Player.java#L228) | Restores HP and starting coordinates and clears the player projectile pool. |
+| [`public void setDirectionX(int xDir)`](../src/main/java/Entities/Player.java#L246) | Updates the horizontal direction and sets the moving flag according to it. |
+| [`public int getDirectionX()`](../src/main/java/Entities/Player.java#L251) | Returns the signed horizontal movement direction computed from the held keys. |
+| [`public void setDirectionY(int yDir)`](../src/main/java/Entities/Player.java#L255) | Updates the vertical direction and sets the moving flag according to it. |
+| [`public int getDirectionY()`](../src/main/java/Entities/Player.java#L260) | Returns the signed vertical movement direction computed from the held keys. |
+| [`public boolean getIsMoving()`](../src/main/java/Entities/Player.java#L264) | Returns whether movement is underway or movement input is active. |
+| [`public boolean isDown()`](../src/main/java/Entities/Player.java#L268) | Reports whether downward movement input is held. |
+| [`public boolean isLeft()`](../src/main/java/Entities/Player.java#L272) | Reports whether leftward movement input is held. |
+| [`public boolean isRight()`](../src/main/java/Entities/Player.java#L276) | Reports whether rightward movement input is held. |
+| [`public boolean isUp()`](../src/main/java/Entities/Player.java#L280) | Reports whether upward movement input is held. |
+| [`public void setDown(boolean down)`](../src/main/java/Entities/Player.java#L284) | Updates whether downward movement input is held. |
+| [`public void setLeft(boolean left)`](../src/main/java/Entities/Player.java#L288) | Updates whether leftward movement input is held. |
+| [`public void setRight(boolean right)`](../src/main/java/Entities/Player.java#L292) | Updates whether rightward movement input is held. |
+| [`public void set_Up(boolean up)`](../src/main/java/Entities/Player.java#L296) | Sets the stored upward-input flag. |
+| [`public static Player getInstance()`](../src/main/java/Entities/Player.java#L300) | Returns the shared Player instance used by the game. |
+| [`public void setHitpoint(int hitpoint)`](../src/main/java/Entities/Player.java#L304) | Updates Amy's current health in hit points. |
+| [`public int getHitpoint()`](../src/main/java/Entities/Player.java#L308) | Returns Amy's current health in hit points. |
+| [`public double getHitpointPercent()`](../src/main/java/Entities/Player.java#L312) | Returns Amy's HP divided by her maximum HP. |
+| [`public double getInvincibleElapse()`](../src/main/java/Entities/Player.java#L316) | Returns the seconds remaining before Amy can take damage again. |
 
 ## Package `BossStates`
 
@@ -458,6 +467,42 @@ Moves Constella into the arena, starts the boss theme, and enables damage to the
 | [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/PHASEENTER.java#L44) | Runs due timed actions, updates this state’s emitters, and reports completion at 7.5 seconds. |
 | [`public void exit(Boss boss)`](../src/main/java/BossStates/PHASEENTER.java#L59) | Stops new volleys from every emitter in this state. |
 | [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/PHASEENTER.java#L65) | Runs the drawing hook for the state on the game Canvas. |
+
+### PHASELAST
+
+Runs Constella's final attack below 5% HP. It clears the arena, cues Constella's portrait, and starts three groups of emitters in sequence. [Source](../src/main/java/BossStates/PHASELAST.java#L22)
+
+#### `PHASELAST` Fields
+
+| Field | Behavior or purpose |
+| --- | --- |
+| [`private final double DURATION`](../src/main/java/BossStates/PHASELAST.java#L24) | Declared duration that the update loop does not read. The attack stays active until the boss is defeated. |
+| [`private BaseSpawner bulletspawner1`](../src/main/java/BossStates/PHASELAST.java#L27) | Boss-area emitter that begins firing at one second. |
+| [`private BaseSpawner StarSpawner1`](../src/main/java/BossStates/PHASELAST.java#L29) | Stationary star emitter 1 in the first firing group, which starts at 2 seconds. |
+| [`private BaseSpawner StarSpawner2`](../src/main/java/BossStates/PHASELAST.java#L30) | Stationary star emitter 2 in the first firing group, which starts at 2 seconds. |
+| [`private BaseSpawner StarSpawner3`](../src/main/java/BossStates/PHASELAST.java#L31) | Stationary star emitter 3 in the first firing group, which starts at 2 seconds. |
+| [`private BaseSpawner StarSpawner4`](../src/main/java/BossStates/PHASELAST.java#L32) | Stationary star emitter 4 in the first firing group, which starts at 2 seconds. |
+| [`private BaseSpawner StarSpawner5`](../src/main/java/BossStates/PHASELAST.java#L33) | Stationary star emitter 5 in the first firing group, which starts at 2 seconds. |
+| [`private BaseSpawner StarSpawner6`](../src/main/java/BossStates/PHASELAST.java#L34) | Stationary star emitter 6 in the second firing group, which starts at 7 seconds. |
+| [`private BaseSpawner StarSpawner7`](../src/main/java/BossStates/PHASELAST.java#L35) | Stationary star emitter 7 in the second firing group, which starts at 7 seconds. |
+| [`private BaseSpawner StarSpawner8`](../src/main/java/BossStates/PHASELAST.java#L36) | Stationary star emitter 8 in the second firing group, which starts at 7 seconds. |
+| [`private BaseSpawner StarSpawner9`](../src/main/java/BossStates/PHASELAST.java#L37) | Stationary star emitter 9 in the second firing group, which starts at 7 seconds. |
+| [`private BaseSpawner StarSpawner10`](../src/main/java/BossStates/PHASELAST.java#L38) | Stationary star emitter 10 in the second firing group, which starts at 7 seconds. |
+| [`private final List<BaseSpawner> spawners`](../src/main/java/BossStates/PHASELAST.java#L40) | Emitter objects updated and drawn by the state. |
+| [`private final List<TimedAction> actions`](../src/main/java/BossStates/PHASELAST.java#L41) | Ordered callbacks for boss movement and emitter activation. |
+| [`private double elapsed`](../src/main/java/BossStates/PHASELAST.java#L43) | Time since state entry, in seconds. |
+| [`private int nextAction`](../src/main/java/BossStates/PHASELAST.java#L44) | Index of the next pending callback. |
+
+#### `PHASELAST` Methods
+
+| Method | Behavior or purpose |
+| --- | --- |
+| [`public PHASELAST(BulletPool pool)`](../src/main/java/BossStates/PHASELAST.java#L46) | Builds the emitters from the supplied projectile pool and defines their activation timeline. |
+| [`public void enter(Boss boss)`](../src/main/java/BossStates/PHASELAST.java#L94) | Resets the attack timer and action index and stops existing emission. |
+| [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/PHASELAST.java#L104) | Runs due actions and updates the emitters. Returns false on every tick so the end of the phase is decided by boss health. |
+| [`public void exit(Boss boss)`](../src/main/java/BossStates/PHASELAST.java#L122) | Stops the state's emitters when control leaves this attack. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/PHASELAST.java#L129) | Draws the emitter objects for this state. |
+| [`private void initSpawner(BulletPool pool)`](../src/main/java/BossStates/PHASELAST.java#L136) | Builds the state’s emitters with their projectile types, spread, and timing. |
 
 ### Phase1State1
 
@@ -628,37 +673,37 @@ Moves the boss and starts a single 15-way ring emitter. [Source](../src/main/jav
 
 ### Phase2State1
 
-Combines emitters at the left and right edges with shots from the top. [Source](../src/main/java/BossStates/Phase2State1.java#L18)
+Combines emitters at the left and right edges with shots from the top. [Source](../src/main/java/BossStates/Phase2State1.java#L20)
 
 #### `Phase2State1` Fields
 
 | Field | Behavior or purpose |
 | --- | --- |
-| [`private final double DURATION`](../src/main/java/BossStates/Phase2State1.java#L20) | Time limit tested by this state’s update method, 14 seconds. |
-| [`private BaseSpawner edge1`](../src/main/java/BossStates/Phase2State1.java#L23) | State-local emitter 1 for the arena-edge pattern, controlled by the attack timeline. |
-| [`private BaseSpawner edge2`](../src/main/java/BossStates/Phase2State1.java#L24) | State-local emitter 2 for the arena-edge pattern, controlled by the attack timeline. |
-| [`private BaseSpawner edge3`](../src/main/java/BossStates/Phase2State1.java#L25) | State-local emitter 3 for the arena-edge pattern, controlled by the attack timeline. |
-| [`private BaseSpawner edge4`](../src/main/java/BossStates/Phase2State1.java#L26) | State-local emitter 4 for the arena-edge pattern, controlled by the attack timeline. |
-| [`private BaseSpawner edge5`](../src/main/java/BossStates/Phase2State1.java#L27) | State-local emitter 5 for the arena-edge pattern, controlled by the attack timeline. |
-| [`private BaseSpawner edge6`](../src/main/java/BossStates/Phase2State1.java#L28) | State-local emitter 6 for the arena-edge pattern, controlled by the attack timeline. |
-| [`private BaseSpawner ringspawner1`](../src/main/java/BossStates/Phase2State1.java#L29) | State-local emitter 1 for the radial volley pattern, controlled by the attack timeline. |
-| [`private BaseSpawner bulletspawner1`](../src/main/java/BossStates/Phase2State1.java#L30) | State-local emitter 1 for the additional shot pattern, controlled by the attack timeline. |
-| [`private final List<BaseSpawner> spawners`](../src/main/java/BossStates/Phase2State1.java#L32) | Emitter collection held by this state. |
-| [`private final List<TimedAction> actions`](../src/main/java/BossStates/Phase2State1.java#L33) | Ordered callbacks for movement, emitter control, and other events in this state. |
-| [`private double elapsed`](../src/main/java/BossStates/Phase2State1.java#L35) | Time since this state began, in seconds. |
-| [`private int nextAction`](../src/main/java/BossStates/Phase2State1.java#L36) | Index of the next entry in the state's timed action list. |
+| [`private final double DURATION`](../src/main/java/BossStates/Phase2State1.java#L22) | Time limit tested by this state’s update method, 14 seconds. |
+| [`private BaseSpawner edge1`](../src/main/java/BossStates/Phase2State1.java#L25) | State-local emitter 1 for the arena-edge pattern, controlled by the attack timeline. |
+| [`private BaseSpawner edge2`](../src/main/java/BossStates/Phase2State1.java#L26) | State-local emitter 2 for the arena-edge pattern, controlled by the attack timeline. |
+| [`private BaseSpawner edge3`](../src/main/java/BossStates/Phase2State1.java#L27) | State-local emitter 3 for the arena-edge pattern, controlled by the attack timeline. |
+| [`private BaseSpawner edge4`](../src/main/java/BossStates/Phase2State1.java#L28) | State-local emitter 4 for the arena-edge pattern, controlled by the attack timeline. |
+| [`private BaseSpawner edge5`](../src/main/java/BossStates/Phase2State1.java#L29) | State-local emitter 5 for the arena-edge pattern, controlled by the attack timeline. |
+| [`private BaseSpawner edge6`](../src/main/java/BossStates/Phase2State1.java#L30) | State-local emitter 6 for the arena-edge pattern, controlled by the attack timeline. |
+| [`private BaseSpawner ringspawner1`](../src/main/java/BossStates/Phase2State1.java#L31) | State-local emitter 1 for the radial volley pattern, controlled by the attack timeline. |
+| [`private BaseSpawner bulletspawner1`](../src/main/java/BossStates/Phase2State1.java#L32) | State-local emitter 1 for the additional shot pattern, controlled by the attack timeline. |
+| [`private final List<BaseSpawner> spawners`](../src/main/java/BossStates/Phase2State1.java#L34) | Emitter collection held by this state. |
+| [`private final List<TimedAction> actions`](../src/main/java/BossStates/Phase2State1.java#L35) | Ordered callbacks for movement, emitter control, and other events in this state. |
+| [`private double elapsed`](../src/main/java/BossStates/Phase2State1.java#L37) | Time since this state began, in seconds. |
+| [`private int nextAction`](../src/main/java/BossStates/Phase2State1.java#L38) | Index of the next entry in the state's timed action list. |
 
 #### `Phase2State1` Methods
 
 | Method | Behavior or purpose |
 | --- | --- |
-| [`public Phase2State1(BulletPool pool)`](../src/main/java/BossStates/Phase2State1.java#L38) | Stores the supplied boss projectile pool and prepares this state’s scripted actions and any emitters it uses. |
-| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase2State1.java#L80) | Starts the state and initializes its timing and emitters. |
-| [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/Phase2State1.java#L90) | Advances the current state and reports whether it is finished. |
-| [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase2State1.java#L121) | Runs cleanup when this state ends. |
-| [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase2State1.java#L128) | Runs the drawing hook for the state on the game Canvas. |
-| [`public void DisableAllSpawner()`](../src/main/java/BossStates/Phase2State1.java#L133) | Stops new volleys from every emitter in this state. |
-| [`private void initSpawner(BulletPool pool)`](../src/main/java/BossStates/Phase2State1.java#L139) | Builds the emitters from this attack’s projectile, volley shape, and timing settings. |
+| [`public Phase2State1(BulletPool pool)`](../src/main/java/BossStates/Phase2State1.java#L40) | Creates this attack’s emitters and schedules the opening clear and Constella portrait before the first volleys. |
+| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase2State1.java#L83) | Starts the state and initializes its timing and emitters. |
+| [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/Phase2State1.java#L93) | Advances the current state and reports whether it is finished. |
+| [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase2State1.java#L124) | Runs cleanup when this state ends. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase2State1.java#L131) | Runs the drawing hook for the state on the game Canvas. |
+| [`public void DisableAllSpawner()`](../src/main/java/BossStates/Phase2State1.java#L136) | Stops new volleys from every emitter in this state. |
+| [`private void initSpawner(BulletPool pool)`](../src/main/java/BossStates/Phase2State1.java#L142) | Builds the emitters from this attack’s projectile, volley shape, and timing settings. |
 
 ### Phase2State2
 
@@ -753,7 +798,7 @@ Coordinates one large and two small star emitters. [Source](../src/main/java/Bos
 | Method | Behavior or purpose |
 | --- | --- |
 | [`public Phase2State4(BulletPool pool)`](../src/main/java/BossStates/Phase2State4.java#L35) | Stores the supplied boss projectile pool and prepares this state’s scripted actions and any emitters it uses. |
-| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase2State4.java#L62) | Starts the state and initializes its timing and emitters. |
+| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase2State4.java#L62) | Resets the timer and action index, disables the emitter objects, and restores their starting motion. |
 | [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase2State4.java#L75) | Draws the emitter objects managed by this state. |
 | [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/Phase2State4.java#L81) | Advances the current state and reports whether it is finished. |
 | [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase2State4.java#L103) | Runs cleanup when this state ends. |
@@ -785,7 +830,7 @@ Combines area fire, top and bottom edge fire, a ring, and a moving star. [Source
 | Method | Behavior or purpose |
 | --- | --- |
 | [`public Phase2State5(BulletPool pool)`](../src/main/java/BossStates/Phase2State5.java#L41) | Stores the supplied boss projectile pool and prepares this state’s scripted actions and any emitters it uses. |
-| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase2State5.java#L71) | Starts the state and initializes its timing and emitters. |
+| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase2State5.java#L71) | Resets the timer and action index, disables the emitter objects, and restores their starting motion. |
 | [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase2State5.java#L84) | Draws the emitter objects managed by this state. |
 | [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/Phase2State5.java#L90) | Advances the current state and reports whether it is finished. |
 | [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase2State5.java#L114) | Runs cleanup when this state ends. |
@@ -815,7 +860,7 @@ Sends small stars down the arena and a larger star across it. [Source](../src/ma
 | Method | Behavior or purpose |
 | --- | --- |
 | [`public Phase2State6(BulletPool pool)`](../src/main/java/BossStates/Phase2State6.java#L35) | Stores the supplied boss projectile pool and prepares this state’s scripted actions and any emitters it uses. |
-| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase2State6.java#L62) | Starts the state and initializes its timing and emitters. |
+| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase2State6.java#L62) | Resets the timer and action index, disables the emitter objects, and restores their starting motion. |
 | [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase2State6.java#L75) | Draws the emitter objects managed by this state. |
 | [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/Phase2State6.java#L81) | Advances the current state and reports whether it is finished. |
 | [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase2State6.java#L103) | Runs cleanup when this state ends. |
@@ -947,31 +992,31 @@ Activates edge and star emitters in successive waves. [Source](../src/main/java/
 
 ### Phase3State2
 
-Layers three radial emitters in a timed ring attack. [Source](../src/main/java/BossStates/Phase3State2.java#L18)
+Layers three radial emitters in a timed ring attack. [Source](../src/main/java/BossStates/Phase3State2.java#L20)
 
 #### `Phase3State2` Fields
 
 | Field | Behavior or purpose |
 | --- | --- |
-| [`private final double DURATION`](../src/main/java/BossStates/Phase3State2.java#L20) | Time limit tested by this state’s update method, 20 seconds. |
-| [`private BaseSpawner ringspawner1`](../src/main/java/BossStates/Phase3State2.java#L23) | State-local emitter 1 for the radial volley pattern, controlled by the attack timeline. |
-| [`private BaseSpawner ringspawner2`](../src/main/java/BossStates/Phase3State2.java#L24) | State-local emitter 2 for the radial volley pattern, controlled by the attack timeline. |
-| [`private BaseSpawner ringspawner3`](../src/main/java/BossStates/Phase3State2.java#L25) | State-local emitter 3 for the radial volley pattern, controlled by the attack timeline. |
-| [`private final List<BaseSpawner> spawners`](../src/main/java/BossStates/Phase3State2.java#L27) | Emitter collection held by this state. |
-| [`private final List<TimedAction> actions`](../src/main/java/BossStates/Phase3State2.java#L28) | Ordered callbacks for movement, emitter control, and other events in this state. |
-| [`private double elapsed`](../src/main/java/BossStates/Phase3State2.java#L30) | Time since this state began, in seconds. |
-| [`private int nextAction`](../src/main/java/BossStates/Phase3State2.java#L31) | Index of the next entry in the state's timed action list. |
+| [`private final double DURATION`](../src/main/java/BossStates/Phase3State2.java#L22) | Time limit tested by this state’s update method, 20 seconds. |
+| [`private BaseSpawner ringspawner1`](../src/main/java/BossStates/Phase3State2.java#L25) | State-local emitter 1 for the radial volley pattern, controlled by the attack timeline. |
+| [`private BaseSpawner ringspawner2`](../src/main/java/BossStates/Phase3State2.java#L26) | State-local emitter 2 for the radial volley pattern, controlled by the attack timeline. |
+| [`private BaseSpawner ringspawner3`](../src/main/java/BossStates/Phase3State2.java#L27) | State-local emitter 3 for the radial volley pattern, controlled by the attack timeline. |
+| [`private final List<BaseSpawner> spawners`](../src/main/java/BossStates/Phase3State2.java#L29) | Emitter collection held by this state. |
+| [`private final List<TimedAction> actions`](../src/main/java/BossStates/Phase3State2.java#L30) | Ordered callbacks for movement, emitter control, and other events in this state. |
+| [`private double elapsed`](../src/main/java/BossStates/Phase3State2.java#L32) | Time since this state began, in seconds. |
+| [`private int nextAction`](../src/main/java/BossStates/Phase3State2.java#L33) | Index of the next entry in the state's timed action list. |
 
 #### `Phase3State2` Methods
 
 | Method | Behavior or purpose |
 | --- | --- |
-| [`public Phase3State2(BulletPool pool)`](../src/main/java/BossStates/Phase3State2.java#L33) | Stores the supplied boss projectile pool and prepares this state’s scripted actions and any emitters it uses. |
-| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase3State2.java#L67) | Starts the state and initializes its timing and emitters. |
-| [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/Phase3State2.java#L77) | Advances the current state and reports whether it is finished. |
-| [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase3State2.java#L96) | Runs cleanup when this state ends. |
-| [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase3State2.java#L103) | Runs the drawing hook for the state on the game Canvas. |
-| [`private void initSpawner(BulletPool pool)`](../src/main/java/BossStates/Phase3State2.java#L108) | Builds the emitters from this attack’s projectile, volley shape, and timing settings. |
+| [`public Phase3State2(BulletPool pool)`](../src/main/java/BossStates/Phase3State2.java#L35) | Creates this attack’s emitters and schedules the opening clear and Constella portrait before the first volleys. |
+| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase3State2.java#L70) | Starts the state and initializes its timing and emitters. |
+| [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/Phase3State2.java#L80) | Advances the current state and reports whether it is finished. |
+| [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase3State2.java#L99) | Runs cleanup when this state ends. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase3State2.java#L106) | Runs the drawing hook for the state on the game Canvas. |
+| [`private void initSpawner(BulletPool pool)`](../src/main/java/BossStates/Phase3State2.java#L111) | Builds the emitters from this attack’s projectile, volley shape, and timing settings. |
 
 ### Phase3State3
 
@@ -1044,6 +1089,69 @@ Combines visible ring emitters with additional radial volleys. [Source](../src/m
 | [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase3State4.java#L151) | Runs cleanup when this state ends. |
 | [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase3State4.java#L158) | Runs the drawing hook for the state on the game Canvas. |
 | [`private void initSpawner(BulletPool pool)`](../src/main/java/BossStates/Phase3State4.java#L165) | Builds the emitters from this attack’s projectile, volley shape, and timing settings. |
+
+### Phase3State5
+
+Sends eight moving emitters across the arena from both sides in four timed pairs. [Source](../src/main/java/BossStates/Phase3State5.java#L22)
+
+#### `Phase3State5` Fields
+
+| Field | Behavior or purpose |
+| --- | --- |
+| [`private final double DURATION`](../src/main/java/BossStates/Phase3State5.java#L24) | Six-second lifetime of this timed attack. |
+| [`private BaseSpawner EdgeSpawner1`](../src/main/java/BossStates/Phase3State5.java#L27) | Emitter 1 starts at the left edge in the lower half of the arena and crosses horizontally. |
+| [`private BaseSpawner EdgeSpawner2`](../src/main/java/BossStates/Phase3State5.java#L28) | Emitter 2 starts at the left edge in the upper half of the arena and crosses horizontally. |
+| [`private BaseSpawner EdgeSpawner3`](../src/main/java/BossStates/Phase3State5.java#L29) | Emitter 3 starts at the right edge in the lower half of the arena and crosses horizontally. |
+| [`private BaseSpawner EdgeSpawner4`](../src/main/java/BossStates/Phase3State5.java#L30) | Emitter 4 starts at the right edge in the upper half of the arena and crosses horizontally. |
+| [`private BaseSpawner EdgeSpawner5`](../src/main/java/BossStates/Phase3State5.java#L32) | Emitter 5 starts at the left edge in the lower half of the arena and crosses horizontally. |
+| [`private BaseSpawner EdgeSpawner6`](../src/main/java/BossStates/Phase3State5.java#L33) | Emitter 6 starts at the left edge in the upper half of the arena and crosses horizontally. |
+| [`private BaseSpawner EdgeSpawner7`](../src/main/java/BossStates/Phase3State5.java#L34) | Emitter 7 starts at the right edge in the lower half of the arena and crosses horizontally. |
+| [`private BaseSpawner EdgeSpawner8`](../src/main/java/BossStates/Phase3State5.java#L35) | Emitter 8 starts at the right edge in the upper half of the arena and crosses horizontally. |
+| [`private final List<BaseSpawner> spawners`](../src/main/java/BossStates/Phase3State5.java#L41) | Emitter objects updated and drawn by the state. |
+| [`private final List<TimedAction> actions`](../src/main/java/BossStates/Phase3State5.java#L42) | Ordered callbacks for boss movement and emitter activation. |
+| [`private double elapsed`](../src/main/java/BossStates/Phase3State5.java#L44) | Time since state entry, in seconds. |
+| [`private int nextAction`](../src/main/java/BossStates/Phase3State5.java#L45) | Index of the next pending callback. |
+
+#### `Phase3State5` Methods
+
+| Method | Behavior or purpose |
+| --- | --- |
+| [`public Phase3State5(BulletPool pool)`](../src/main/java/BossStates/Phase3State5.java#L47) | Builds the emitters from the supplied projectile pool and defines their activation timeline. |
+| [`public void DisableAllSpawner()`](../src/main/java/BossStates/Phase3State5.java#L78) | Deactivates all emitter objects and stops emission. |
+| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase3State5.java#L84) | Resets the attack timer and action index and stops existing emission. |
+| [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/Phase3State5.java#L94) | Starts emitter pairs at 0.5, 1.5, 2, and 2.5 seconds, checks contact damage, and reports completion at six seconds. |
+| [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase3State5.java#L113) | Stops the state's emitters when control leaves this attack. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase3State5.java#L120) | Draws the emitter objects for this state. |
+| [`private void initSpawner(BulletPool pool)`](../src/main/java/BossStates/Phase3State5.java#L127) | Builds the state’s emitters with their projectile types, spread, and timing. |
+
+### Phase3State6
+
+Sends two large star emitters downward from the top of the arena; their volleys begin at 1.5 seconds. [Source](../src/main/java/BossStates/Phase3State6.java#L20)
+
+#### `Phase3State6` Fields
+
+| Field | Behavior or purpose |
+| --- | --- |
+| [`private final double DURATION`](../src/main/java/BossStates/Phase3State6.java#L22) | Three-second lifetime of this timed attack. |
+| [`private BaseSpawner SmallStar1`](../src/main/java/BossStates/Phase3State6.java#L26) | Left star emitter that travels downward from the top of the arena. |
+| [`private BaseSpawner SmallStar2`](../src/main/java/BossStates/Phase3State6.java#L27) | Right star emitter that travels downward from the top of the arena. |
+| [`private final List<BaseSpawner> spawners`](../src/main/java/BossStates/Phase3State6.java#L29) | Emitter objects updated and drawn by the state. |
+| [`private final List<TimedAction> actions`](../src/main/java/BossStates/Phase3State6.java#L30) | Ordered callbacks for boss movement and emitter activation. |
+| [`private double elapsed`](../src/main/java/BossStates/Phase3State6.java#L32) | Time since state entry, in seconds. |
+| [`private int nextAction`](../src/main/java/BossStates/Phase3State6.java#L33) | Index of the next pending callback. |
+
+#### `Phase3State6` Methods
+
+| Method | Behavior or purpose |
+| --- | --- |
+| [`public Phase3State6(BulletPool pool)`](../src/main/java/BossStates/Phase3State6.java#L35) | Builds the emitters from the supplied projectile pool and defines their activation timeline. |
+| [`public void enter(Boss boss)`](../src/main/java/BossStates/Phase3State6.java#L55) | Resets the attack timer and restores the emitters to their origins, with contact and firing disabled until activation. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/BossStates/Phase3State6.java#L68) | Draws the emitter objects for this state. |
+| [`public boolean update(Boss boss, double dt)`](../src/main/java/BossStates/Phase3State6.java#L74) | Starts the two star emitters at 1.5 seconds, checks contact damage, and reports completion at three seconds. |
+| [`public void exit(Boss boss)`](../src/main/java/BossStates/Phase3State6.java#L96) | Stops the state's emitters when control leaves this attack. |
+| [`public void DisableAllSpawner()`](../src/main/java/BossStates/Phase3State6.java#L103) | Deactivates all emitter objects and stops emission. |
+| [`public void DAllSpawner()`](../src/main/java/BossStates/Phase3State6.java#L109) | Stops projectile emission from each emitter. |
+| [`private void initSpawner(BulletPool pool)`](../src/main/java/BossStates/Phase3State6.java#L116) | Builds the state’s emitters with their projectile types, spread, and timing. |
 
 ## Package `ProjectiesLogic`
 
@@ -1161,7 +1269,7 @@ Maintains active and free projectile collections so bullet objects can be reused
 | [`public void renderAll(GraphicsContext gc)`](../src/main/java/ProjectiesLogic/BulletPool.java#L73) | Draws projectiles that are still marked active. |
 | [`public ArrayList<Bullet> getActiveBullets()`](../src/main/java/ProjectiesLogic/BulletPool.java#L81) | Returns the list of projectiles tracked by the pool, including inactive entries waiting to be recycled. |
 | [`public Deque<Bullet> getFreeBullets()`](../src/main/java/ProjectiesLogic/BulletPool.java#L85) | Returns the deque of inactive bullets available for reuse. |
-| [`public void clearAll()`](../src/main/java/ProjectiesLogic/BulletPool.java#L89) | Marks projectiles inactive and emits flashes for eligible positions. The current loop exits at the first already inactive entry. |
+| [`public void clearAll()`](../src/main/java/ProjectiesLogic/BulletPool.java#L89) | Skips already-inactive entries, deactivates the remaining bullets, and creates flashes for eligible positions. |
 
 ### BulletSpawner
 
@@ -1305,8 +1413,8 @@ Moves an emitter and reverses velocity at an arena boundary. [Source](../src/mai
 | [`public BounceSpawner(double x, double y, double visualSize, double hitboxPercentage, BulletPool bulletPool, boolean canHit, Image sprite, double visualSpinSpeed, BulletConfig bulletConfig, BulletPattern bulletPattern, SpawnerConfig spawnerConfig, double Speed)`](../src/main/java/PrefabPattern/BounceSpawner.java#L51) | Creates a bouncing emitter and saves its original position and velocity for resets. |
 | [`public void update(double dt)`](../src/main/java/PrefabPattern/BounceSpawner.java#L77) | Updates the enabled emitter, then applies its movement rule to the emitter origin. |
 | [`public void render(GraphicsContext gc)`](../src/main/java/PrefabPattern/BounceSpawner.java#L83) | Delegates sprite and collision-overlay drawing to BaseSpawner. |
-| [`private void moveLogic(double dt)`](../src/main/java/PrefabPattern/BounceSpawner.java#L87) | Moves by velocity and reverses a component at its arena edge, with a bounce sound. |
-| [`public void ResetMove()`](../src/main/java/PrefabPattern/BounceSpawner.java#L108) | Restores the saved position and velocity and synchronizes the emitter origin. |
+| [`private void moveLogic(double dt)`](../src/main/java/PrefabPattern/BounceSpawner.java#L87) | Integrates velocity, clamps to the arena, and reverses only an outward velocity component that crossed an edge. Updates the emitter origin and plays a bounce sound when needed. |
+| [`public void ResetMove()`](../src/main/java/PrefabPattern/BounceSpawner.java#L112) | Restores the saved position and velocity and synchronizes the emitter origin. |
 
 ### BoundSpawner
 
@@ -1368,7 +1476,13 @@ Moves an emitter until it exits the extended arena, then deactivates and resets 
 
 ### CollisionSystem
 
-Tests circular hitboxes and applies damage, score, invulnerability, and hit feedback. [Source](../src/main/java/System/CollisionSystem.java#L16)
+Tests circular hitboxes and applies damage, score, invulnerability, and hit feedback. [Source](../src/main/java/System/CollisionSystem.java#L15)
+
+#### `CollisionSystem` Fields
+
+| Field | Behavior or purpose |
+| --- | --- |
+| [`private static final double INVULNERABILITY_TOLERANCE`](../src/main/java/System/CollisionSystem.java#L16) | Remaining invulnerability time at or below which Amy is eligible to take a hit. |
 
 #### `CollisionSystem` Methods
 
@@ -1398,7 +1512,7 @@ Reuses flash objects for projectile clears and other visual effects. [Source](..
 | [`public ParticleSystem(int capacity)`](../src/main/java/System/ParticleSystem.java#L26) | Preallocates the requested number of reusable flash objects. |
 | [`public void update(double dt)`](../src/main/java/System/ParticleSystem.java#L32) | Advances existing flashes and recycles those whose lifetime has ended. |
 | [`public void render(GraphicsContext gc)`](../src/main/java/System/ParticleSystem.java#L54) | Draws all active flashes using the supplied Canvas context. |
-| [`public Flash obtain()`](../src/main/java/System/ParticleSystem.java#L63) | Obtains a reusable flash and adds it to the active list. |
+| [`public Flash obtain()`](../src/main/java/System/ParticleSystem.java#L63) | Reuses an available inactive flash or allocates a new one when needed, then tracks it in the active list. |
 | [`public void flashCircle(double x, double y, double duration)`](../src/main/java/System/ParticleSystem.java#L77) | Sets up a circular flash at the given position. |
 | [`public void flashCircle(double x, double y, double duration, int Size)`](../src/main/java/System/ParticleSystem.java#L83) | Sets up a circular flash at the given position. |
 | [`public void resetParticleSystem()`](../src/main/java/System/ParticleSystem.java#L90) | Clears active flashes and returns them to the free pool. |
@@ -1494,6 +1608,33 @@ Draws black strips outside the central play area. [Source](../src/main/java/UI/B
 | --- | --- |
 | [`public void render(GraphicsContext gc)`](../src/main/java/UI/Border.java#L7) | Draws the left and right black strips outside the center arena. |
 
+### CharacterScroller
+
+Animates a portrait overlay for Amy's Ultimate and Constella's last attack. [Source](../src/main/java/UI/CharacterScroller.java#L6)
+
+#### `CharacterScroller` Fields
+
+| Field | Behavior or purpose |
+| --- | --- |
+| [`public static CharacterScroller INSTANCE`](../src/main/java/UI/CharacterScroller.java#L8) | Shared scroller used by the Ultimate and the boss's last attack. |
+| [`private boolean Active`](../src/main/java/UI/CharacterScroller.java#L10) | Whether the portrait should advance and draw. |
+| [`private double elapsed`](../src/main/java/UI/CharacterScroller.java#L11) | Seconds since the current portrait animation began. |
+| [`private double duration`](../src/main/java/UI/CharacterScroller.java#L12) | Total portrait animation time, two seconds. |
+| [`private final Image AmyImage`](../src/main/java/UI/CharacterScroller.java#L14) | Portrait selected for Amy's Ultimate. |
+| [`private final Image ConstellaImage`](../src/main/java/UI/CharacterScroller.java#L15) | Portrait selected for Constella's last attack. |
+| [`private Image currentImage`](../src/main/java/UI/CharacterScroller.java#L16) | Portrait chosen for the current playback. |
+| [`private double xPos`](../src/main/java/UI/CharacterScroller.java#L17) | Fixed horizontal draw position for the current portrait. |
+| [`private double yPos`](../src/main/java/UI/CharacterScroller.java#L18) | Vertical draw position, advanced as the portrait scrolls. |
+
+#### `CharacterScroller` Methods
+
+| Method | Behavior or purpose |
+| --- | --- |
+| [`public CharacterScroller()`](../src/main/java/UI/CharacterScroller.java#L20) | Initializes playback as inactive and registers the shared instance. |
+| [`public void play(ScrollerType scrollerType)`](../src/main/java/UI/CharacterScroller.java#L27) | Selects the requested portrait, resets its coordinates and elapsed time, and enables playback. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/UI/CharacterScroller.java#L34) | Draws the active portrait with opacity derived from the shared fade curve. |
+| [`public void update(double dt)`](../src/main/java/UI/CharacterScroller.java#L43) | Moves the active portrait downward at 150 pixels per second and stops after its duration. |
+
 ### GameFinishScreen
 
 Draws the common result panel with score, time, and controls. [Source](../src/main/java/UI/GameFinishScreen.java#L16)
@@ -1543,20 +1684,20 @@ Runs the game over presentation and starts the shared result panel. [Source](../
 
 ### GameStatUI
 
-Formats and renders the current score and time in the HUD. [Source](../src/main/java/UI/GameStatUI.java#L11)
+Draws score and time beside the arena and a short controls guide on the opposite side. [Source](../src/main/java/UI/GameStatUI.java#L12)
 
 #### `GameStatUI` Fields
 
 | Field | Behavior or purpose |
 | --- | --- |
-| [`private Font Bigfont`](../src/main/java/UI/GameStatUI.java#L14) | Font for the largest text in this screen or HUD element. |
-| [`private Font Smallfont`](../src/main/java/UI/GameStatUI.java#L15) | Font for secondary HUD or result panel text. |
+| [`private Font Bigfont`](../src/main/java/UI/GameStatUI.java#L15) | Font for the largest text in this screen or HUD element. |
+| [`private Font Smallfont`](../src/main/java/UI/GameStatUI.java#L16) | Font for secondary HUD or result panel text. |
 
 #### `GameStatUI` Methods
 
 | Method | Behavior or purpose |
 | --- | --- |
-| [`public void render(GraphicsContext gc)`](../src/main/java/UI/GameStatUI.java#L17) | Formats and draws the score and elapsed game time on the right side of the arena. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/UI/GameStatUI.java#L18) | Draws formatted score and elapsed time at right and the controls guide at left. |
 
 ### GameWinScreen
 
@@ -1599,14 +1740,26 @@ Renders Constella's health above the arena and Amy's health in the HUD. [Source]
 
 ### MainMenu
 
-Draws the title state surface. GameManager handles the start key. [Source](../src/main/java/UI/MainMenu.java#L9)
+Draws the title and pulsing start prompt, plays the menu theme, and resets for a fresh visit. [Source](../src/main/java/UI/MainMenu.java#L16)
+
+#### `MainMenu` Fields
+
+| Field | Behavior or purpose |
+| --- | --- |
+| [`private boolean SongPlayed`](../src/main/java/UI/MainMenu.java#L19) | Tracks whether the menu theme was started on this visit. |
+| [`private Font Bigfont`](../src/main/java/UI/MainMenu.java#L20) | Font used by the title. |
+| [`private Font Midfont`](../src/main/java/UI/MainMenu.java#L21) | Font used by the animated start prompt. |
+| [`private Image EdgeGradient`](../src/main/java/UI/MainMenu.java#L22) | Gradient sprite blended over the title screen. |
+| [`private double elapsed`](../src/main/java/UI/MainMenu.java#L24) | Time that drives the prompt motion and gradient opacity. |
 
 #### `MainMenu` Methods
 
 | Method | Behavior or purpose |
 | --- | --- |
-| [`public void update(double dt)`](../src/main/java/UI/MainMenu.java#L12) | Provides an empty menu update hook. GameManager reads the start key. |
-| [`public void render(GraphicsContext gc)`](../src/main/java/UI/MainMenu.java#L16) | Fills the title screen area with the current blue background. |
+| [`public void update(double dt)`](../src/main/java/UI/MainMenu.java#L26) | Starts menu music on the first tick and advances the title animation clock. |
+| [`public MainMenu()`](../src/main/java/UI/MainMenu.java#L34) | Starts with a zero timer and the menu theme ready to play. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/UI/MainMenu.java#L39) | Draws the title, moving Z prompt, and pulsing edge gradient on the black background. |
+| [`public void reset()`](../src/main/java/UI/MainMenu.java#L57) | Clears the theme flag and animation clock for a fresh title visit. |
 
 ### ScreenFade
 
@@ -1618,44 +1771,54 @@ Renders the overlay that follows the game transition timer. [Source](../src/main
 | --- | --- |
 | [`public void render(GraphicsContext gc)`](../src/main/java/UI/ScreenFade.java#L11) | Draws a black overlay with opacity driven by the current transition time. |
 
+### ScrollerType
+
+Selects which character portrait appears in the scroller. [Source](../src/main/java/UI/ScrollerType.java#L3)
+
+#### `ScrollerType` Fields
+
+| Field | Behavior or purpose |
+| --- | --- |
+| [`public static final ScrollerType AMY`](../src/main/java/UI/ScrollerType.java#L4) | Selects Amy's portrait for the Ultimate activation. |
+| [`public static final ScrollerType CONSTELLA`](../src/main/java/UI/ScrollerType.java#L5) | Selects Constella's portrait for the final attack. |
+
 ### UltimateBar
 
-Charges, activates and drains Ultimate, and renders its gauge and concert effects. [Source](../src/main/java/UI/UltimateBar.java#L20)
+Charges and drains Amy's Ultimate, renders its concert effects, and triggers Amy's portrait. [Source](../src/main/java/UI/UltimateBar.java#L20)
 
 #### `UltimateBar` Fields
 
 | Field | Behavior or purpose |
 | --- | --- |
 | [`public static UltimateBar Instance`](../src/main/java/UI/UltimateBar.java#L21) | Shared instance used by other game components. |
-| [`private final double MAXULTENERGY`](../src/main/java/UI/UltimateBar.java#L23) | Charge needed to activate Ultimate (50). |
-| [`private double GAINULTRATE`](../src/main/java/UI/UltimateBar.java#L24) | Amount of Ultimate energy gained per second while Ultimate is inactive. |
-| [`private double currentEnergy`](../src/main/java/UI/UltimateBar.java#L25) | Charge stored in the Ultimate gauge. |
-| [`private final double UlTDURATION`](../src/main/java/UI/UltimateBar.java#L27) | Target Ultimate duration (30 seconds). |
-| [`private double UlTtimer`](../src/main/java/UI/UltimateBar.java#L28) | Time elapsed since the current Ultimate activation. |
-| [`private boolean InUltimate`](../src/main/java/UI/UltimateBar.java#L29) | Whether the Ultimate effect and combat modifiers are active. |
-| [`private final double drainRate`](../src/main/java/UI/UltimateBar.java#L30) | Amount of Ultimate energy removed per second while it is active. |
-| [`private Image[] UltAnimation`](../src/main/java/UI/UltimateBar.java#L33) | The sixty glow-stick frames drawn during Ultimate. |
-| [`private Image UltBar`](../src/main/java/UI/UltimateBar.java#L34) | Fill image cropped to the current Ultimate energy fraction. |
-| [`private Image UltBarBorder`](../src/main/java/UI/UltimateBar.java#L35) | Frame drawn around the Ultimate gauge fill. |
-| [`private Image UltBarDetail`](../src/main/java/UI/UltimateBar.java#L36) | Decorative layer drawn over the Ultimate gauge. |
-| [`private Image UltBarText`](../src/main/java/UI/UltimateBar.java#L37) | Prompt rendered while Ultimate charge is full. |
-| [`private Image UltDetail1`](../src/main/java/UI/UltimateBar.java#L38) | Concert artwork drawn above the arena while Ultimate is active. |
-| [`private Image EdgeGradient`](../src/main/java/UI/UltimateBar.java#L39) | Image drawn at the edges of the screen during Ultimate. |
-| [`private int spriteIndex`](../src/main/java/UI/UltimateBar.java#L45) | Index of the active animation frame. |
-| [`private int spriteCounter`](../src/main/java/UI/UltimateBar.java#L46) | Counts rendered frames until the next animation frame. |
-| [`private int animationSpeed`](../src/main/java/UI/UltimateBar.java#L47) | Number of render calls between sprite frame changes. |
+| [`private static final double MAX_ENERGY`](../src/main/java/UI/UltimateBar.java#L23) | Charge required to activate Ultimate, 60 energy. |
+| [`private static final double DURATION`](../src/main/java/UI/UltimateBar.java#L24) | Duration in seconds before Ultimate ends. |
+| [`private static final double CHARGE_PER_SECOND`](../src/main/java/UI/UltimateBar.java#L25) | Charge gained each second while inactive, from Settings.PLAYERULTGAIN. |
+| [`private double energy`](../src/main/java/UI/UltimateBar.java#L27) | Current Ultimate charge, filled while inactive and drained by active elapsed time. |
+| [`private double elapsed`](../src/main/java/UI/UltimateBar.java#L28) | Seconds since Ultimate was activated. |
+| [`private boolean active`](../src/main/java/UI/UltimateBar.java#L29) | Whether Amy's Ultimate effects and combat modifiers are active. |
+| [`private Image[] UltAnimation`](../src/main/java/UI/UltimateBar.java#L32) | The sixty glow-stick frames drawn during Ultimate. |
+| [`private Image UltBar`](../src/main/java/UI/UltimateBar.java#L33) | Fill image cropped to the current Ultimate energy fraction. |
+| [`private Image UltBarBorder`](../src/main/java/UI/UltimateBar.java#L34) | Frame drawn around the Ultimate gauge fill. |
+| [`private Image UltBarDetail`](../src/main/java/UI/UltimateBar.java#L35) | Decorative layer drawn over the Ultimate gauge. |
+| [`private Image UltBarText`](../src/main/java/UI/UltimateBar.java#L36) | Prompt rendered while Ultimate charge is full. |
+| [`private Image UltDetail1`](../src/main/java/UI/UltimateBar.java#L37) | Concert artwork drawn above the arena while Ultimate is active. |
+| [`private Image EdgeGradient`](../src/main/java/UI/UltimateBar.java#L41) | Image drawn at the edges of the screen during Ultimate. |
+| [`private int spriteIndex`](../src/main/java/UI/UltimateBar.java#L50) | Index of the active animation frame. |
+| [`private int spriteCounter`](../src/main/java/UI/UltimateBar.java#L51) | Counts rendered frames until the next animation frame. |
+| [`private int animationSpeed`](../src/main/java/UI/UltimateBar.java#L52) | Number of render calls between sprite frame changes. |
 
 #### `UltimateBar` Methods
 
 | Method | Behavior or purpose |
 | --- | --- |
-| [`public UltimateBar()`](../src/main/java/UI/UltimateBar.java#L51) | Initializes the Ultimate charge, drain rate, and animation frames. |
-| [`public void update(double dt)`](../src/main/java/UI/UltimateBar.java#L65) | Charges energy or drains it during Ultimate and reads the activation key. |
-| [`public void render(GraphicsContext gc)`](../src/main/java/UI/UltimateBar.java#L90) | Draws the gauge and, while Ultimate is active, draws the concert art and glow-stick effects. |
-| [`public void playULTIMATE()`](../src/main/java/UI/UltimateBar.java#L124) | Starts the concert theme, clears boss bullets, and triggers activation feedback during play. |
-| [`public void resetUltBar()`](../src/main/java/UI/UltimateBar.java#L135) | Clears energy, activation time, and active state for a new run. |
-| [`public boolean isInUltimate()`](../src/main/java/UI/UltimateBar.java#L142) | Reports whether the Ultimate effect and combat modifiers are active. |
-| [`private void barRender(GraphicsContext gc)`](../src/main/java/UI/UltimateBar.java#L146) | Draws the gauge fill, border, detail overlay, and full-charge prompt. |
+| [`public UltimateBar()`](../src/main/java/UI/UltimateBar.java#L56) | Registers the shared gauge and loads the sixty glow-stick animation frames. |
+| [`public void update(double dt)`](../src/main/java/UI/UltimateBar.java#L66) | Recharges Ultimate while inactive. During activation it drains charge over 30 seconds, then restores the boss theme if play continues. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/UI/UltimateBar.java#L85) | Draws the gauge and, while Ultimate is active, draws the concert art and glow-stick effects. |
+| [`public void playULTIMATE()`](../src/main/java/UI/UltimateBar.java#L118) | Activates only during play when charge is full, switches music, clears boss bullets, plays Amy's portrait, and triggers an activation effect. |
+| [`public void resetUltBar()`](../src/main/java/UI/UltimateBar.java#L132) | Clears energy, activation time, and active state for a new run. |
+| [`public boolean isInUltimate()`](../src/main/java/UI/UltimateBar.java#L139) | Reports whether the Ultimate effect and combat modifiers are active. |
+| [`private void barRender(GraphicsContext gc)`](../src/main/java/UI/UltimateBar.java#L143) | Draws the gauge fill, border, detail overlay, and full-charge prompt. |
 
 ## Package `SpriteLoader`
 
@@ -1771,10 +1934,6 @@ Associates projectile types with their sprite and hitbox settings. [Source](../s
 | --- | --- |
 | [`BulletType(int visualSize, double hitRadiusPercentage, int col, int row)`](../src/main/java/SpriteLoader/BulletType.java#L109) | Stores sprite and hitbox dimensions and loads the specified cell from the bullet sprite sheet. |
 
-### SpriteAnimationLoder
-
-Declares an empty class reserved for sprite animation loading. [Source](../src/main/java/SpriteLoader/SpriteAnimationLoder.java#L3)
-
 ### SpriteLoader
 
 Caches source sheets and crops sprite images from them. [Source](../src/main/java/SpriteLoader/SpriteLoader.java#L10)
@@ -1847,13 +2006,16 @@ Holds window and arena dimensions, timing targets, combat defaults, and debug fl
 | [`public static final int FPS`](../src/main/java/Utils/Settings.java#L7) | Target draw rate, 60 frames per second. |
 | [`public static final int UPS`](../src/main/java/Utils/Settings.java#L8) | Target fixed simulation rate, 60 updates per second. |
 | [`public static final int PIXELSCALE`](../src/main/java/Utils/Settings.java#L9) | Declared pixel scale setting. It is currently unused by the render path. |
-| [`public static final int PlayAreaX`](../src/main/java/Utils/Settings.java#L12) | Width of the central arena in pixels. |
-| [`public static final int PlayAreaY`](../src/main/java/Utils/Settings.java#L13) | Height of the central arena in pixels. |
-| [`public static final int BOSSHP`](../src/main/java/Utils/Settings.java#L17) | Maximum boss health at the start of a run, 150,000 HP. |
-| [`public static final int PLAYERHITPOINT`](../src/main/java/Utils/Settings.java#L18) | Maximum health restored to Amy at the start of each run, 30 HP. |
-| [`public static final boolean DEBUG_DRAW_HITBOXES`](../src/main/java/Utils/Settings.java#L23) | Enables debug drawing of projectile hitboxes. |
-| [`public static final boolean DEBUG_PLAYER_HIT`](../src/main/java/Utils/Settings.java#L24) | Enables console output when Amy takes damage. |
-| [`public static final boolean DEBUG_BULLET_POOLCOUNT`](../src/main/java/Utils/Settings.java#L25) | Enables console output of active and free projectile counts. |
+| [`public static final int PlayAreaX`](../src/main/java/Utils/Settings.java#L13) | Width of the central arena in pixels. |
+| [`public static final int PlayAreaY`](../src/main/java/Utils/Settings.java#L14) | Height of the central arena in pixels. |
+| [`public static final int BOSSHP`](../src/main/java/Utils/Settings.java#L18) | Maximum boss health at the start of a run, 150,000 HP. |
+| [`public static final int PLAYERHITPOINT`](../src/main/java/Utils/Settings.java#L19) | Maximum health restored to Amy at the start of each run, 30 HP. |
+| [`public static final int PLAYERULTGAIN`](../src/main/java/Utils/Settings.java#L20) | Ultimate energy gained per second while the gauge is charging. |
+| [`public static final int BonustimeScoreStart`](../src/main/java/Utils/Settings.java#L21) | Maximum victory time bonus, 100,000 points. It falls to zero over 600 seconds. |
+| [`public static final boolean DEBUG_DRAW_HITBOXES`](../src/main/java/Utils/Settings.java#L26) | Enables debug drawing of projectile hitboxes. |
+| [`public static final boolean DEBUG_PLAYER_HIT`](../src/main/java/Utils/Settings.java#L27) | Enables console output when Amy takes damage. |
+| [`public static final boolean DEBUG_BULLET_POOLCOUNT`](../src/main/java/Utils/Settings.java#L28) | Enables console output of active and free projectile counts. |
+| [`public static final boolean DEBUG_FPS_UPS`](../src/main/java/Utils/Settings.java#L29) | Enables console output of the measured draw and simulation rates. |
 
 ### TimedAction
 
@@ -1898,13 +2060,4 @@ Provides normalization, random sampling, easing, resource loading, and coordinat
 | [`public static double smoothStep(double t)`](../src/main/java/Utils/Utility.java#L46) | Clamps progress to the unit interval and applies smoothstep interpolation. |
 | [`public static double easeOutCubic(double t)`](../src/main/java/Utils/Utility.java#L51) | Clamps progress to the unit interval and applies cubic ease-out. |
 | [`public static Font loadFont(String resourcePath, int Size)`](../src/main/java/Utils/Utility.java#L56) | Loads a JavaFX font of the requested size from a classpath resource stream. |
-
-## Package `Collectable`
-
-### ICollectable
-
-Declares an empty marker interface for collectible types. [Source](../src/main/java/Collectable/ICollectable.java#L3)
-
-### PowerUp
-
-Implements the collectible marker and currently contains no pickup behavior. [Source](../src/main/java/Collectable/PowerUp.java#L3)
+| [`public static double fadeCurve(double t)`](../src/main/java/Utils/Utility.java#L62) | Returns a two-second envelope with a smooth rise through 0.75 seconds, a hold through 1.25 seconds, and a fade to zero. |

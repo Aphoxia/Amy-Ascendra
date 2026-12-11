@@ -1,6 +1,6 @@
 # Project Setup
 
-[Game Overview](../README.md) · [Game Development Details](DEV.md) · [Project Documentation](DOCS.md)
+[Game Overview](../README.md) · [Game Development Details](DEV.md) · [Project Documentation](DOCS.md) · [Testing](TESTING.md)
 
 ## Prerequisites
 
