@@ -63,6 +63,8 @@ public class Phase3State1 implements BossState{
     private BaseSpawner StarSpawner31;
     private BaseSpawner StarSpawner32;
 
+    private BaseSpawner RingSpawner1;
+
 
     private final List<BaseSpawner> spawners;
     private final List<TimedAction> actions;
@@ -77,7 +79,7 @@ public class Phase3State1 implements BossState{
         spawners = List.of(edge1,edge2,edge3,StarSpawner1,StarSpawner2,StarSpawner3,StarSpawner4,StarSpawner5,StarSpawner6,StarSpawner8,
                 StarSpawner9,StarSpawner10,StarSpawner11,StarSpawner12,StarSpawner13,StarSpawner14,StarSpawner16,StarSpawner17,StarSpawner18,StarSpawner19,
                 StarSpawner20,StarSpawner21,StarSpawner22,StarSpawner24,StarSpawner25,StarSpawner26,StarSpawner27,StarSpawner28,StarSpawner29,StarSpawner30
-                ,StarSpawner32);
+                ,StarSpawner32,RingSpawner1);
 
         actions = List.of(
                 new TimedAction(0.0, boss -> {
@@ -111,6 +113,7 @@ public class Phase3State1 implements BossState{
                     StarSpawner14.StartSpawn();
                     //StarSpawner15.StartSpawn();
                     StarSpawner16.StartSpawn();
+                    RingSpawner1.StartSpawn();
 
                 }),
                 new TimedAction( 5 , boss -> {
@@ -164,7 +167,8 @@ public class Phase3State1 implements BossState{
     @Override
     public boolean update(Boss boss, double dt) {
 
-
+        RingSpawner1.setX(boss.getx());
+        RingSpawner1.setY(boss.gety());
 
         elapsed += dt;
 
@@ -271,6 +275,18 @@ public class Phase3State1 implements BossState{
         StarSpawner29 = new BoundSpawner(Utility.shiftCordX(180) ,Utility.shiftCordY(380), Size , .5 , pool,true ,image , 120, config2 , pattern2, spawnerConfig3,60,vy);
         StarSpawner30 = new BoundSpawner(Utility.shiftCordX(270) ,Utility.shiftCordY(380), Size , .5 , pool,true ,image, 120, config2 , pattern2, spawnerConfig3,60,vy);
         StarSpawner32 = new BoundSpawner(Utility.shiftCordX(-270) ,Utility.shiftCordY(380), Size , .5 , pool,true ,image , 120, config2 , pattern2, spawnerConfig3,60,vy);
+
+        BulletPattern pattern3 = new BulletPattern( 20,360);
+        BulletConfig config3 = new BulletConfig(
+                List.of( BulletType.ENEMY_BSTAR4,
+                        BulletType.ENEMY_BSTAR5,
+                        BulletType.ENEMY_BSTAR6),
+
+                300,300,300,0,0,10,false,false
+        );
+        SpawnerConfig spawnerConfig4 = new SpawnerConfig(0 , 50 , 0 , .1, 1, 3);
+
+        RingSpawner1 = new BaseSpawner(Utility.shiftCordX(0),Utility.shiftCordY(0),32,.5,pool,false,null,500,config3,pattern3,spawnerConfig4);
     }
 
 

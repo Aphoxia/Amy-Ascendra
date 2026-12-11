@@ -6,6 +6,7 @@ import Managers.GameManager;
 import Managers.GameState;
 import Managers.SoundManager;
 import System.ParticleSystem;
+import UI.CharacterScroller;
 import input.KeyBoardInput;
 import javafx.application.Platform;
 import org.junit.jupiter.api.BeforeAll;
@@ -49,12 +50,14 @@ public abstract class FxBase {
         onFxThread(() -> {
             Boss previousBoss = Boss.instance;
             Player previousPlayer = Player.Instance;
+            CharacterScroller previousScroller = CharacterScroller.INSTANCE;
             try {
                 action.run();
             } finally {
                 resetGameState();
                 Boss.instance = previousBoss;
                 Player.Instance = previousPlayer;
+                CharacterScroller.INSTANCE = previousScroller;
             }
         });
     }

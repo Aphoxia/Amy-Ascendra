@@ -50,8 +50,6 @@ public class Game extends AnimationTimer{
     private BulletPool bossBulletPool = new BulletPool(8192);;
 
 
-
-    private BulletSpawner playerbulletSpawner;
     private BulletPool playerbulletPool;
 
 
@@ -79,6 +77,7 @@ public class Game extends AnimationTimer{
 
     private MainMenu mainMenu = new MainMenu();
     private GameOverScreen gameOverScreen = new GameOverScreen();
+    private CharacterScroller characterScroller = new CharacterScroller();
 
     //ENTITIES
     private Boss boss = new Boss(Utility.shiftCordX(0), Utility.shiftCordY(800) , 1.25, 96, bossBulletPool);
@@ -143,8 +142,9 @@ public class Game extends AnimationTimer{
         }
 
         if (now - fpsTimerNano >= 1_000_000_000L) {
-            //TEST
-            //System.out.println("FPS: " + framesThisSecond + " | UPS: " + updatesThisSecond);
+            if (Settings.DEBUG_FPS_UPS) {
+                System.out.println("FPS: " + framesThisSecond + " | UPS: " + updatesThisSecond);
+            }
             framesThisSecond = 0;
             updatesThisSecond = 0;
             fpsTimerNano = now;
@@ -203,8 +203,8 @@ public class Game extends AnimationTimer{
             }
             case GameState.PLAYING: {
                 UpdateGame(dt);
-
                 updateUI(dt);
+
 
                 break;
             }case GameState.WIN:{
@@ -230,7 +230,9 @@ public class Game extends AnimationTimer{
 
     private void renderUI(GraphicsContext gc){
         border.render(gc);
+
         ultimateBar.render(gc);
+        characterScroller.render(gc);
         healthbar.render(gc);
         gameStatUI.render(gc);
 
@@ -287,7 +289,9 @@ public class Game extends AnimationTimer{
     }
 
     private void updateUI(double dt){
+
         ultimateBar.update(dt);
+        characterScroller.update(dt);
     }
 
     public void resetGame(){
@@ -303,6 +307,8 @@ public class Game extends AnimationTimer{
         gameOverScreen.reset();
         GameFinishScreen.INSTANCE.reset();
         GameWinScreen.INSTANCE.reset();
+
+        mainMenu.reset();
 
 
 

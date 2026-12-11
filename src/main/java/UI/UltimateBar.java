@@ -20,9 +20,9 @@ import static java.lang.Math.*;
 public class UltimateBar {
     public static UltimateBar Instance;
 
-    private static final double MAX_ENERGY = 50;
+    private static final double MAX_ENERGY = 60;
     private static final double DURATION = 30;
-    private static final double CHARGE_PER_SECOND = 30;
+    private static final double CHARGE_PER_SECOND = Settings.PLAYERULTGAIN;
 
     private double energy;
     private double elapsed;
@@ -69,7 +69,9 @@ public class UltimateBar {
             energy = MAX_ENERGY * Math.max(0, 1 - elapsed / DURATION);
             if (elapsed >= DURATION) {
                 resetUltBar();
-                SoundManager.instance.playMusic("Sound/Music/BossTheme.wav");
+                if (GameManager.instance.getGameState() == GameState.PLAYING) {
+                    SoundManager.instance.playMusic("Sound/Music/BossTheme.wav");
+                }
             }
             return;
         }
@@ -122,6 +124,7 @@ public class UltimateBar {
         Boss.instance.getbossbulletPool().clearAll();
         GameManager.instance.getScreenShake().trigger(.25,30);
         SoundManager.instance.play(SoundId.BOSSCLEARSCREEN);
+        CharacterScroller.INSTANCE.play(ScrollerType.AMY);
         //System.out.println("RUN");
 
     }

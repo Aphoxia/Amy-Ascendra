@@ -88,10 +88,10 @@ public class GameManager {
         }
 
         //TEST
-        if (gameState == GameState.PLAYING && KeyBoardInput.getInstance().isHeld(KeyCode.C)){
-            Game.INSTANCE.resetGame();
-            gameState = GameState.MENU;
-        }
+//        if (gameState == GameState.PLAYING && KeyBoardInput.getInstance().isHeld(KeyCode.C)){
+//            Game.INSTANCE.resetGame();
+//            gameState = GameState.MENU;
+//        }
 
 
 

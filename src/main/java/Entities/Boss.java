@@ -42,7 +42,7 @@ public class Boss extends Entity{
     private double rotateSpeed = 180;
 
     private enum Phase {
-        PHASE1(0), PHASE2(20_000), PHASE3(30_000), DEATH(40_000);
+        PHASE1(0), PHASE2(20_000), PHASE3(30_000), PHASE4(10_000), DEATH(40_000);
 
         private final int entryBonus;
 
@@ -66,6 +66,7 @@ public class Boss extends Entity{
 
     private final BossState phaseEnter;
     private final BossState phaseDeath;
+    private final BossState phaseLast;
 
 
 
@@ -79,6 +80,7 @@ public class Boss extends Entity{
         phaseEnter = new PHASEENTER(bossbulletPool);
         phaseEnd = new PHASEEND(bossbulletPool);
         phaseDeath = new PHASEDEATH(bossbulletPool);
+        phaseLast = new PHASELAST(bossbulletPool);
         phase = Phase.PHASE1;
 
         sprites[0] = Utility.loadSprite("Images/Boss/ConstellaAnit1.png");
@@ -103,7 +105,10 @@ public class Boss extends Entity{
                 new Phase2_3Shared(bossbulletPool),
                 new Phase3State1(bossbulletPool),
                 new Phase3State2(bossbulletPool),
-                new Phase3State3(bossbulletPool)
+                new Phase3State3(bossbulletPool),
+                new Phase3State4(bossbulletPool),
+                new Phase3State5(bossbulletPool),
+                new Phase3State6(bossbulletPool)
         );
 
         currentState = phaseEnter;
@@ -176,8 +181,9 @@ public class Boss extends Entity{
         double health = getHpPercent();
         return switch (phase) {
             case PHASE1 -> health < 0.70 ? Phase.PHASE2 : phase;
-            case PHASE2 -> health < 0.30 ? Phase.PHASE3 : phase;
-            case PHASE3 -> health <= 0 ? Phase.DEATH : phase;
+            case PHASE2 -> health < 0.35 ? Phase.PHASE3 : phase;
+            case PHASE3 -> health < 0.05 ? Phase.PHASE4 : phase;
+            case PHASE4 -> health <= 0 ? Phase.DEATH : phase;
             case DEATH -> phase;
         };
     }
@@ -187,7 +193,12 @@ public class Boss extends Entity{
         currentState.exit(this);
         phase = nextPhase;
         bossbulletPool.clearAll();
-        currentState = phase == Phase.DEATH ? phaseDeath : phaseEnd;
+        currentState = switch (phase) {
+            case PHASE1 -> phaseEnter;
+            case PHASE2, PHASE3 -> phaseEnd;
+            case PHASE4 -> phaseLast;
+            case DEATH -> phaseDeath;
+        };
         currentState.enter(this);
 
         if (phase == Phase.DEATH) {
@@ -196,11 +207,18 @@ public class Boss extends Entity{
             GameManager.instance.getScreenShake().trigger(.25, 18);
             GameManager.instance.StateChange(GameState.WIN);
             ParticleSystem.INSTANCE.flashCircle(x, y, 2, 512);
+            double time = GameManager.instance.getGameTime();
+            int timeBonus = Math.max(0, (int) (Settings.BonustimeScoreStart - time * (Settings.BonustimeScoreStart / 600.0)));
+            GameManager.instance.Score += timeBonus;
             isAlive = false;
         }
     }
 
     private void advanceState() {
+        if (phase == Phase.PHASE4) {
+            return;
+        }
+
         if (currentState != null) {
             currentState.exit(this);
         }
@@ -211,7 +229,7 @@ public class Boss extends Entity{
             case PHASE1 -> IntStream.rangeClosed(0, 5);
             case PHASE2 -> IntStream.rangeClosed(6, 13);
             case PHASE3 -> IntStream.range(13, states.size());
-            case DEATH -> throw new IllegalStateException("A defeated boss cannot select an attack");
+            case PHASE4, DEATH -> throw new IllegalStateException("Boss cannot select an attack in " + phase);
         };
         int[] candidates = phaseAttacks
                 .filter(index -> index != prevstateIndex && index != prevprevstateIndex)

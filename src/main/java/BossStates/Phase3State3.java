@@ -189,7 +189,7 @@ public class Phase3State3 implements BossState{
                         BulletType.ENEMY_Bullet10,
                         BulletType.ENEMY_Bullet11,
                         BulletType.ENEMY_Bullet12),
-                0,300,300,0,10,2,false,false
+                0,300,300,0,10,10,false,false
         );
 
         BulletConfig config2 = new BulletConfig(
@@ -202,7 +202,7 @@ public class Phase3State3 implements BossState{
                         BulletType.ENEMY_Bullet10,
                         BulletType.ENEMY_Bullet11,
                         BulletType.ENEMY_Bullet12),
-                0,300,300,0,-10,2,false,false
+                0,300,300,0,-10,10,false,false
         );
 
         BulletPattern pattern1 = new BulletPattern( 1,0);
@@ -231,7 +231,7 @@ public class Phase3State3 implements BossState{
                         BulletType.ENEMY_Star10,
                         BulletType.ENEMY_BSTAR11,
                         BulletType.ENEMY_Star12),
-                360,200,200,0,30,6,false,false
+                360,200,200,0,30,5,false,false
         );
 
         BulletConfig config4 = new BulletConfig(
@@ -244,14 +244,14 @@ public class Phase3State3 implements BossState{
                         BulletType.ENEMY_Bullet10,
                         BulletType.ENEMY_Bullet11,
                         BulletType.ENEMY_Bullet12),
-                0,250,250,0,0,2,false,true);
-        BulletPattern pattern2 = new BulletPattern( 10,360);
+                0,250,250,0,0,5,false,true);
+        BulletPattern pattern2 = new BulletPattern( 6,360);
         SpawnerConfig spawnerConfig3 = new SpawnerConfig(0 , 0 , 0 , .25,3 , 4);
-        StarSpawner1 = new BounceSpawner(Utility.shiftCordX(0),Utility.shiftCordY(220),64,.5,pool,true,image,120,config3,pattern2,spawnerConfig3,200);
-        StarSpawner2 = new BounceSpawner(Utility.shiftCordX(0),Utility.shiftCordY(220),64,.5,pool,true,image,120,config3,pattern2,spawnerConfig3,200);
-        SpawnerConfig spawnerConfig4 = new SpawnerConfig(0 , 0 , 0 , .1,5 , 4);
-        StarSpawner3 = new BounceSpawner(Utility.shiftCordX(0),Utility.shiftCordY(220),32,.5,pool,true,image,250,config4,pattern1,spawnerConfig4,300);
-        StarSpawner4 = new BounceSpawner(Utility.shiftCordX(0),Utility.shiftCordY(220),32,.5,pool,true,image,250,config4,pattern1,spawnerConfig4,300);
+        StarSpawner1 = new BounceSpawner(Utility.shiftCordX(0),Utility.shiftCordY(220),64,.5,pool,true,image,240,config3,pattern2,spawnerConfig3,200);
+        StarSpawner2 = new BounceSpawner(Utility.shiftCordX(0),Utility.shiftCordY(220),64,.5,pool,true,image,240,config3,pattern2,spawnerConfig3,200);
+        SpawnerConfig spawnerConfig4 = new SpawnerConfig(0 , 0 , 0 , .1,6 , 4);
+        StarSpawner3 = new BounceSpawner(Utility.shiftCordX(0),Utility.shiftCordY(220),32,.5,pool,true,image,500,config4,pattern1,spawnerConfig4,300);
+        StarSpawner4 = new BounceSpawner(Utility.shiftCordX(0),Utility.shiftCordY(220),32,.5,pool,true,image,500,config4,pattern1,spawnerConfig4,300);
 
 
     }

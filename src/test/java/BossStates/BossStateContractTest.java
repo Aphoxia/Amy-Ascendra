@@ -3,12 +3,15 @@ package BossStates;
 import Entities.Boss;
 import Entities.Player;
 import Managers.SoundManager;
+import ProjectiesLogic.Bullet;
 import ProjectiesLogic.BulletPool;
 import System.ParticleSystem;
+import UI.CharacterScroller;
 import javafx.animation.Interpolator;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import support.FxBase;
 
@@ -30,6 +33,9 @@ class BossStateContractTest extends FxBase {
             BulletPool pool = new BulletPool(256);
             Boss boss = new Boss(640, 120, 1, 96, pool);
             new Player(-10_000, -10_000, 128, .0625, new BulletPool(0));
+            if (name.equals("Phase2State1") || name.equals("Phase3State2")) {
+                new CharacterScroller();
+            }
             BossState attack = create.apply(pool);
             ParticleSystem.INSTANCE.resetParticleSystem();
 
@@ -98,6 +104,165 @@ class BossStateContractTest extends FxBase {
         });
     }
 
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("openingVolleys")
+    void newPhaseThreePatternsWaitForTheirOpeningVolley(
+            String name, Function<BulletPool, BossState> create, double start, int expectedBullets) throws Exception {
+        withGameState(() -> {
+            BulletPool pool = new BulletPool(16);
+            Boss boss = new Boss(640, 120, 1, 96, pool);
+            new Player(-10_000, -10_000, 128, .0625, new BulletPool(0));
+            BossState attack = create.apply(pool);
+
+            attack.enter(boss);
+            try {
+                assertFalse(attack.update(boss, start - STEP));
+                assertTrue(pool.getActiveBullets().isEmpty());
+
+                assertFalse(attack.update(boss, STEP));
+                assertEquals(expectedBullets, pool.getActiveBullets().size());
+            } finally {
+                attack.exit(boss);
+            }
+        });
+    }
+
+    @Test
+    void phaseThreeRingStartsAtFourSecondsFromTheBossPosition() throws Exception {
+        withGameState(() -> {
+            BulletPool pool = new BulletPool(64);
+            Boss boss = new Boss(640, 140, 1, 96, pool);
+            new Player(-10_000, -10_000, 128, .0625, new BulletPool(0));
+            BossState attack = new Phase3State1(pool);
+            attack.enter(boss);
+
+            try {
+                attack.update(boss, 4 - STEP);
+                assertEquals(0, bulletsAtBoss(pool, boss));
+                attack.update(boss, STEP);
+                assertEquals(20, bulletsAtBoss(pool, boss));
+            } finally {
+                attack.exit(boss);
+            }
+        });
+    }
+
+    @ParameterizedTest(name = "edge x={1}")
+    @CsvSource({"2.0,370", "3.5,910"})
+    void phaseThreeEdgeBulletsSurviveTheOldExpiryAndExpireAtTenSeconds(
+            double startsAt, double edgeX) throws Exception {
+        withGameState(() -> {
+            BulletPool pool = new BulletPool(64);
+            Boss boss = new Boss(640, 120, 1, 96, pool);
+            new Player(-10_000, -10_000, 128, .0625, new BulletPool(0));
+            BossState attack = new Phase3State3(pool);
+            attack.enter(boss);
+
+            try {
+                attack.update(boss, startsAt - STEP);
+                assertTrue(pool.getActiveBullets().stream().noneMatch(bullet -> bullet.getX() == edgeX));
+                attack.update(boss, STEP);
+                Bullet edgeBullet = pool.getActiveBullets().stream()
+                        .filter(bullet -> bullet.getX() == edgeX)
+                        .findFirst().orElseThrow();
+                edgeBullet.update(2);
+                assertTrue(edgeBullet.isActive());
+                edgeBullet.update(8);
+                assertFalse(edgeBullet.isActive());
+            } finally {
+                attack.exit(boss);
+            }
+        });
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("movingObstacles")
+    void restartingAnAttackDisablesLeftoverHitboxesUntilTheyReactivate(
+            String name, Function<BulletPool, BossState> create, double activationTime,
+            double spawnX, double spawnY) throws Exception {
+        withGameState(() -> {
+            BulletPool pool = new BulletPool(64);
+            Boss boss = new Boss(640, 120, 1, 96, pool);
+            Player player = new Player(-10_000, -10_000, 128, .0625, new BulletPool(0)) {
+                @Override
+                public void resetInvincibleElapse() {
+                    // Contact damage is the only effect this case observes.
+                }
+            };
+            BossState attack = create.apply(pool);
+            attack.enter(boss);
+
+            try {
+                for (int tick = 1; tick * STEP <= activationTime; tick++) {
+                    attack.update(boss, STEP);
+                    pool.updateAll(STEP);
+                    ParticleSystem.INSTANCE.update(STEP);
+                }
+
+                attack.exit(boss);
+                attack.enter(boss);
+                player.setX(spawnX);
+                player.setY(spawnY);
+                int hpBeforeContact = player.getHitpoint();
+
+                attack.update(boss, 0);
+
+                assertEquals(hpBeforeContact, player.getHitpoint());
+            } finally {
+                attack.exit(boss);
+            }
+        });
+    }
+
+    @Test
+    void lastAttackStartsInWavesAndDoesNotFinishOnATimer() throws Exception {
+        withGameState(() -> {
+            BulletPool pool = new BulletPool(32);
+            Boss boss = new Boss(640, 120, 1, 96, pool);
+            new Player(640, 540, 128, .0625, new BulletPool(0));
+            new CharacterScroller();
+            BossState attack = new PHASELAST(pool);
+            attack.enter(boss);
+
+            try {
+                assertFalse(attack.update(boss, 1 - STEP));
+                assertTrue(pool.getActiveBullets().isEmpty());
+                assertFalse(attack.update(boss, STEP));
+                assertEquals(1, pool.getActiveBullets().size(), "The aimed spawner fires first");
+
+                assertFalse(attack.update(boss, 1 - STEP));
+                int beforeFirstRingWave = pool.getActiveBullets().size();
+                assertFalse(attack.update(boss, STEP));
+                assertEquals(20, pool.getActiveBullets().size() - beforeFirstRingWave);
+                assertFalse(attack.update(boss, 30), "Only defeating the boss ends the final attack");
+            } finally {
+                attack.exit(boss);
+            }
+        });
+    }
+
+    private static long bulletsAtBoss(BulletPool pool, Boss boss) {
+        return pool.getActiveBullets().stream()
+                .filter(bullet -> bullet.getX() == boss.getx() && bullet.getY() == boss.gety())
+                .count();
+    }
+
+    private static Stream<Arguments> openingVolleys() {
+        return Stream.of(
+                Arguments.of("Phase3State4", (Function<BulletPool, BossState>) Phase3State4::new, 2.0, 8),
+                Arguments.of("Phase3State5", (Function<BulletPool, BossState>) Phase3State5::new, 0.5, 4),
+                Arguments.of("Phase3State6", (Function<BulletPool, BossState>) Phase3State6::new, 1.5, 12)
+        );
+    }
+
+    private static Stream<Arguments> movingObstacles() {
+        return Stream.of(
+                Arguments.of("Phase2State4", (Function<BulletPool, BossState>) Phase2State4::new, 0.25, 640, -40),
+                Arguments.of("Phase2State5", (Function<BulletPool, BossState>) Phase2State5::new, 14.0, 340, -30),
+                Arguments.of("Phase2State6", (Function<BulletPool, BossState>) Phase2State6::new, 0.25, 340, 540)
+        );
+    }
+
     private static Stream<Arguments> attacks() {
         return Stream.of(
                 state("Phase1State1", Phase1State1::new, 10),
@@ -116,7 +281,10 @@ class BossStateContractTest extends FxBase {
                 state("Phase2_3Shared", Phase2_3Shared::new, 2),
                 state("Phase3State1", Phase3State1::new, 25),
                 state("Phase3State2", Phase3State2::new, 20),
-                state("Phase3State3", Phase3State3::new, 20)
+                state("Phase3State3", Phase3State3::new, 20),
+                state("Phase3State4", Phase3State4::new, 15),
+                state("Phase3State5", Phase3State5::new, 6),
+                state("Phase3State6", Phase3State6::new, 3)
         );
     }
 

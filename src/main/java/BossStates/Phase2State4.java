@@ -65,7 +65,7 @@ public class Phase2State4 implements BossState{
         nextAction = 0;
 
         for (BaseSpawner spawner : spawners) {
-            spawner.StopSpawn();
+            spawner.StopObject();
             if (spawner instanceof IResetMove iResetMove){
                 iResetMove.ResetMove();
             }

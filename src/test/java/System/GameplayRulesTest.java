@@ -4,20 +4,24 @@ import Entities.Boss;
 import Entities.Player;
 import Managers.GameManager;
 import Managers.GameState;
+import ProjectiesLogic.Bullet;
 import ProjectiesLogic.BulletPool;
+import SpriteLoader.BulletType;
 import Utils.Settings;
 import input.KeyBoardInput;
 import javafx.animation.Interpolator;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import support.FxBase;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameplayRulesTest extends FxBase {
     @Test
-    void restartPlaysTheOpeningAndBossAtZeroHpWinsExactlyOnce() throws Exception {
+    void restartPlaysTheOpeningAndMakesTheBossVulnerableAtFiveSeconds() throws Exception {
         withGameState(() -> {
             GameManager manager = GameManager.instance;
             manager.GameReset();
@@ -30,13 +34,6 @@ class GameplayRulesTest extends FxBase {
             assertFalse(boss.isAlive());
             boss.update(0.125);
             assertTrue(boss.isAlive());
-
-            boss.setHp(0);
-            boss.update(0);
-            assertEquals(GameState.WIN, manager.getGameState());
-            assertFalse(boss.isAlive());
-            boss.update(0);
-            assertEquals(90_000, manager.getScore());
         });
     }
 
@@ -45,7 +42,8 @@ class GameplayRulesTest extends FxBase {
         withGameState(() -> {
             GameManager manager = GameManager.instance;
             manager.GameReset();
-            Boss boss = new Boss(640, 120, 1, 96, new BulletPool(0));
+            BulletPool pool = new BulletPool(1);
+            Boss boss = new Boss(640, 120, 1, 96, pool);
 
             boss.setHp(Settings.BOSSHP * 70 / 100);
             boss.update(0);
@@ -55,13 +53,47 @@ class GameplayRulesTest extends FxBase {
             boss.update(0);
             assertEquals(20_000, manager.getScore());
 
-            boss.setHp(Settings.BOSSHP * 30 / 100);
+            boss.setHp(Settings.BOSSHP * 35 / 100);
             boss.update(0);
             assertEquals(20_000, manager.getScore());
 
             boss.setHp(boss.getHp() - 1);
             boss.update(0);
             assertEquals(50_000, manager.getScore());
+
+            boss.setHp(Settings.BOSSHP * 5 / 100);
+            boss.update(0);
+            assertEquals(50_000, manager.getScore());
+
+            Bullet bullet = pool.obtain();
+            bullet.reset(BulletType.ENEMY_ORB1, 0, 0, 0, 0, 0, 0, 0, false, 1);
+            boss.setHp(boss.getHp() - 1);
+            boss.update(0);
+            assertEquals(60_000, manager.getScore());
+            assertFalse(bullet.isActive(), "Entering the last attack clears existing bullets");
+        });
+    }
+
+    @ParameterizedTest(name = "win at {0}s gives {1} points")
+    @CsvSource({"0,200000", "300,150000", "600,100000", "720,100000"})
+    void defeatingBossAccumulatesPhaseAndTimeBonusesExactlyOnce(double elapsed, int totalScore) throws Exception {
+        withGameState(() -> {
+            GameManager manager = GameManager.instance;
+            new KeyBoardInput();
+            manager.GameReset();
+            manager.StateChange(GameState.PLAYING);
+            manager.update(elapsed);
+            Boss boss = new Boss(640, 120, 1, 96, new BulletPool(0));
+            boss.setAlive(true);
+            boss.setHp(0);
+
+            boss.update(0);
+            assertEquals(GameState.WIN, manager.getGameState());
+            assertFalse(boss.isAlive());
+            assertEquals(totalScore, manager.getScore());
+
+            boss.update(0);
+            assertEquals(totalScore, manager.getScore());
         });
     }
 
@@ -105,6 +137,9 @@ class GameplayRulesTest extends FxBase {
             player.setHitpoint(-1);
             player.update(0);
             assertEquals(GameState.GAMEOVER, manager.getGameState());
+
+            player.resetPlayer();
+            assertEquals(Settings.PLAYERHITPOINT, player.getHitpoint());
         });
     }
 
