@@ -98,13 +98,14 @@ class GameplayRulesTest extends FxBase {
     }
 
     @Test
-    void bossUsesItsInterpolatorAndRandomDestinationsStayFarEnoughAway() throws Exception {
+    void bossUsesCubicEaseOutAndRandomDestinationsStayFarEnoughAway() throws Exception {
         withGameState(() -> {
             Boss boss = new Boss(640, 120, 1, 96, new BulletPool(0));
             boss.moveTo(740, 220, 1, Interpolator.LINEAR);
             boss.update(0.25);
-            assertEquals(665, boss.getx(), 1e-9);
-            assertEquals(145, boss.gety(), 1e-9);
+            // Cubic ease-out covers 1 - (1 - 0.25)^3 of the 100-pixel move on each axis.
+            assertEquals(697.8125, boss.getx(), 1e-9);
+            assertEquals(177.8125, boss.gety(), 1e-9);
             boss.update(0.75);
             assertEquals(740, boss.getx(), 1e-9);
             assertEquals(220, boss.gety(), 1e-9);
