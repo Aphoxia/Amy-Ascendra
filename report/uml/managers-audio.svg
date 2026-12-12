@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="742" viewBox="0 0 890 742" role="img"><title>Game management and audio</title>
+<rect x="4" y="4" width="434" height="452" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M10 4 H432 Q438 4 438 10 V52 H4 V10 Q4 4 10 4Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="17" y="20" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">Managers</text>
+<text x="17" y="40" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">GameManager</text>
+<text x="17.0" y="73" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">+ instance: GameManager</text>
+<text x="17.0" y="90" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- screenShake: ScreenShake</text>
+<text x="17.0" y="107" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- gameState: GameState</text>
+<text x="17.0" y="124" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- nextState: GameState</text>
+<text x="17.0" y="141" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ Score: int</text>
+<text x="17.0" y="158" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- timer: double</text>
+<text x="17.0" y="175" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">- TRANSITION_DURATION: double</text>
+<text x="17.0" y="192" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- transitiontime: double</text>
+<text x="17.0" y="209" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ Cantrasition: boolean</text>
+<text x="17.0" y="226" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- startTransition: boolean</text>
+<path d="M4 237h434" stroke="#8ba0b7" stroke-width="1"/>
+<text x="17.0" y="258" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ GameManager()</text>
+<text x="17.0" y="275" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ update(double): void</text>
+<text x="17.0" y="292" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ StateTransition(GameState): void</text>
+<text x="17.0" y="309" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ StateChange(GameState): void</text>
+<text x="17.0" y="326" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ GameReset(): void</text>
+<text x="17.0" y="343" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">+ getInstance(): GameManager</text>
+<text x="17.0" y="360" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ getScreenShake(): ScreenShake</text>
+<text x="17.0" y="377" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ getGameTime(): double</text>
+<text x="17.0" y="394" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ getTransitiontime(): double</text>
+<text x="17.0" y="411" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ setGameState(GameState): void</text>
+<text x="17.0" y="428" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ getGameState(): GameState</text>
+<text x="17.0" y="445" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ getScore(): int</text>
+<rect x="4" y="470" width="434" height="146" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M10 470 H432 Q438 470 438 476 V533 H4 V476 Q4 470 10 470Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="17" y="486" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">Managers</text>
+<text x="17" y="506" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">GameState</text>
+<text x="17" y="522" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start">«enum»</text>
+<text x="17.0" y="554" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">MENU</text>
+<text x="17.0" y="571" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">PLAYING</text>
+<text x="17.0" y="588" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">GAMEOVER</text>
+<text x="17.0" y="605" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">WIN</text>
+<rect x="452" y="4" width="434" height="265" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M458 4 H880 Q886 4 886 10 V52 H452 V10 Q452 4 458 4Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="465" y="20" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">Managers</text>
+<text x="465" y="40" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">SoundManager</text>
+<text x="465.0" y="73" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">+ instance: SoundManager</text>
+<text x="465.0" y="90" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- clips: Map&lt;SoundId, AudioClip&gt;</text>
+<text x="465.0" y="107" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- lastPlayed: Map&lt;SoundId, Long&gt;</text>
+<text x="465.0" y="124" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- busVolumes: Map&lt;SoundBus, Double&gt;</text>
+<text x="465.0" y="141" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- musicPlayer: MediaPlayer</text>
+<path d="M452 152h434" stroke="#8ba0b7" stroke-width="1"/>
+<text x="465.0" y="173" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- SoundManager()</text>
+<text x="465.0" y="190" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ load(): void</text>
+<text x="465.0" y="207" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ play(SoundId): boolean</text>
+<text x="465.0" y="224" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ setBusVolume(SoundBus, double): void</text>
+<text x="465.0" y="241" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ playMusic(String): void</text>
+<text x="465.0" y="258" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ stopMusic(): void</text>
+<rect x="452" y="283" width="434" height="146" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M458 283 H880 Q886 283 886 289 V346 H452 V289 Q452 283 458 283Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="465" y="299" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">Sound</text>
+<text x="465" y="319" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">SoundBus</text>
+<text x="465" y="335" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start">«enum»</text>
+<text x="465.0" y="367" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">SFX</text>
+<text x="465.0" y="384" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">MUSIC</text>
+<text x="465.0" y="401" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">AMBIENCE</text>
+<text x="465.0" y="418" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">UI</text>
+<rect x="452" y="443" width="434" height="295" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M458 443 H880 Q886 443 886 449 V506 H452 V449 Q452 443 458 443Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="465" y="459" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">Sound</text>
+<text x="465" y="479" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">SoundId</text>
+<text x="465" y="495" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start">«enum»</text>
+<text x="465.0" y="527" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">STAR_SHOT</text>
+<text x="465.0" y="544" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">PLAYER_SHOT</text>
+<text x="465.0" y="561" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">BOSSCLEARSCREEN</text>
+<text x="465.0" y="578" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">SPAWNSFX1</text>
+<text x="465.0" y="595" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">PLAYER_HIT</text>
+<text x="465.0" y="612" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">PLAYERDEAD</text>
+<path d="M452 623h434" stroke="#8ba0b7" stroke-width="1"/>
+<text x="465.0" y="644" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ path: String</text>
+<text x="465.0" y="661" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ bus: SoundBus</text>
+<text x="465.0" y="678" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ minimumIntervalMs: long</text>
+<text x="465.0" y="695" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ volume: double</text>
+<path d="M452 706h434" stroke="#8ba0b7" stroke-width="1"/>
+<text x="465.0" y="727" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">~ SoundId(String, SoundBus, long, double)</text>
+</svg>

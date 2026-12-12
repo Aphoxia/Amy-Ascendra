@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="934" height="728" viewBox="0 0 934 728" role="img"><title>Sprite loading and bullet types</title>
+<rect x="4" y="4" width="650" height="720" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M10 4 H648 Q654 4 654 10 V67 H4 V10 Q4 4 10 4Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="17" y="20" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">SpriteLoader</text>
+<text x="17" y="40" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">BulletType</text>
+<text x="17" y="56" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start">«enum»</text>
+<text x="17.0" y="88" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB1</text>
+<text x="17.0" y="105" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB2</text>
+<text x="17.0" y="122" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB3</text>
+<text x="17.0" y="139" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB4</text>
+<text x="17.0" y="156" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB5</text>
+<text x="17.0" y="173" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB6</text>
+<text x="17.0" y="190" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB7</text>
+<text x="17.0" y="207" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB8</text>
+<text x="17.0" y="224" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB9</text>
+<text x="17.0" y="241" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB10</text>
+<text x="17.0" y="258" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB11</text>
+<text x="17.0" y="275" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB12</text>
+<text x="17.0" y="292" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB13</text>
+<text x="17.0" y="309" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB14</text>
+<text x="17.0" y="326" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_ORB15</text>
+<text x="17.0" y="343" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB1</text>
+<text x="17.0" y="360" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB2</text>
+<text x="17.0" y="377" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB3</text>
+<text x="17.0" y="394" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB4</text>
+<text x="17.0" y="411" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB5</text>
+<text x="17.0" y="428" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB6</text>
+<text x="17.0" y="445" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB7</text>
+<text x="17.0" y="462" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB8</text>
+<text x="17.0" y="479" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB9</text>
+<text x="17.0" y="496" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB10</text>
+<text x="17.0" y="513" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB11</text>
+<text x="17.0" y="530" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB12</text>
+<text x="17.0" y="547" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB13</text>
+<text x="17.0" y="564" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB14</text>
+<text x="17.0" y="581" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HORB15</text>
+<text x="17.0" y="598" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet1</text>
+<text x="17.0" y="615" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet2</text>
+<text x="225.0" y="88" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet3</text>
+<text x="225.0" y="105" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet4</text>
+<text x="225.0" y="122" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet5</text>
+<text x="225.0" y="139" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet6</text>
+<text x="225.0" y="156" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet7</text>
+<text x="225.0" y="173" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet8</text>
+<text x="225.0" y="190" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet9</text>
+<text x="225.0" y="207" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet10</text>
+<text x="225.0" y="224" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet11</text>
+<text x="225.0" y="241" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet12</text>
+<text x="225.0" y="258" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet13</text>
+<text x="225.0" y="275" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet14</text>
+<text x="225.0" y="292" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Bullet15</text>
+<text x="225.0" y="309" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star1</text>
+<text x="225.0" y="326" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star2</text>
+<text x="225.0" y="343" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star3</text>
+<text x="225.0" y="360" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star4</text>
+<text x="225.0" y="377" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star5</text>
+<text x="225.0" y="394" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star6</text>
+<text x="225.0" y="411" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star7</text>
+<text x="225.0" y="428" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star8</text>
+<text x="225.0" y="445" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star9</text>
+<text x="225.0" y="462" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star10</text>
+<text x="225.0" y="479" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star11</text>
+<text x="225.0" y="496" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star12</text>
+<text x="225.0" y="513" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star13</text>
+<text x="225.0" y="530" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star14</text>
+<text x="225.0" y="547" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_Star15</text>
+<text x="225.0" y="564" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar1</text>
+<text x="225.0" y="581" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar2</text>
+<text x="225.0" y="598" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar3</text>
+<text x="225.0" y="615" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar4</text>
+<text x="433.0" y="88" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar5</text>
+<text x="433.0" y="105" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar6</text>
+<text x="433.0" y="122" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar7</text>
+<text x="433.0" y="139" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar8</text>
+<text x="433.0" y="156" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar9</text>
+<text x="433.0" y="173" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar10</text>
+<text x="433.0" y="190" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar11</text>
+<text x="433.0" y="207" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar12</text>
+<text x="433.0" y="224" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar13</text>
+<text x="433.0" y="241" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar14</text>
+<text x="433.0" y="258" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_HStar15</text>
+<text x="433.0" y="275" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">Player_Bullet1</text>
+<text x="433.0" y="292" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">Player_Bullet2</text>
+<text x="433.0" y="309" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">Player_Bullet3</text>
+<text x="433.0" y="326" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">Player_Bullet4</text>
+<text x="433.0" y="343" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR1</text>
+<text x="433.0" y="360" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR2</text>
+<text x="433.0" y="377" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR3</text>
+<text x="433.0" y="394" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR4</text>
+<text x="433.0" y="411" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR5</text>
+<text x="433.0" y="428" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR6</text>
+<text x="433.0" y="445" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR7</text>
+<text x="433.0" y="462" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR8</text>
+<text x="433.0" y="479" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR9</text>
+<text x="433.0" y="496" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR10</text>
+<text x="433.0" y="513" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR11</text>
+<text x="433.0" y="530" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR12</text>
+<text x="433.0" y="547" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR13</text>
+<text x="433.0" y="564" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR14</text>
+<text x="433.0" y="581" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">ENEMY_BSTAR15</text>
+<path d="M4 626h650" stroke="#8ba0b7" stroke-width="1"/>
+<text x="17.0" y="647" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ visualSize: double</text>
+<text x="17.0" y="664" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ hitRadiusPecentage: double</text>
+<text x="17.0" y="681" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ sprite: Image</text>
+<path d="M4 692h650" stroke="#8ba0b7" stroke-width="1"/>
+<text x="17.0" y="713" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">~ BulletType(int, double, int, int)</text>
+<rect x="668" y="4" width="262" height="163" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M674 4 H924 Q930 4 930 10 V52 H668 V10 Q668 4 674 4Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="681" y="20" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">SpriteLoader</text>
+<text x="681" y="40" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">SpriteLoader</text>
+<text x="681.0" y="73" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">- SHEETS: Map&lt;String, Image&gt;</text>
+<path d="M668 84h262" stroke="#8ba0b7" stroke-width="1"/>
+<text x="681.0" y="105" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">+ loadSprite(String, int,</text>
+<text x="681.0" y="122" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">    int, int, int): Image</text>
+<text x="681.0" y="139" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">+ loadSpriteSheet(String):</text>
+<text x="681.0" y="156" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">    Image</text>
+</svg>

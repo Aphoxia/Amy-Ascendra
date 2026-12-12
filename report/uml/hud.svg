@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="908" viewBox="0 0 890 908" role="img"><title>Arena, HUD and visual overlays</title>
+<rect x="4" y="4" width="434" height="367" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M10 4 H432 Q438 4 438 10 V52 H4 V10 Q4 4 10 4Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="17" y="20" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">UI</text>
+<text x="17" y="40" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">BackGround</text>
+<text x="17.0" y="73" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- width: double</text>
+<text x="17.0" y="90" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- height: double</text>
+<text x="17.0" y="107" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Stars1: Image</text>
+<text x="17.0" y="124" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Stars2: Image</text>
+<text x="17.0" y="141" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Stars3: Image</text>
+<text x="17.0" y="158" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Stars4: Image</text>
+<text x="17.0" y="175" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Stars5: Image</text>
+<text x="17.0" y="192" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Stars6: Image</text>
+<text x="17.0" y="209" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Stars7: Image</text>
+<text x="17.0" y="226" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Stars8: Image</text>
+<text x="17.0" y="243" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- bgOverlay: Image</text>
+<text x="17.0" y="260" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- offsetY1: double</text>
+<text x="17.0" y="277" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- offsetY2: double</text>
+<text x="17.0" y="294" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- offsetY3: double</text>
+<text x="17.0" y="311" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- offsetY4: double</text>
+<path d="M4 322h434" stroke="#8ba0b7" stroke-width="1"/>
+<text x="17.0" y="343" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ update(double): void</text>
+<text x="17.0" y="360" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ render(GraphicsContext): void</text>
+<rect x="4" y="385" width="434" height="80" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M10 385 H432 Q438 385 438 391 V433 H4 V391 Q4 385 10 385Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="17" y="401" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">UI</text>
+<text x="17" y="421" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">ScreenFade</text>
+<text x="17.0" y="454" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ render(GraphicsContext): void</text>
+<rect x="4" y="479" width="434" height="299" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M10 479 H432 Q438 479 438 485 V527 H4 V485 Q4 479 10 479Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="17" y="495" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">UI</text>
+<text x="17" y="515" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">CharacterScroller</text>
+<text x="17.0" y="548" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">+ INSTANCE: CharacterScroller</text>
+<text x="17.0" y="565" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Active: boolean</text>
+<text x="17.0" y="582" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- elapsed: double</text>
+<text x="17.0" y="599" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- duration: double</text>
+<text x="17.0" y="616" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- AmyImage: Image</text>
+<text x="17.0" y="633" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- ConstellaImage: Image</text>
+<text x="17.0" y="650" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- currentImage: Image</text>
+<text x="17.0" y="667" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- xPos: double</text>
+<text x="17.0" y="684" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- yPos: double</text>
+<path d="M4 695h434" stroke="#8ba0b7" stroke-width="1"/>
+<text x="17.0" y="716" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ CharacterScroller()</text>
+<text x="17.0" y="733" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ play(ScrollerType): void</text>
+<text x="17.0" y="750" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ render(GraphicsContext): void</text>
+<text x="17.0" y="767" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ update(double): void</text>
+<rect x="4" y="792" width="434" height="112" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M10 792 H432 Q438 792 438 798 V855 H4 V798 Q4 792 10 792Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="17" y="808" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">UI</text>
+<text x="17" y="828" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">ScrollerType</text>
+<text x="17" y="844" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start">«enum»</text>
+<text x="17.0" y="876" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">AMY</text>
+<text x="17.0" y="893" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">CONSTELLA</text>
+<rect x="452" y="4" width="434" height="80" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M458 4 H880 Q886 4 886 10 V52 H452 V10 Q452 4 458 4Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="465" y="20" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">UI</text>
+<text x="465" y="40" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">Border</text>
+<text x="465.0" y="73" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ render(GraphicsContext): void</text>
+<rect x="452" y="98" width="434" height="129" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M458 98 H880 Q886 98 886 104 V146 H452 V104 Q452 98 458 98Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="465" y="114" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">UI</text>
+<text x="465" y="134" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">Healthbar</text>
+<text x="465.0" y="167" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- hpBar: Image</text>
+<text x="465.0" y="184" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- hpBarBorder: Image</text>
+<path d="M452 195h434" stroke="#8ba0b7" stroke-width="1"/>
+<text x="465.0" y="216" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ render(GraphicsContext): void</text>
+<rect x="452" y="241" width="434" height="129" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M458 241 H880 Q886 241 886 247 V289 H452 V247 Q452 241 458 241Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="465" y="257" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">UI</text>
+<text x="465" y="277" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">GameStatUI</text>
+<text x="465.0" y="310" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Bigfont: Font</text>
+<text x="465.0" y="327" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- Smallfont: Font</text>
+<path d="M452 338h434" stroke="#8ba0b7" stroke-width="1"/>
+<text x="465.0" y="359" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ render(GraphicsContext): void</text>
+<rect x="452" y="384" width="434" height="486" rx="6" fill="#fff" stroke="#8ba0b7" stroke-width="1.35"/>
+<path d="M458 384 H880 Q886 384 886 390 V432 H452 V390 Q452 384 458 384Z" fill="#e8f0f7" stroke="#8ba0b7" stroke-width="1.35"/>
+<text x="465" y="400" fill="#425a75" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="start">UI</text>
+<text x="465" y="420" fill="#1c4d75" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="start" font-weight="bold">UltimateBar</text>
+<text x="465.0" y="453" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">+ Instance: UltimateBar</text>
+<text x="465.0" y="470" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">- MAX_ENERGY: double</text>
+<text x="465.0" y="487" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">- DURATION: double</text>
+<text x="465.0" y="504" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start" text-decoration="underline">- CHARGE_PER_SECOND: double</text>
+<text x="465.0" y="521" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- energy: double</text>
+<text x="465.0" y="538" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- elapsed: double</text>
+<text x="465.0" y="555" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- active: boolean</text>
+<text x="465.0" y="572" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- UltAnimation: Image[]</text>
+<text x="465.0" y="589" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- UltBar: Image</text>
+<text x="465.0" y="606" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- UltBarBorder: Image</text>
+<text x="465.0" y="623" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- UltBarDetail: Image</text>
+<text x="465.0" y="640" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- UltBarText: Image</text>
+<text x="465.0" y="657" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- UltDetail1: Image</text>
+<text x="465.0" y="674" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- EdgeGradient: Image</text>
+<text x="465.0" y="691" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- spriteIndex: int</text>
+<text x="465.0" y="708" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- spriteCounter: int</text>
+<text x="465.0" y="725" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- animationSpeed: int</text>
+<path d="M452 736h434" stroke="#8ba0b7" stroke-width="1"/>
+<text x="465.0" y="757" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ UltimateBar()</text>
+<text x="465.0" y="774" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ update(double): void</text>
+<text x="465.0" y="791" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ render(GraphicsContext): void</text>
+<text x="465.0" y="808" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ playULTIMATE(): void</text>
+<text x="465.0" y="825" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ resetUltBar(): void</text>
+<text x="465.0" y="842" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">+ isInUltimate(): boolean</text>
+<text x="465.0" y="859" fill="#1b293e" font-family="Menlo, DejaVu Sans Mono, monospace" font-size="13.5" text-anchor="start">- barRender(GraphicsContext): void</text>
+</svg>
