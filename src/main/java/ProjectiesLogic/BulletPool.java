@@ -88,7 +88,7 @@ public class BulletPool {
 
     public void clearAll(){
         for (Bullet b : activeBullets){
-            if (!b.isActive()) return;
+            if (!b.isActive()) continue;
 
 
 

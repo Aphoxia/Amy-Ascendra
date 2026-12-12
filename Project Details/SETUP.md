@@ -1,6 +1,6 @@
 # Project Setup
 
-[Game Overview](../README.md) · [Game Development Details](DEV.md) · [Project Documentation](DOCS.md)
+[Game Overview](../README.md) · [Game Development Details](DEV.md) · [Project Documentation](DOCS.md) · [Testing](TESTING.md)
 
 ## Prerequisites
 
@@ -38,15 +38,13 @@
 
 4. When the JavaFX title screen opens, press **Z** to start.
 
-> **Setup screenshot to add.** Show a successful Gradle launch and the title screen.
+![Amy Ascendra title screen after launch](UI/title-screen.png)
 
 ## Open the Project in IntelliJ IDEA
 
 1. Choose **Open**, select the project root containing `build.gradle.kts`, and import it as a Gradle project.
 2. Select **JDK 25** as the project SDK and the Gradle JVM. Use the project's Gradle Wrapper as the distribution.
 3. Wait for Gradle sync. Run the application task from the Gradle tool window, or use the terminal commands above. The configured entry point is [`main.Main`](../src/main/java/main/Main.java).
-
-> **IDE screenshot to add.** Show the Gradle JVM, Wrapper setting, and application run task.
 
 The Gradle JavaFX plugin declares the JavaFX dependencies. Image, font, and sound files live under [`src/main/resources`](../src/main/resources) and are loaded from the application classpath. Keep filenames and capitalization consistent with their source references when adding assets.
 

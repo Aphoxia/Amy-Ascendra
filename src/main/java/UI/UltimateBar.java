@@ -20,14 +20,13 @@ import static java.lang.Math.*;
 public class UltimateBar {
     public static UltimateBar Instance;
 
-    private final double MAXULTENERGY = 60;
-    private double GAINULTRATE = Settings.PLAYERULTGAIN;
-    private double currentEnergy;
+    private static final double MAX_ENERGY = 60;
+    private static final double DURATION = 30;
+    private static final double CHARGE_PER_SECOND = Settings.PLAYERULTGAIN;
 
-    private final double UlTDURATION = 30;
-    private double UlTtimer;
-    private boolean InUltimate;
-    private final double drainRate;
+    private double energy;
+    private double elapsed;
+    private boolean active;
 
     //SPRITE
     private Image[] UltAnimation = new Image[60];
@@ -35,8 +34,14 @@ public class UltimateBar {
     private Image UltBarBorder = Utility.loadSprite("Images/UltBar/UltimateBarBorder.png");
     private Image UltBarDetail = Utility.loadSprite("Images/UltBar/UltimateBarDetail.png");
     private Image UltBarText = Utility.loadSprite("Images/UltBar/UltimateBarText.png");
-    private Image UltDetail1 = Utility.loadSprite("Images/UltBar/Concert.png");
-    private Image EdgeGradient = Utility.loadSprite("Images/UltBar/EdgeGradient.png");
+    private Image UltDetail1 = new Image(
+            UltimateBar.class.getResource("/Images/UltBar/Concert.png").toExternalForm(),
+            Settings.HORIZONTAL_RESOLUTION, Settings.VERTICAL_RESOLUTION, true, true
+    );
+    private Image EdgeGradient = new Image(
+            UltimateBar.class.getResource("/Images/UltBar/EdgeGradient.png").toExternalForm(),
+            Settings.HORIZONTAL_RESOLUTION, Settings.VERTICAL_RESOLUTION, true, true
+    );
 
 
 
@@ -48,12 +53,8 @@ public class UltimateBar {
 
 
 
-    public UltimateBar(){
-        currentEnergy = 0;
-        UlTtimer = 0;
-        InUltimate =  false;
+    public UltimateBar() {
         Instance = this;
-        drainRate = -MAXULTENERGY / UlTDURATION;
 
         for ( int i = 0 ; i < 60 ; i++){
             String number =  String.format("%02d", i);
@@ -62,36 +63,31 @@ public class UltimateBar {
 
     }
 
-    public void update(double dt){
-        double Rate  = InUltimate ? drainRate : GAINULTRATE;
-        currentEnergy = min((currentEnergy +  (Rate * dt)) , MAXULTENERGY);
-
-        if (!InUltimate && KeyBoardInput.getInstance().isHeld(KeyCode.X) && currentEnergy >= MAXULTENERGY){
-            playULTIMATE();
-        }
-
-        if (InUltimate){
-            UlTtimer += dt;
-
-            }
-
-            if (UlTtimer >= UlTDURATION || currentEnergy <= 0){
-                UlTtimer = 0;
+    public void update(double dt) {
+        if (active) {
+            elapsed += dt;
+            energy = MAX_ENERGY * Math.max(0, 1 - elapsed / DURATION);
+            if (elapsed >= DURATION) {
+                resetUltBar();
                 if (GameManager.instance.getGameState() == GameState.PLAYING) {
                     SoundManager.instance.playMusic("Sound/Music/BossTheme.wav");
                 }
-                InUltimate = false;
             }
+            return;
         }
 
+        energy = Math.min(MAX_ENERGY, energy + CHARGE_PER_SECOND * dt);
+        if (KeyBoardInput.getInstance().isHeld(KeyCode.X)) {
+            playULTIMATE();
+        }
+    }
 
     public void render(GraphicsContext gc) {
         barRender(gc);
-        if (!InUltimate) return;
+        if (!active) return;
         gc.save();
-        double ultelapse = Math.min(1.0, Math.min(UlTtimer * 0.5 , 30.0 - UlTtimer));
+        double ultelapse = Math.min(1.0, Math.min(elapsed * 0.5, DURATION - elapsed));
         double Offset = Utility.easeOutCubic(ultelapse);
-        System.out.println(spriteIndex);
         gc.drawImage(UltAnimation[spriteIndex], Settings.HORIZONTAL_RESOLUTION - (300 * Offset), 420, 300, 300);
         gc.drawImage(UltAnimation[spriteIndex], 300 * Offset, 420, -300, 300);
         gc.drawImage(UltDetail1,0,-710 + (Offset * 700) + Math.sin(GameManager.instance.getGameTime() * PI / 2) * 10,1280,720);
@@ -109,7 +105,7 @@ public class UltimateBar {
         }
         gc.setGlobalBlendMode(BlendMode.OVERLAY);
         gc.setGlobalAlpha(.3 * ultelapse);
-        Color overlayPaint = floor(UlTtimer) % 2 == 0 ? Color.color(0.859, 0.753, 0.467) : Color.color(0.596, 0.141, 0.831);
+        Color overlayPaint = floor(elapsed) % 2 == 0 ? Color.color(0.859, 0.753, 0.467) : Color.color(0.596, 0.141, 0.831);
         gc.setFill(overlayPaint);
         gc.fillRect(0,0,1280,720);
 
@@ -120,8 +116,10 @@ public class UltimateBar {
     }
 
     public void playULTIMATE(){
-        if (GameManager.instance.getGameState() != GameState.PLAYING) return;
-        InUltimate = true;
+        if (GameManager.instance.getGameState() != GameState.PLAYING || active || energy < MAX_ENERGY) {
+            return;
+        }
+        active = true;
         SoundManager.instance.playMusic("Sound/Music/AmyTheme.wav");
         Boss.instance.getbossbulletPool().clearAll();
         GameManager.instance.getScreenShake().trigger(.25,30);
@@ -132,14 +130,14 @@ public class UltimateBar {
     }
 
     public void resetUltBar(){
-        currentEnergy = 0;
-        UlTtimer = 0;
-        InUltimate =  false;
+        energy = 0;
+        elapsed = 0;
+        active = false;
         Instance = this;
     }
 
     public boolean isInUltimate() {
-        return InUltimate;
+        return active;
     }
 
     private void barRender(GraphicsContext gc){
@@ -149,11 +147,11 @@ public class UltimateBar {
         double Posx = 920;
         double Posy = 200;
         gc.translate(Posx,Posy);
-        gc.drawImage(UltBar,0,0,1400 * currentEnergy / MAXULTENERGY,256,0,0,350 * currentEnergy / MAXULTENERGY,63);
+        gc.drawImage(UltBar,0,0,1400 * energy / MAX_ENERGY,256,0,0,350 * energy / MAX_ENERGY,63);
         gc.drawImage(UltBarBorder,0,0 , 350 , 63);
         gc.drawImage(UltBarDetail,0,0,350 , 63);
 
-        if (currentEnergy == MAXULTENERGY){
+        if (energy == MAX_ENERGY){
             gc.drawImage(UltBarText,0,5 * sin(GameManager.instance.getGameTime() * Math.PI),350 , 63);
         }
 

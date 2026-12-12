@@ -84,25 +84,29 @@ public class BounceSpawner extends BaseSpawner implements IResetMove {
         super.render(gc);
     }
 
-    private void moveLogic(double dt){
+    private void moveLogic(double dt) {
         x += vx * dt;
         y += vy * dt;
 
-        double offset = 0;
+        double left = (Settings.HORIZONTAL_RESOLUTION - Settings.PlayAreaX) / 2.0;
+        double right = left + Settings.PlayAreaX;
+        boolean bouncedX = (x < left && vx < 0) || (x > right && vx > 0);
+        boolean bouncedY = (y < 0 && vy < 0) || (y > Settings.PlayAreaY && vy > 0);
 
-        if (x < -offset + (640 - 270) ) {vx *= -1;
-            SoundManager.instance.play(SoundId.SPAWNSFX1);}
-                ;
-        if (x > 640 + 270 + offset )  {vx *= -1;
-            SoundManager.instance.play(SoundId.SPAWNSFX1);}
-        if (y < -offset ) {vy *= -1;
-            SoundManager.instance.play(SoundId.SPAWNSFX1);}
-        if (y > Settings.PlayAreaY  + offset )  {vy *= -1;
-            SoundManager.instance.play(SoundId.SPAWNSFX1);}
+        x = Math.clamp(x, left, right);
+        y = Math.clamp(y, 0, Settings.PlayAreaY);
+        if (bouncedX) {
+            vx = -vx;
+        }
+        if (bouncedY) {
+            vy = -vy;
+        }
+        if (bouncedX || bouncedY) {
+            SoundManager.instance.play(SoundId.SPAWNSFX1);
+        }
 
         bulletSpawner.setX(x);
         bulletSpawner.setY(y);
-
     }
 
     public void ResetMove(){
