@@ -55,7 +55,11 @@ The first, second, and third phases have six, eight, and seven eligible attack s
 | Portrait overlay | `CharacterScroller`, `ScrollerType` | Amy scrolls in when activating Ultimate. Constella scrolls in for selected boss attacks, including the last attack. |
 | Result | `GameOverScreen`, `GameWinScreen`, `GameFinishScreen` | A victory or game over sequence followed by a panel with the final score and time. |
 
-> **Interface design to add.** Place the title, combat HUD, and result layouts here after capturing or exporting them. See the [UI image guide](UI/README.md) for the screenshot filenames used by the game overview.
+| Title | Combat HUD | Victory | Game over |
+| --- | --- | --- | --- |
+| [![Title screen](UI/title-screen.png)](UI/title-screen.png) | [![Combat HUD](UI/gameplay-hud.png)](UI/gameplay-hud.png) | [![Victory result](UI/victory.png)](UI/victory.png) | [![Game over result](UI/game-over.png)](UI/game-over.png) |
+
+The [UI image index](UI/README.md) includes Focus, Ultimate, and the original sprite and HUD PNGs.
 
 ## Boss Script Flow
 
@@ -64,6 +68,10 @@ The first, second, and third phases have six, eight, and seven eligible attack s
 3. When the attack finishes, `Boss` selects another state from that phase's pool. Below 70% and 35% HP, `Boss` plays `PHASEEND` and switches to the next pool.
 4. Below 5% HP, `Boss` enters `PHASELAST`. It starts a boss-area emitter at one second and two groups of star emitters at two and seven seconds. This attack continues until Constella is defeated.
 5. At zero HP or lower, the game clears boss bullets, awards the defeat and time bonuses, and enters WIN.
+
+| Phase 1 | Phase 2 | Phase 3 | Phase 4 |
+| --- | --- | --- | --- |
+| [![Constella's opening attack pool](UI/gameplay-hud.png)](UI/gameplay-hud.png) | [![Example of a Phase 2 attack](UI/phase-2.png)](UI/phase-2.png) | [![Example of a Phase 3 attack](UI/phase-3.png)](UI/phase-3.png) | [![Constella's final star volleys](UI/phase-4.png)](UI/phase-4.png) |
 
 ## Project Overview by Package
 

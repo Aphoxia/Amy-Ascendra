@@ -1567,6 +1567,8 @@ Tracks a short-lived camera offset for combat feedback. [Source](../src/main/jav
 
 ## Package `UI`
 
+See the [game screenshots and original PNGs](UI/README.md) for the screens and visual assets used by these classes.
+
 ### BackGround
 
 Updates and draws the arena background. [Source](../src/main/java/UI/BackGround.java#L9)
