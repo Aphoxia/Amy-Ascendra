@@ -16,6 +16,8 @@ import System.ParticleSystem;
 import java.util.List;
 import java.util.stream.IntStream;
 
+import static Utils.Utility.easeOutCubic;
+
 public class Boss extends Entity{
 
     private final BulletPool bossbulletPool;
@@ -285,7 +287,7 @@ public class Boss extends Entity{
         if (!isMoving) return;
         moveElapsed = Math.min(moveElapsed + dt, moveDuration);
         double t = moveDuration <= 0.0  ? 1.0 : moveElapsed / moveDuration;
-        double eased = moveEasing.interpolate(0.0, 1.0, t);
+        double eased = easeOutCubic(t);
 
         x = startX + (targetX - startX) * eased;
         y = startY + (targetY - startY) * eased;
