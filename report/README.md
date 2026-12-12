@@ -104,176 +104,162 @@ Both screens show the final **score** and **elapsed time**. Starting or retrying
 
 ## 3. UML class diagrams
 
-The diagrams cover **69 production types across 12 packages**. They follow the team's original PlantUML groups, with class members checked against the Java source at the revision above. Each diagram opens as a vector image that can be enlarged in the browser.
+The team’s eight original PNG diagrams cover **69 production types** across **12 packages**. The larger diagrams include high-resolution detail views rendered from the same PlantUML definitions. Select any image to open it at full size. In the original diagrams, `Phase` refers to `Boss.Phase` and `ParticleSystem$Flash` refers to `ParticleSystem.Flash`.
 
-[Team's PlantUML files and original exports](https://github.com/Aphoxia/Amy-Ascendra/tree/38ba1a2b37b4e63731f2ca133702edd916b313ff/src/main/resources/UML)
+[Original PlantUML files and PNG exports](https://github.com/Aphoxia/Amy-Ascendra/tree/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML)
 
-**Notation** · `+` public, `-` private, `#` protected, `~` package access, underline static. A solid line with a hollow triangle denotes inheritance. A dashed line with a hollow triangle denotes an interface implementation.
+### 3.1 Application and game loop
 
-### 3.1 Application relationships
+`Main` launches the JavaFX window. `Game` advances the simulation and draws each frame.
 
-[![Application and game-loop UML relationships](uml/app-relations.svg)](uml/app-relations.svg)
-
-### 3.2 Combat relationships
-
-[![Entity inheritance, boss state references and spawner interface realization](uml/combat-relations.svg)](uml/combat-relations.svg)
+[![Original Main UML diagram](../src/main/resources/UML/Main.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/Main.png)
 
 <!-- page -->
 
-### 3.3 Application and game loop
+### 3.2 Game management, keyboard input and audio
 
-`Main` launches JavaFX and `Game` runs the fixed-step simulation. Their JavaFX base classes are shown in the overview.
+`GameManager` manages screen state, score and elapsed time. `KeyBoardInput` tracks held keys. `SoundManager` manages sound effects and music.
 
-[![UML class diagram for Application and game loop](uml/application.svg)](uml/application.svg)
-
-<!-- page -->
-
-### 3.4 Game management, input and audio
-
-`GameManager` manages the game state, score and timer. `KeyBoardInput` tracks held keys, and `SoundManager` manages playback.
-
-[![UML class diagram for Game management, input and audio](uml/managers.svg)](uml/managers.svg)
+[![Original Manager UML diagram](../src/main/resources/UML/Manager.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/Manager.png)
 
 <!-- page -->
 
-### 3.5 Entity and player
+### 3.3 Combat entities and spawners
 
-`Player` extends `Entity` and adds keyboard movement, shots, Focus mode and hit recovery.
+`Player`, `Boss` and `BaseSpawner` extend `Entity`. The moving spawner classes extend `BaseSpawner` and implement `IResetMove`.
 
-[![UML class diagram for Entity and player](uml/player.svg)](uml/player.svg)
-
-<!-- page -->
-
-### 3.6 Boss and health phases
-
-`Boss` extends `Entity`. Its nested enum `Boss.Phase` records the boss phases and their score bonuses.
-
-[![UML class diagram for Boss and health phases](uml/boss.svg)](uml/boss.svg)
+[![Original Entity and PrefabPattern UML diagram](../src/main/resources/UML/Entity.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/Entity.png)
 
 <!-- page -->
 
-### 3.7 Reusable spawner entities
+#### Entity and player · detail
 
-`BaseSpawner` extends `Entity`. `BounceSpawner`, `BoundSpawner` and `SpeedSpawner` extend `BaseSpawner` and implement `IResetMove`.
-
-[![UML class diagram for Reusable spawner entities](uml/spawners.svg)](uml/spawners.svg)
+[![Entity and player · detail in the team’s original PlantUML style](uml/player-entity-detail.png)](uml/player-entity-detail.png)
 
 <!-- page -->
 
-### 3.8 Projectile emission and pooling
+#### Boss and phase enum · detail
 
-`BulletSpawner` obtains reusable `Bullet` instances from `BulletPool`.
-
-[![UML class diagram for Projectile emission and pooling](uml/projectile-runtime.svg)](uml/projectile-runtime.svg)
+[![Boss and phase enum · detail in the team’s original PlantUML style](uml/boss-entity-detail.png)](uml/boss-entity-detail.png)
 
 <!-- page -->
 
-### 3.9 Projectile and spawner configuration
+#### Base spawner and movement interface · detail
 
-`BulletConfig` describes projectile properties, `BulletPattern` defines a formation, and `SpawnerConfig` controls emission timing.
-
-[![UML class diagram for Projectile and spawner configuration](uml/projectile-config.svg)](uml/projectile-config.svg)
+[![Base spawner and movement interface · detail in the team’s original PlantUML style](uml/spawner-base-detail.png)](uml/spawner-base-detail.png)
 
 <!-- page -->
 
-### 3.10 Boss states and lifecycle
+#### Bound and bounce spawners · detail
 
-The four lifecycle classes implement `BossState` for the entrance, phase transition, defeat and final attack.
-
-[![UML class diagram for Boss states and lifecycle](uml/boss-lifecycle.svg)](uml/boss-lifecycle.svg)
+[![Bound and bounce spawners · detail in the team’s original PlantUML style](uml/spawner-bound-bounce-detail.png)](uml/spawner-bound-bounce-detail.png)
 
 <!-- page -->
 
-### 3.11 Phase 1 attacks (1 of 2)
+### 3.4 Projectile logic
 
-These three attack classes implement `BossState` and belong to the Phase 1 pool.
+The `ProjectiesLogic` package defines projectile configuration, firing patterns, emission and pooling.
 
-[![UML class diagram for Phase 1 attacks (1 of 2)](uml/phase1a.svg)](uml/phase1a.svg)
-
-<!-- page -->
-
-### 3.12 Phase 1 attacks (2 of 2)
-
-These three attack classes implement `BossState` and complete the Phase 1 pool.
-
-[![UML class diagram for Phase 1 attacks (2 of 2)](uml/phase1b.svg)](uml/phase1b.svg)
+[![Original ProjectiesLogic UML diagram](../src/main/resources/UML/ProjectiesLogic.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/ProjectiesLogic.png)
 
 <!-- page -->
 
-### 3.13 Phase 2 attacks (1 of 2)
+#### Projectile and object pool · detail
 
-These four attack classes implement `BossState` and belong to the Phase 2 pool.
-
-[![UML class diagram for Phase 2 attacks (1 of 2)](uml/phase2a.svg)](uml/phase2a.svg)
+[![Projectile and object pool · detail in the team’s original PlantUML style](uml/projectile-pool-detail.png)](uml/projectile-pool-detail.png)
 
 <!-- page -->
 
-### 3.14 Phase 2 attacks (2 of 2)
+#### Projectile emission · detail
 
-These four attack classes implement `BossState`. `Phase2_3Shared` is also used in Phase 3.
-
-[![UML class diagram for Phase 2 attacks (2 of 2)](uml/phase2b.svg)](uml/phase2b.svg)
+[![Projectile emission · detail in the team’s original PlantUML style](uml/projectile-spawner-detail.png)](uml/projectile-spawner-detail.png)
 
 <!-- page -->
 
-### 3.15 Phase 3 attacks (1 of 2)
+#### Projectile and spawner configuration · detail
 
-These three attack classes implement `BossState` and belong to the Phase 3 pool.
-
-[![UML class diagram for Phase 3 attacks (1 of 2)](uml/phase3a.svg)](uml/phase3a.svg)
+[![Projectile and spawner configuration · detail in the team’s original PlantUML style](uml/projectile-config-detail.png)](uml/projectile-config-detail.png)
 
 <!-- page -->
 
-### 3.16 Phase 3 attacks (2 of 2)
+### 3.5 Boss states
 
-These three attack classes implement `BossState`. The pool also includes `Phase2_3Shared`, shown with Phase 2.
+`BossState` defines the common API for Constella’s entrance, phase transitions, attack patterns and defeat.
 
-[![UML class diagram for Phase 3 attacks (2 of 2)](uml/phase3b.svg)](uml/phase3b.svg)
+[![Original BossStates UML diagram with the interface and all 24 implementations](../src/main/resources/UML/BOSS_STATE_UML.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/BOSS_STATE_UML.png)
 
-<!-- page -->
+#### Boss-state interface and transitions · detail
 
-### 3.17 Collision, particles and screen shake
-
-`CollisionSystem` checks hits. `ParticleSystem` pools instances of its nested `Flash` class, and `ScreenShake` supplies camera offsets.
-
-[![UML class diagram for Collision, particles and screen shake](uml/systems.svg)](uml/systems.svg)
+[![Boss-state interface and transitions · detail in the team’s original PlantUML style](uml/boss-transition-detail.png)](uml/boss-transition-detail.png)
 
 <!-- page -->
 
-### 3.18 Sprite loading and projectile types
+#### Phase 1 attacks · detail (1 of 2)
 
-`SpriteLoader` crops and caches sprites. `BulletType` associates each projectile identifier with sprite and hitbox data.
+[![Phase 1 attacks · detail (1 of 2) in the team’s original PlantUML style](uml/phase-1a-detail.png)](uml/phase-1a-detail.png)
 
-[![UML class diagram for Sprite loading and projectile types](uml/sprite-loading.svg)](uml/sprite-loading.svg)
+#### Phase 1 attacks · detail (2 of 2)
 
-<!-- page -->
-
-### 3.19 Sound identifiers and buses
-
-`SoundId` maps each sound to its resource and a category in `SoundBus`.
-
-[![UML class diagram for Sound identifiers and buses](uml/audio.svg)](uml/audio.svg)
+[![Phase 1 attacks · detail (2 of 2) in the team’s original PlantUML style](uml/phase-1b-detail.png)](uml/phase-1b-detail.png)
 
 <!-- page -->
 
-### 3.20 Arena, HUD and overlays
+#### Phase 2 attacks · detail (1 of 2)
 
-These types draw the arena and HUD, show character portraits and manage the Ultimate display.
+[![Phase 2 attacks · detail (1 of 2) in the team’s original PlantUML style](uml/phase-2a-detail.png)](uml/phase-2a-detail.png)
 
-[![UML class diagram for Arena, HUD and overlays](uml/arena-ui.svg)](uml/arena-ui.svg)
+#### Phase 2 attacks · detail (2 of 2)
 
-<!-- page -->
-
-### 3.21 Title and result screens
-
-These types render the title screen and show the result after victory or defeat.
-
-[![UML class diagram for Title and result screens](uml/screens.svg)](uml/screens.svg)
+[![Phase 2 attacks · detail (2 of 2) in the team’s original PlantUML style](uml/phase-2b-detail.png)](uml/phase-2b-detail.png)
 
 <!-- page -->
 
-### 3.22 Utilities and configuration
+#### Phase 3 attacks · detail (1 of 2)
 
-`Settings` holds game constants. `Utility` supplies shared calculations and loading, and `TimedAction` schedules a boss callback.
+[![Phase 3 attacks · detail (1 of 2) in the team’s original PlantUML style](uml/phase-3a-detail.png)](uml/phase-3a-detail.png)
 
-[![UML class diagram for Utilities and configuration](uml/utilities.svg)](uml/utilities.svg)
+<!-- page -->
+
+#### Phase 3 attacks · detail (2 of 2)
+
+[![Phase 3 attacks · detail (2 of 2) in the team’s original PlantUML style](uml/phase-3b-detail.png)](uml/phase-3b-detail.png)
+
+<!-- page -->
+
+### 3.6 Collision, visual effects, sprite loading and sound
+
+The `System`, `SpriteLoader` and `Sound` packages cover collision checks, particle effects, screen shake, sprite data and audio identifiers.
+
+[![Original System, SpriteLoader and Sound UML diagram](../src/main/resources/UML/SYSTEM.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/SYSTEM.png)
+
+<!-- page -->
+
+#### Collision and visual effects · detail
+
+[![Collision and visual effects · detail in the team’s original PlantUML style](uml/collision-system-detail.png)](uml/collision-system-detail.png)
+
+#### Sound identifiers and buses · detail
+
+[![Sound identifiers and buses · detail in the team’s original PlantUML style](uml/sound-detail.png)](uml/sound-detail.png)
+
+<!-- page -->
+
+#### Sprite loading and projectile types · detail
+
+[![Sprite loading and projectile types · detail in the team’s original PlantUML style](uml/sprites-detail.png)](uml/sprites-detail.png)
+
+<!-- page -->
+
+### 3.7 User interface
+
+The `UI` package draws the arena, HUD, character portraits, title screen and result screens.
+
+[![Original UI UML diagram](../src/main/resources/UML/UIUML.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/UIUML.png)
+
+<!-- page -->
+
+### 3.8 Utilities
+
+`Settings` holds game constants. `Utility` provides shared calculations and asset loading. `TimedAction` schedules callbacks for boss patterns.
+
+[![Original Utils UML diagram](../src/main/resources/UML/UtilsUML.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/UtilsUML.png)
