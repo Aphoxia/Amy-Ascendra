@@ -68,14 +68,14 @@ class GameManagerTest {
     @EnumSource(value = GameState.class, names = {"GAMEOVER", "WIN"})
     void returnToMenuWaitsForTheUnlockAndFadeMidpoint(GameState result) {
         manager.StateChange(result);
-        manager.Cantrasition = false;
+        manager.setCantrasition(false);
         press(KeyCode.X);
         manager.update(0.5);
         assertEquals(0, manager.getTransitiontime(), 1e-9);
 
-        manager.Cantrasition = true;
+        manager.setCantrasition(true);
         manager.update(0.5);
-        assertFalse(manager.Cantrasition);
+        assertFalse(manager.isCantrasition());
         assertEquals(result, manager.getGameState());
         assertEquals(0.5, manager.getTransitiontime(), 1e-9);
         manager.update(0.5);
@@ -89,7 +89,7 @@ class GameManagerTest {
         manager.StateChange(GameState.GAMEOVER);
         press(KeyCode.Z);
         manager.update(0.25);
-        assertFalse(manager.Cantrasition);
+        assertFalse(manager.isCantrasition());
         input.clearHeldKeys();
         press(KeyCode.X);
         manager.update(0.25);

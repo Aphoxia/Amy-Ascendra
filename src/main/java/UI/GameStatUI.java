@@ -30,8 +30,9 @@ public class GameStatUI {
         gc.setTextAlign(TextAlignment.LEFT);
         gc.fillText(" - Control - ",100,280);
         gc.fillText("Arrow - Move ",100,300);
-        gc.fillText("    Z - Shoot",100,320);
-        gc.fillText("    X - Ult  ",100,340);
+        gc.fillText("....Z - Shoot",100,320);
+        gc.fillText("Shift - Focus",100,340);
+        gc.fillText("....X - Ult  ",100,360);
 
 
         gc.restore();

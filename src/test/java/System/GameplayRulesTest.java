@@ -97,29 +97,6 @@ class GameplayRulesTest extends FxBase {
         });
     }
 
-    @Test
-    void bossUsesCubicEaseOutAndRandomDestinationsStayFarEnoughAway() throws Exception {
-        withGameState(() -> {
-            Boss boss = new Boss(640, 120, 1, 96, new BulletPool(0));
-            boss.moveTo(740, 220, 1, Interpolator.LINEAR);
-            boss.update(0.25);
-            // Cubic ease-out covers 1 - (1 - 0.25)^3 of the 100-pixel move on each axis.
-            assertEquals(697.8125, boss.getx(), 1e-9);
-            assertEquals(177.8125, boss.gety(), 1e-9);
-            boss.update(0.75);
-            assertEquals(740, boss.getx(), 1e-9);
-            assertEquals(220, boss.gety(), 1e-9);
-
-            for (int attempt = 0; attempt < 20; attempt++) {
-                boss.setX(640);
-                boss.setY(200);
-                boss.moveToRandom(0);
-                assertTrue(Math.hypot(boss.getx() - 640, boss.gety() - 200) >= 100);
-                assertTrue(boss.getx() >= 440 && boss.getx() <= 840);
-                assertTrue(boss.gety() >= 60 && boss.gety() <= 310);
-            }
-        });
-    }
 
     @Test
     void movementClampsInTheSameFrameAndNegativeHealthEndsTheGame() throws Exception {

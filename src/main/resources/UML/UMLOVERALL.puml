@@ -1,4 +1,7 @@
 @startuml
+skinparam dpi 300
+
+
 class main.Game {
 + {static} Game INSTANCE
 - {static} double TARGET_UPS

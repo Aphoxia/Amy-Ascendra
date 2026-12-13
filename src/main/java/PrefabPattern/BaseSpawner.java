@@ -2,7 +2,9 @@ package PrefabPattern;
 
 import Entities.Entity;
 import Managers.GameManager;
+import Managers.SoundManager;
 import ProjectiesLogic.*;
+import Sound.SoundId;
 import Utils.Settings;
 import Utils.Utility;
 import javafx.scene.canvas.GraphicsContext;
@@ -72,6 +74,10 @@ public class BaseSpawner extends Entity {
         }
 
         gc.restore();
+
+    }
+
+    private void moveLogic(double dt) {
 
     }
 
