@@ -4,14 +4,18 @@
 
 ## Test Overview
 
-The suite uses JUnit Jupiter 6.0.0 through Gradle and contains 16 test classes under `src/test/java`. It covers projectile behavior, spawner movement, game state transitions, boss attack timing, combat rules, keyboard input, and utility functions.
+The suite uses JUnit Jupiter 6.0.0 through Gradle and contains 21 test classes under `src/test/java`. A full run with JDK 25 on macOS passed all 115 cases, including parameterized cases. It covers projectile behavior, spawner movement, game state transitions, boss attack timing, combat rules, keyboard input, and utility functions.
 
 ## What the Tests Cover
 
 | Area | Test class | Behavior checked |
 | --- | --- | --- |
 | Boss attack scripts | [`BossStateContractTest`](../src/test/java/BossStates/BossStateContractTest.java) | Checks firing, duration, and re-entry for 20 timed attacks, confirms that three transition states end without firing, and checks the final attack separately. |
-| Combat rules | [`GameplayRulesTest`](../src/test/java/System/GameplayRulesTest.java) | Checks that the opening makes Constella vulnerable at five seconds, the 70%, 35%, and 5% thresholds only trigger after crossing, and victory and time bonuses apply once. Also checks boss movement, Amy’s bounds, defeat at negative HP, and Focus speed. |
+| Gameplay rules | [`GameplayRulesTest`](../src/test/java/System/GameplayRulesTest.java) | Checks that the opening makes Constella vulnerable at five seconds, the 70%, 35%, and 5% thresholds only trigger after crossing, and victory and time bonuses apply once. Also checks boss movement, Amy’s bounds, defeat at negative HP, and Focus speed. |
+| Boss attack selection | [`BossAttackRotationTest`](../src/test/java/Entities/BossAttackRotationTest.java) | Observes successive attacks in each of the first three phases and checks that each belongs to the current phase and differs from the previous two selections. |
+| Combat damage | [`CombatRulesTest`](../src/test/java/System/CombatRulesTest.java) | Checks accepted hits, missed and inactive bullets, one- and two-second player invulnerability, normal and Ultimate damage and scores, and active obstacle contact. |
+| Player firing | [`PlayerTest`](../src/test/java/Entities/PlayerTest.java) | Checks that holding Z creates a three-shot volley and releasing Z stops further volleys after initialization. |
+| Ultimate | [`UltimateBarTest`](../src/test/java/UI/UltimateBarTest.java) | Checks full-charge and playing-state requirements, bullet clearing, expiration at 30 seconds, recharge, and reset. |
 | Game state and timing | [`GameManagerTest`](../src/test/java/Managers/GameManagerTest.java) | Checks the initial menu, timer and score resets, the difference between an immediate state change and a fade, input gating on result screens, and a tick that crosses the full fade duration. |
 | Individual projectiles | [`BulletTest`](../src/test/java/ProjectiesLogic/BulletTest.java) | Checks sprite-based hitbox size, heading, acceleration, turning, expiration, and resetting a bullet for reuse. |
 | Projectile configuration | [`BulletConfigTest`](../src/test/java/ProjectiesLogic/BulletConfigTest.java) | Checks fixed and random speeds, copying the configured type list, and the error when a type is selected from an empty list. |
@@ -22,6 +26,7 @@ The suite uses JUnit Jupiter 6.0.0 through Gradle and contains 16 test classes u
 | Wrap movement | [`BoundSpawnerTest`](../src/test/java/PrefabPattern/BoundSpawnerTest.java) | Checks wrapping at all four edges, synchronization of the firing origin, and movement only while active. |
 | Exit and reset movement | [`SpeedSpawnerTest`](../src/test/java/PrefabPattern/SpeedSpawnerTest.java) | Checks that leaving any edge deactivates the object and restores both its position and firing origin. |
 | Circular collisions | [`CollisionSystemTest`](../src/test/java/System/CollisionSystemTest.java) | Checks touching, separated, and coincident circles, including zero radii and reversed argument order. |
+| Particle reuse | [`ParticleSystemTest`](../src/test/java/System/ParticleSystemTest.java) | Checks that a flash stays active until its lifetime ends and the same object is reused with a fresh lifetime. |
 | Screen shake | [`ScreenShakeTest`](../src/test/java/System/ScreenShakeTest.java) | Checks that the offset decays within its strength, ends on time, and restarts with new settings when triggered again. |
 | Keyboard input | [`KeyBoardInputTest`](../src/test/java/input/KeyBoardInputTest.java) | Checks that press and release events affect the correct key, that clearing removes held keys, and that `null` is never held. |
 | Timed callbacks | [`TimedActionTest`](../src/test/java/Utils/TimedActionTest.java) | Checks that a scheduled action stores its time and passes the boss to its callback. |
@@ -42,9 +47,9 @@ The suite uses JUnit Jupiter 6.0.0 through Gradle and contains 16 test classes u
 
 Tests advance the simulation with explicit time steps so they can check exact boundaries, such as a volley becoming due, a fade crossing its midpoint, or an attack reaching its duration. Parameterized cases reuse those checks across arena edges, headings, and boss states.
 
-[`FxBase`](../src/test/java/support/FxBase.java) starts the JavaFX toolkit once and runs JavaFX-dependent work on the application thread. Its game-state helper clears held keys, resets score, time, particles, and screen shake, stops music, and restores the prior player, boss, and portrait scroller references after each wrapped case.
+[`FxBase`](../src/test/java/support/FxBase.java) starts the JavaFX toolkit once and runs JavaFX-dependent work on the application thread. Its game-state helper clears held keys, resets score, time, particles, and screen shake, stops music, and restores the prior player, boss, portrait scroller, and Ultimate bar references after each wrapped case.
 
-The automated assertions cover rules and state changes. UI layout, visual effects, and audio playback quality can be checked during a manual playthrough of the title screen, a full fight, and both result screens.
+Use a manual playthrough for the full game loop, screen layout, rendered effects, and audio playback quality. A fresh player can emit one startup volley before the first keyboard check. The firing test clears that volley in setup and checks subsequent keyboard-controlled firing.
 
 ## Run the Tests
 

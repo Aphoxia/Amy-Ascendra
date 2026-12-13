@@ -5,7 +5,7 @@
 | Game overview | [README](../README.md) |
 | Per-class implementation | [Project Documentation](DOCS.md) |
 | Installation and development workflow | [Project Setup](SETUP.md) |
-| Test coverage and running the suite | [Testing](TESTING.md) |
+| JUnit coverage, results, and running the suite | [Testing](TESTING.md) |
 | Screenshot guide | [UI](UI/README.md) |
 
 ## Game Loop

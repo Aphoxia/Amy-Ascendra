@@ -1,5 +1,7 @@
 # Project Documentation
 
+[Automated tests and verification scope](TESTING.md)
+
 [Game Overview](../README.md) · [Game Development Details](DEV.md) · [Project Setup](SETUP.md) · [Testing](TESTING.md)
 
 The reference follows the Java package names and lists declarations from the source. Each type has **Fields** and **Methods** tables for its declared members, with a link to each source line. Java modifiers are written directly in the signatures. Constructors appear with methods, and enum values appear with fields. Inherited members are listed under the type that declares them.

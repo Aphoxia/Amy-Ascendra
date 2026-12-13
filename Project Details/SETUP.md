@@ -79,3 +79,7 @@ Open a pull request against `main` when the branch is ready for team review.
 | Permission denied when running `./gradlew` | Use `sh ./gradlew run` on macOS or Linux. |
 | Gradle or JavaFX cannot download | Check the network connection and retry the Wrapper from the project root. |
 | The application reports a missing resource | Check that the file exists in `src/main/resources` with the exact path and filename case used in Java. |
+
+## Run the automated tests
+
+From the repository root, run `sh ./gradlew test` on macOS or Linux or `.\gradlew.bat test` in Windows PowerShell. Use JDK 25 in a desktop session so JavaFX can initialize. Open `build/reports/tests/test/index.html` for the results. See [Testing](TESTING.md) for the coverage and verification scope.

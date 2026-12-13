@@ -8,7 +8,7 @@ Amy Ascendra is a single-player, 2D bullet hell game built in Java and JavaFX. P
 **GitHub revision reviewed** [`38ba1a2`](https://github.com/Aphoxia/Amy-Ascendra/commit/38ba1a2b37b4e63731f2ca133702edd916b313ff) · 13 December 2026 · [Current main history](https://github.com/Aphoxia/Amy-Ascendra/commits/main/)
 
 <!-- github-only -->
-[Download PDF](Amy-Ascendra-Report.pdf) · [Player guide](#1-player-guide) · [JavaDoc](#2-javadoc) · [UML](#3-uml-class-diagrams)
+[Download PDF](Amy-Ascendra-Report.pdf) · [Player guide](#1-player-guide) · [JavaDoc](#2-javadoc) · [UML](#3-uml-class-diagrams) · [Testing](#4-testing)
 <!-- /github-only -->
 
 ![Amy Ascendra title screen with the Z prompt](../Project%20Details/UI/title-screen.png)
@@ -263,3 +263,21 @@ The `UI` package draws the arena, HUD, character portraits, title screen and res
 `Settings` holds game constants. `Utility` provides shared calculations and asset loading. `TimedAction` schedules callbacks for boss patterns.
 
 [![Original Utils UML diagram](../src/main/resources/UML/UtilsUML.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/UtilsUML.png)
+
+<!-- page -->
+
+## 4. Testing
+
+JUnit Jupiter runs through Gradle on JDK 25. A full run on macOS passed **115 cases across 21 test classes**, including parameterized cases. The suite advances simulation time explicitly so it can check behavior immediately before and at a boundary.
+
+| Area | Automated checks |
+| --- | --- |
+| Boss and game state | Checks attack timings and re-entry, phase thresholds, victory and time bonuses, and selection from the current phase while excluding the previous two attacks. Checks result-screen input and fades separately through `GameManager`. |
+| Collision and damage | Checks circle boundaries, accepted and ignored hits, and one- and two-second player invulnerability. A boss hit deals 15 damage and scores 5 normally, or deals 30 damage and scores 10 during Ultimate. |
+| Player and Ultimate | Checks arena bounds, Focus speed, keyboard-controlled firing after initialization, full-charge and playing-state requirements, bullet clearing, and expiration at 30 seconds. |
+| Projectiles, spawners, and effects | Checks movement, burst timing, edge behavior, projectile pooling, flash expiration and reuse, and screen-shake timing. |
+| Input and utilities | Checks held keys, timed callbacks, coordinate conversions, easing, and random bounds. |
+
+Run `sh ./gradlew test` on macOS or Linux or `.\gradlew.bat test` in Windows PowerShell. Gradle writes the results to `build/reports/tests/test/index.html`. A desktop session allows the JavaFX toolkit to initialize.
+
+The full game loop, screen layout, rendered effects, and audio playback quality are covered by manual playthroughs. See the [test map and run instructions](../Project%20Details/TESTING.md) for the individual cases and the firing test's startup setup.
