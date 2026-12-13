@@ -17,7 +17,7 @@ Amy Ascendra is a single-player 2D bullet hell game built in Java with JavaFX. Y
 | [Game Development Details](Project%20Details/DEV.md) | Package map, game flow, OOP design, and boss patterns |
 | [Project Documentation](Project%20Details/DOCS.md) | Source reference for classes, fields, and methods |
 | [Project Setup](Project%20Details/SETUP.md) | JDK, Gradle, IntelliJ IDEA, and Git workflow |
-| [Testing](Project%20Details/TESTING.md) | JUnit coverage, 115 cases across 21 test classes, and Gradle commands |
+| [Testing](Project%20Details/TESTING.md) | JUnit coverage and Gradle commands |
 
 ---
 

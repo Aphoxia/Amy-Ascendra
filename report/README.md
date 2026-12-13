@@ -268,7 +268,7 @@ The `UI` package draws the arena, HUD, character portraits, title screen and res
 
 ## 4. Testing
 
-JUnit Jupiter runs through Gradle on JDK 25. A full run on macOS passed **115 cases across 21 test classes**, including parameterized cases. The suite advances simulation time explicitly so it can check behavior immediately before and at a boundary.
+JUnit Jupiter runs through Gradle on JDK 25. The full suite passed on macOS. The suite advances simulation time explicitly so it can check behavior immediately before and at a boundary.
 
 | Area | Automated checks |
 | --- | --- |

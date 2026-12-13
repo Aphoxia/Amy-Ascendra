@@ -4,7 +4,7 @@
 
 ## Test Overview
 
-The suite uses JUnit Jupiter 6.0.0 through Gradle and contains 21 test classes under `src/test/java`. A full run with JDK 25 on macOS passed all 115 cases, including parameterized cases. It covers projectile behavior, spawner movement, game state transitions, boss attack timing, combat rules, keyboard input, and utility functions.
+The suite uses JUnit Jupiter 6.0.0 through Gradle with tests under `src/test/java`. The full suite passed on macOS with JDK 25. It covers projectile behavior, spawner movement, game state transitions, boss attack timing, combat rules, keyboard input, and utility functions.
 
 ## What the Tests Cover
 
