@@ -5,7 +5,7 @@ Programming Methodology · Chulalongkorn University
 
 Amy Ascendra is a single-player, 2D bullet hell game built in Java and JavaFX. Play as Amy, dodge incoming projectiles and defeat Constella across four phases before Amy runs out of health.
 
-**GitHub revision reviewed** [`38ba1a2`](https://github.com/Aphoxia/Amy-Ascendra/commit/38ba1a2b37b4e63731f2ca133702edd916b313ff) · 13 December 2026 · [Current main history](https://github.com/Aphoxia/Amy-Ascendra/commits/main/)
+**GitHub revision reviewed** [`a5f8458`](https://github.com/Aphoxia/Amy-Ascendra/commit/a5f84586fa66d29b537ec2d549b0cfc192b8886d) · 13 December 2026 · [Current main history](https://github.com/Aphoxia/Amy-Ascendra/commits/main/)
 
 <!-- github-only -->
 [Download PDF](Amy-Ascendra-Report.pdf) · [Player guide](#1-player-guide) · [JavaDoc](#2-javadoc) · [UML](#3-uml-class-diagrams) · [Testing](#4-testing)
@@ -25,6 +25,8 @@ Amy Ascendra is a single-player, 2D bullet hell game built in Java and JavaFX. P
    cd Amy-Ascendra
    ```
 3. Launch from the project folder. Use `sh ./gradlew run` on macOS or Linux, or `.\gradlew.bat run` in Windows PowerShell. When the title screen appears, press **Z** to enter the arena.
+
+**Download and run** · [Amy Ascendra JAR](https://github.com/Aphoxia/Amy-Ascendra/releases/download/build-a5f8458/Amy-Ascendra.jar) and [JavaFX setup](https://github.com/Aphoxia/Amy-Ascendra/blob/main/Project%20Details/SETUP.md#run-the-game-jar).
 
 **IntelliJ IDEA** · Open the folder containing `build.gradle.kts` as a Gradle project. Set both **Project SDK** and **Gradle JVM** to JDK 25, sync with the Gradle Wrapper, then run the Gradle **run** task. The application starts at `main.Main`.
 
@@ -50,7 +52,7 @@ Amy Ascendra is a single-player, 2D bullet hell game built in Java and JavaFX. P
 
 - **Top of the arena** · Constella’s health bar shows progress toward the next phase.
 - **Right panel** · Score, elapsed combat time, Amy’s HP and the Ultimate gauge. Amy starts with **30 HP**. A damaging hit costs **1 HP** and gives her a brief recovery window.
-- **Center and left panel** · The center is the play area. The left panel lists movement, shooting and Ultimate controls. Use the Focus marker at Amy’s center to judge close dodges.
+- **Center and left panel** · The center is the play area. The left panel lists movement, shooting, Shift for Focus, and Ultimate. Use the Focus marker at Amy’s center to judge close dodges.
 
 <!-- page -->
 
@@ -104,9 +106,9 @@ Both screens show the final **score** and **elapsed time**. Starting or retrying
 
 ## 3. UML class diagrams
 
-The team’s eight original PNG diagrams cover **69 production types** across **12 packages**. The larger diagrams include high-resolution detail views rendered from the same PlantUML definitions. Select any image to open it at full size. In the original diagrams, `Phase` refers to `Boss.Phase` and `ParticleSystem$Flash` refers to `ParticleSystem.Flash`.
+The UML diagrams cover **69 production types** across **12 packages**. The management, entity, and projectile diagrams reflect the current combined PlantUML source. Larger diagrams have separate detail views. Select any image to open it at full size. In the original diagrams, `Phase` refers to `Boss.Phase` and `ParticleSystem$Flash` refers to `ParticleSystem.Flash`.
 
-[Original PlantUML files and PNG exports](https://github.com/Aphoxia/Amy-Ascendra/tree/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML)
+[Current combined PlantUML diagram](https://github.com/Aphoxia/Amy-Ascendra/blob/a5f84586fa66d29b537ec2d549b0cfc192b8886d/src/main/resources/UML/OVERALL.puml) · [Original package diagrams and PNG exports](https://github.com/Aphoxia/Amy-Ascendra/tree/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML)
 
 ### 3.1 Application and game loop
 
@@ -120,7 +122,7 @@ The team’s eight original PNG diagrams cover **69 production types** across **
 
 `GameManager` manages screen state, score and elapsed time. `KeyBoardInput` tracks held keys. `SoundManager` manages sound effects and music.
 
-[![Original Manager UML diagram](../src/main/resources/UML/Manager.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/Manager.png)
+[![Management and keyboard input UML diagram](uml/management-current.png)](uml/management-current.png)
 
 <!-- page -->
 
@@ -128,7 +130,7 @@ The team’s eight original PNG diagrams cover **69 production types** across **
 
 `Player`, `Boss` and `BaseSpawner` extend `Entity`. The moving spawner classes extend `BaseSpawner` and implement `IResetMove`.
 
-[![Original Entity and PrefabPattern UML diagram](../src/main/resources/UML/Entity.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/Entity.png)
+[![Entity and PrefabPattern UML diagram](uml/entities-current.png)](uml/entities-current.png)
 
 <!-- page -->
 
@@ -160,7 +162,7 @@ The team’s eight original PNG diagrams cover **69 production types** across **
 
 The `ProjectiesLogic` package defines projectile configuration, firing patterns, emission and pooling.
 
-[![Original ProjectiesLogic UML diagram](../src/main/resources/UML/ProjectiesLogic.png)](https://github.com/Aphoxia/Amy-Ascendra/blob/73e32fc7b7129aee07257047ce7292e872da46f4/src/main/resources/UML/ProjectiesLogic.png)
+[![Projectile logic UML diagram](uml/projectiles-current.png)](uml/projectiles-current.png)
 
 <!-- page -->
 

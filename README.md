@@ -10,6 +10,8 @@ Programming Methodology course project · Chulalongkorn University
 
 Amy Ascendra is a single-player 2D bullet hell game built in Java with JavaFX. You play as Amy in a duel against Constella, a boss whose attack patterns change as the fight progresses. Dodge through incoming bullets, fire back, and use Amy's Ultimate to clear the screen and deal more damage.
 
+**Play the current build** · [Download Amy Ascendra JAR](https://github.com/Aphoxia/Amy-Ascendra/releases/download/build-a5f8458/Amy-Ascendra.jar) · [JavaFX setup](Project%20Details/SETUP.md#run-the-game-jar)
+
 ## Game Development Details
 
 | Document | Contents |
@@ -49,7 +51,7 @@ Defeat Constella across all four phases before Amy runs out of health. The resul
 
 #### Gameplay and HUD
 
-The controls are on the left. Constella's health bar sits above the arena, and Amy's HP, Ultimate gauge, score, and timer are on the right.
+The left panel lists movement, shooting, Shift for Focus, and Ultimate. Constella's health bar sits above the arena, and Amy's HP, Ultimate gauge, score, and timer are on the right.
 
 ![Combat arena with the controls, boss health bar, and player HUD](Project%20Details/UI/gameplay-hud.png)
 

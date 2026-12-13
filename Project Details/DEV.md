@@ -51,7 +51,7 @@ The first, second, and third phases have six, eight, and seven eligible attack s
 | Screen or layer | Rendering classes | What the player sees |
 | --- | --- | --- |
 | Title | `MainMenu`, `ScreenFade` | The starting screen; **Z** begins the run. |
-| Combat | `BackGround`, `Border`, `Healthbar`, `GameStatUI`, `UltimateBar` | A central arena with boss health above it, a controls guide at left, and Amy’s HP, Ultimate, score, and time at right. |
+| Combat | `BackGround`, `Border`, `Healthbar`, `GameStatUI`, `UltimateBar` | A central arena with boss health above it, a movement, shoot, Focus, and Ultimate key guide at left, and Amy’s HP, Ultimate, score, and time at right. |
 | Portrait overlay | `CharacterScroller`, `ScrollerType` | Amy scrolls in when activating Ultimate. Constella scrolls in for selected boss attacks, including the last attack. |
 | Result | `GameOverScreen`, `GameWinScreen`, `GameFinishScreen` | A victory or game over sequence followed by a panel with the final score and time. |
 

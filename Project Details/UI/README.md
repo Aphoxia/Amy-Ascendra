@@ -4,7 +4,7 @@
 
 ## Game screenshots
 
-The images are 1280 × 720 captures of the JavaFX game canvas from `main` at commit `0aef6ee`. Health and Ultimate charge were set during the capture session to reach the required game states.
+The images are 1280 × 720 captures of the JavaFX game canvas from `main` at commit [`a5f8458`](https://github.com/Aphoxia/Amy-Ascendra/commit/a5f84586fa66d29b537ec2d549b0cfc192b8886d). Health and Ultimate charge were set during the capture session to reach the required game states.
 
 | Screen | PNG |
 | --- | --- |

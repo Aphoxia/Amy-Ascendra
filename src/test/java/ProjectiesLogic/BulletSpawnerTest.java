@@ -14,20 +14,28 @@ class BulletSpawnerTest extends FxBase {
 
     @Test
     void firesAtAnExactIntervalThenWaitsThroughCooldown() {
-        BulletSpawner spawner = spawner(1, 0, 0, 0, 3);
-        spawner.update(0.0625);
+        BulletSpawner spawner = spawner(1, 0, 0, 0, 1);
+        spawner.setBurstInterval(0.25);
+        spawner.setShotsPerBurst(3);
+        spawner.setCooldownTime(0.5);
+        assertEquals(0.25, spawner.getBurstInterval(), 1e-9);
+        assertEquals(0.5, spawner.getCooldownTime(), 1e-9);
+        spawner.update(0.125);
+        assertEquals(0.125, spawner.getElapse(), 1e-9);
         assertTrue(pool.getActiveBullets().isEmpty());
-        spawner.update(0.0625);
+        spawner.update(0.125);
         assertEquals(1, pool.getActiveBullets().size());
+        assertEquals(1, spawner.getShotsFired());
 
+        spawner.update(0.5);
+        assertEquals(3, pool.getActiveBullets().size());
+        assertTrue(spawner.isInCooldown());
         spawner.update(0.25);
         assertEquals(3, pool.getActiveBullets().size());
         assertTrue(spawner.isInCooldown());
-        spawner.update(0.5);
-        assertEquals(3, pool.getActiveBullets().size());
-        spawner.update(0.5);
+        spawner.update(0.25);
         assertFalse(spawner.isInCooldown());
-        spawner.update(0.125);
+        spawner.update(0.25);
         assertEquals(4, pool.getActiveBullets().size());
     }
 

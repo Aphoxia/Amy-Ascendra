@@ -40,6 +40,16 @@
 
 ![Amy Ascendra title screen after launch](UI/title-screen.png)
 
+## Run the game JAR
+
+Download [Amy-Ascendra.jar](https://github.com/Aphoxia/Amy-Ascendra/releases/download/build-a5f8458/Amy-Ascendra.jar), built from source revision `a5f8458`. Install JDK 25 and obtain the [JavaFX 27.0.1.1 SDK](https://gluonhq.com/products/javafx/) for your operating system and CPU. From the folder containing the JAR, use the path to the SDK's `lib` directory in this command.
+
+```sh
+java --module-path "/path/to/javafx-sdk/lib" --add-modules javafx.controls,javafx.media -jar Amy-Ascendra.jar
+```
+
+The command also works in Windows PowerShell with a Windows path to the JavaFX `lib` directory. Use the Gradle Wrapper to build your own copy with `sh ./gradlew jar` or `.\gradlew.bat jar`. The build writes the JAR under `build/libs`.
+
 ## Open the Project in IntelliJ IDEA
 
 1. Choose **Open**, select the project root containing `build.gradle.kts`, and import it as a Gradle project.

@@ -114,7 +114,7 @@ Tracks the current and next game states, score, elapsed time, and fade transitio
 | [`private double timer`](../src/main/java/Managers/GameManager.java#L19) | Elapsed gameplay time in seconds, advanced while PLAYING. |
 | [`private static final double TRANSITION_DURATION`](../src/main/java/Managers/GameManager.java#L21) | Time allotted to a fade transition, in seconds. |
 | [`private double transitiontime`](../src/main/java/Managers/GameManager.java#L22) | Elapsed time in the currently pending screen transition. |
-| [`public boolean Cantrasition`](../src/main/java/Managers/GameManager.java#L23) | Gate that allows result-screen input once the result sequence is ready. |
+| [`private boolean Cantrasition`](../src/main/java/Managers/GameManager.java#L23) | Gate that allows result-screen input once the result sequence is ready. |
 | [`private boolean startTransition`](../src/main/java/Managers/GameManager.java#L24) | Whether a pending game-state transition is in progress. |
 
 #### `GameManager` Methods
@@ -133,6 +133,8 @@ Tracks the current and next game states, score, elapsed time, and fade transitio
 | [`public void setGameState(GameState gameState)`](../src/main/java/Managers/GameManager.java#L137) | Changes the current game state directly by assigning gameState. |
 | [`public GameState getGameState()`](../src/main/java/Managers/GameManager.java#L141) | Returns the game state currently controlling update and render routing. |
 | [`public int getScore()`](../src/main/java/Managers/GameManager.java#L145) | Returns the points accumulated from hits, phase bonuses, and the victory bonus. |
+| [`public void setCantrasition(boolean cantrasition)`](../src/main/java/Managers/GameManager.java#L149) | Sets whether the current result screen can accept a transition request. |
+| [`public boolean isCantrasition()`](../src/main/java/Managers/GameManager.java#L154) | Reports whether the current result screen can accept a transition request. |
 
 ### GameState
 
@@ -1290,10 +1292,10 @@ Schedules bursts, calculates angles, and initializes bullets from a pool. [Sourc
 | [`private double spawnRandomAngle`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L26) | Maximum random angle offset added in either direction to a projectile. |
 | [`private BulletPattern bPattern`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L29) | Volley shape, including number of bullets and their angular spread. |
 | [`private BulletConfig bConfig`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L32) | Projectile settings used to initialize each bullet. |
-| [`public double burstInterval`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L35) | Seconds between volleys within a burst. |
-| [`public int shotsPerBurst`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L36) | Number of volleys to emit before entering cooldown. |
-| [`public double cooldownTime`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L37) | Seconds between bursts after the current burst completes. |
-| [`public double elapse`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L38) | Accumulated time used to decide when the next volley or cooldown ends. |
+| [`private double burstInterval`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L35) | Seconds between volleys within a burst. |
+| [`private int shotsPerBurst`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L36) | Number of volleys to emit before entering cooldown. |
+| [`private double cooldownTime`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L37) | Seconds between bursts after the current burst completes. |
+| [`private double elapse`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L38) | Accumulated time used to decide when the next volley or cooldown ends. |
 | [`private int shotsFired`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L41) | Number of volleys already emitted in the current burst. |
 | [`private boolean inCooldown`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L42) | Whether the spawner is waiting between bursts. |
 | [`private SoundId soundId`](../src/main/java/ProjectiesLogic/BulletSpawner.java#L44) | Sound effect requested when the emitter creates a projectile. |
@@ -1365,32 +1367,33 @@ Provides a spawner's initial angle, angular randomness, spin, and burst timing. 
 
 ### BaseSpawner
 
-Wraps a bullet emitter in an entity that can be positioned, rendered, and enabled independently. [Source](../src/main/java/PrefabPattern/BaseSpawner.java#L13)
+Wraps a bullet emitter in an entity that can be positioned, rendered, and enabled independently. [Source](../src/main/java/PrefabPattern/BaseSpawner.java#L15)
 
 #### `BaseSpawner` Fields
 
 | Field | Behavior or purpose |
 | --- | --- |
-| [`protected Image sprite`](../src/main/java/PrefabPattern/BaseSpawner.java#L15) | Image used to draw the object. |
-| [`protected final double visualSpinSpeed`](../src/main/java/PrefabPattern/BaseSpawner.java#L16) | Additional visual rotation rate in degrees per second. |
-| [`protected boolean active`](../src/main/java/PrefabPattern/BaseSpawner.java#L18) | Whether the object participates in updates and rendering. |
-| [`protected BulletSpawner bulletSpawner`](../src/main/java/PrefabPattern/BaseSpawner.java#L20) | Emitter that manages volley timing and obtains projectiles from a pool. |
+| [`protected Image sprite`](../src/main/java/PrefabPattern/BaseSpawner.java#L17) | Image used to draw the object. |
+| [`protected final double visualSpinSpeed`](../src/main/java/PrefabPattern/BaseSpawner.java#L18) | Additional visual rotation rate in degrees per second. |
+| [`protected boolean active`](../src/main/java/PrefabPattern/BaseSpawner.java#L20) | Whether the object participates in updates and rendering. |
+| [`protected BulletSpawner bulletSpawner`](../src/main/java/PrefabPattern/BaseSpawner.java#L22) | Emitter that manages volley timing and obtains projectiles from a pool. |
 
 #### `BaseSpawner` Methods
 
 | Method | Behavior or purpose |
 | --- | --- |
-| [`public BaseSpawner(double x, double y, double visualSize, double hitboxPercentage, BulletPool bulletPool, boolean canHit, Image sprite, double visualSpinSpeed, BulletConfig bulletConfig, BulletPattern bulletPattern, SpawnerConfig spawnerConfig)`](../src/main/java/PrefabPattern/BaseSpawner.java#L22) | Initializes the entity and creates its emitter using the supplied projectile, volley, and timing settings. |
-| [`public void update(double dt)`](../src/main/java/PrefabPattern/BaseSpawner.java#L44) | Advances the wrapped emitter while this object is active. |
-| [`public void render(GraphicsContext gc)`](../src/main/java/PrefabPattern/BaseSpawner.java#L51) | Draws the enabled object's sprite and optional hitbox using its configured rotation. |
-| [`public void StopSpawn()`](../src/main/java/PrefabPattern/BaseSpawner.java#L78) | Stops projectile emission through the underlying emitter. |
-| [`public void StartSpawn()`](../src/main/java/PrefabPattern/BaseSpawner.java#L83) | Starts emission from the underlying BulletSpawner. |
-| [`public void StartObject()`](../src/main/java/PrefabPattern/BaseSpawner.java#L88) | Enables the emitter entity. |
-| [`public void StopObject()`](../src/main/java/PrefabPattern/BaseSpawner.java#L95) | Stops emission, deactivates the entity, and flashes it if it was visible. |
-| [`public BulletSpawner getBulletSpawner()`](../src/main/java/PrefabPattern/BaseSpawner.java#L103) | Provides access to the wrapped emitter for attack scripting. |
-| [`public void setX(double x)`](../src/main/java/PrefabPattern/BaseSpawner.java#L108) | Updates both the entity and wrapped emitter x coordinates. |
-| [`public void setY(double y)`](../src/main/java/PrefabPattern/BaseSpawner.java#L113) | Updates both the entity and wrapped emitter y coordinates. |
-| [`public boolean isActive()`](../src/main/java/PrefabPattern/BaseSpawner.java#L118) | Reports whether the object participates in updates and rendering. |
+| [`public BaseSpawner(double x, double y, double visualSize, double hitboxPercentage, BulletPool bulletPool, boolean canHit, Image sprite, double visualSpinSpeed, BulletConfig bulletConfig, BulletPattern bulletPattern, SpawnerConfig spawnerConfig)`](../src/main/java/PrefabPattern/BaseSpawner.java#L24) | Initializes the entity and creates its emitter using the supplied projectile, volley, and timing settings. |
+| [`public void update(double dt)`](../src/main/java/PrefabPattern/BaseSpawner.java#L46) | Advances the wrapped emitter while this object is active. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/PrefabPattern/BaseSpawner.java#L53) | Draws the enabled object's sprite and optional hitbox using its configured rotation. |
+| [`private void moveLogic(double dt)`](../src/main/java/PrefabPattern/BaseSpawner.java#L80) | Empty base-class method. Moving spawners implement their own movement. |
+| [`public void StopSpawn()`](../src/main/java/PrefabPattern/BaseSpawner.java#L84) | Stops projectile emission through the underlying emitter. |
+| [`public void StartSpawn()`](../src/main/java/PrefabPattern/BaseSpawner.java#L89) | Starts emission from the underlying BulletSpawner. |
+| [`public void StartObject()`](../src/main/java/PrefabPattern/BaseSpawner.java#L94) | Enables the emitter entity. |
+| [`public void StopObject()`](../src/main/java/PrefabPattern/BaseSpawner.java#L101) | Stops emission, deactivates the entity, and flashes it if it was visible. |
+| [`public BulletSpawner getBulletSpawner()`](../src/main/java/PrefabPattern/BaseSpawner.java#L109) | Provides access to the wrapped emitter for attack scripting. |
+| [`public void setX(double x)`](../src/main/java/PrefabPattern/BaseSpawner.java#L114) | Updates both the entity and wrapped emitter x coordinates. |
+| [`public void setY(double y)`](../src/main/java/PrefabPattern/BaseSpawner.java#L119) | Updates both the entity and wrapped emitter y coordinates. |
+| [`public boolean isActive()`](../src/main/java/PrefabPattern/BaseSpawner.java#L124) | Reports whether the object participates in updates and rendering. |
 
 ### BounceSpawner
 
@@ -1701,7 +1704,7 @@ Draws score and time beside the arena and a short controls guide on the opposite
 
 | Method | Behavior or purpose |
 | --- | --- |
-| [`public void render(GraphicsContext gc)`](../src/main/java/UI/GameStatUI.java#L18) | Draws formatted score and elapsed time at right and the controls guide at left. |
+| [`public void render(GraphicsContext gc)`](../src/main/java/UI/GameStatUI.java#L18) | Draws score and elapsed time at right and the movement, shoot, Focus, and Ultimate key guide at left. |
 
 ### GameWinScreen
 

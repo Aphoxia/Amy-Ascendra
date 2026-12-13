@@ -9,7 +9,6 @@ import ProjectiesLogic.BulletPool;
 import SpriteLoader.BulletType;
 import Utils.Settings;
 import input.KeyBoardInput;
-import javafx.animation.Interpolator;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import org.junit.jupiter.api.Test;
@@ -96,7 +95,6 @@ class GameplayRulesTest extends FxBase {
             assertEquals(totalScore, manager.getScore());
         });
     }
-
 
     @Test
     void movementClampsInTheSameFrameAndNegativeHealthEndsTheGame() throws Exception {

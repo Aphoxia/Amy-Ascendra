@@ -88,6 +88,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#setGameState(Managers.GameState)" tabindex="0">setGameState(GameState)</a></li>
 <li><a href="#getGameState()" tabindex="0">getGameState()</a></li>
 <li><a href="#getScore()" tabindex="0">getScore()</a></li>
+<li><a href="#setCantrasition(boolean)" tabindex="0">setCantrasition(boolean)</a></li>
+<li><a href="#isCantrasition()" tabindex="0">isCantrasition()</a></li>
 </ol>
 </li>
 </ol>
@@ -119,7 +121,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>boolean</code></div>
+<div class="col-first even-row-color"><code>private boolean</code></div>
 <div class="col-second even-row-color"><code><a href="#Cantrasition" class="member-name-link">Cantrasition</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Gate that allows result-screen input once the result sequence is ready.</div>
@@ -232,6 +234,16 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTransitiontime()" class="member-name-link">getTransitiontime</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the elapsed time in the currently pending screen transition.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCantrasition()" class="member-name-link">isCantrasition</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reports whether the current result screen can accept a transition request.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCantrasition(boolean)" class="member-name-link">setCantrasition</a><wbr>(boolean&nbsp;cantrasition)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets whether the current result screen can accept a transition request.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGameState(Managers.GameState)" class="member-name-link">setGameState</a><wbr>(<a href="GameState.html" title="enum class in Managers">GameState</a>&nbsp;gameState)</code></div>
@@ -354,7 +366,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="Cantrasition">
 <h3>Cantrasition</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">Cantrasition</span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">Cantrasition</span></div>
 <div class="block">Gate that allows result-screen input once the result sequence is ready.</div>
 </div>
 </section>
@@ -489,6 +501,24 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getScore</span>()</div>
 <div class="block">Returns the points accumulated from hits, phase bonuses, and the victory bonus.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setCantrasition(boolean)">
+<h3>setCantrasition</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setCantrasition</span><wbr><span class="parameters">(boolean&nbsp;cantrasition)</span></div>
+<div class="block">Sets whether the current result screen can accept a transition request.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isCantrasition()">
+<h3>isCantrasition</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isCantrasition</span>()</div>
+<div class="block">Reports whether the current result screen can accept a transition request.</div>
 </div>
 </section>
 </li>
