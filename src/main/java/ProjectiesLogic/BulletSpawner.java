@@ -32,10 +32,10 @@ public class BulletSpawner{
         private BulletConfig bConfig;
 
         //TIMER
-        public double burstInterval; // TIME BETWEEN INTERVAL
-        public int shotsPerBurst;       // ? PER BURST
-        public double cooldownTime;
-        public double elapse; //OBJECT INSIDE TIMER
+        private double burstInterval; // TIME BETWEEN INTERVAL
+        private int shotsPerBurst;       // ? PER BURST
+        private double cooldownTime;
+        private  double elapse; //OBJECT INSIDE TIMER
 
         //COUNTER
         private int shotsFired;

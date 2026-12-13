@@ -72,7 +72,7 @@ public abstract class FxBase {
         GameManager manager = GameManager.instance;
         manager.StateChange(GameState.MENU);
         manager.GameReset();
-        manager.Cantrasition = true;
+        manager.setCantrasition(true);
         manager.getScreenShake().trigger(0, 0);
     }
 }

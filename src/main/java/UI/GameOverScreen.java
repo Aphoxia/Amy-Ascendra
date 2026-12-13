@@ -37,7 +37,7 @@ public class GameOverScreen {
         if (elapsed >= 3 && !Songplayed){
             SoundManager.instance.playMusic("Sound/Music/GameOverSong.wav");
             Songplayed = true;
-            GameManager.instance.Cantrasition = true;
+            GameManager.instance.setCantrasition(true);
             GameFinishScreen.INSTANCE.start();
         }
     }

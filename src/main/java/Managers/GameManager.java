@@ -20,7 +20,7 @@ public class GameManager {
 
     private static final double TRANSITION_DURATION = 2;
     private double transitiontime = 0;
-    public boolean Cantrasition;
+    private boolean Cantrasition;
     private boolean startTransition;
 
     public GameManager() {
@@ -39,7 +39,7 @@ public class GameManager {
 
                 if (KeyBoardInput.getInstance().isHeld(KeyCode.Z)) {
                     StateTransition(GameState.PLAYING);
-                    Cantrasition = false;
+                    setCantrasition(false);
 
 
                 }
@@ -53,12 +53,12 @@ public class GameManager {
             case GameState.GAMEOVER: {
                 if (KeyBoardInput.getInstance().isHeld(KeyCode.Z) && Cantrasition) {
                     StateTransition(GameState.PLAYING);
-                    Cantrasition = false;
+                    setCantrasition(false);
 
                 }
                 if (KeyBoardInput.getInstance().isHeld(KeyCode.X) && Cantrasition) {
                     StateTransition(GameState.MENU);
-                    Cantrasition = false;
+                    setCantrasition(false);
                 }
                 break;
             }
@@ -66,7 +66,7 @@ public class GameManager {
             case GameState.WIN: {
                 if (KeyBoardInput.getInstance().isHeld(KeyCode.X) && Cantrasition) {
                     StateTransition(GameState.MENU);
-                    Cantrasition = false;
+                    setCantrasition(false);
                 }
                 break;
             }
@@ -144,5 +144,14 @@ public class GameManager {
 
     public int getScore(){
         return Score;
+    }
+
+    public void setCantrasition(boolean cantrasition) {
+        Cantrasition = cantrasition;
+    }
+
+
+    public boolean isCantrasition() {
+        return Cantrasition;
     }
 }

@@ -28,7 +28,7 @@ public class GameWinScreen {
         if (elapsed >= 3 && !Songplayed){
             SoundManager.instance.playMusic("Sound/Music/WinningSong.wav");
             Songplayed = true;
-            GameManager.instance.Cantrasition = true;
+            GameManager.instance.setCantrasition(true);
             GameFinishScreen.INSTANCE.start();
         }
     }
